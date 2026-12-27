@@ -1,50 +1,28 @@
-OMAYER HASAN RIHAN — FINAL COMPLETE PORTFOLIO
+OMAYER HASAN RIHAN — INTRO & MOBILE UPDATE
 
-PACKAGE CONTENTS (16 FILES)
-- index.html — full portfolio homepage
-- style.css — charcoal + emerald/sage theme; larger, readable typography
-- data.js — profile content and all website data
-- site.js — shared navigation, scroll reveal, progress bar, digital-card actions and challenge logic
-- home.js — homepage content rendering
-- pages.js — content rendering for the separate pages
-- about.html — About
-- organizations.html — organization profiles
-- projects.html — projects and contributions
-- achievements.html — achievements
-- blog.html — personal reflections
-- contact.html — contact form and public links
-- card.html — digital profile card
-- challenge.html — seven-day personal growth challenge
-- admin.html — local profile editor
-- README.txt — these instructions
+Package contents:
+- site.js — updated full-screen portfolio intro and responsive/mobile improvements.
 
-IMPORTANT PROFILE PHOTO
-Your uploaded profile photo filename is already set in data.js:
+INTRO SCREEN
+- Large OHR logo, large OMAYER HASAN RIHAN name, and “Leadership Through Action.” only.
+- No percentage, loading line, progress bar, loading text, or skip button.
+- Logo, name, and tagline appear with a smooth staggered entrance animation.
+- The intro remains visible for about 4.7 seconds, then fades smoothly into the website.
+- It appears once per browser tab/session.
+- Layout is tuned for desktop and mobile screens.
+
+MOBILE IMPROVEMENTS
+- Larger, more readable text and mobile navigation.
+- Responsive cards and grids, single-column layouts on narrow phones, and horizontal overflow prevention.
+- Existing pages, data, navigation, forms, profile photo display, digital card, and challenge functions are retained.
+
+HOW TO APPLY
+1. Open: https://github.com/rihanrintaha43-coder/Omayer-Hasan-Rihan10
+2. Choose Add file → Upload files.
+3. Upload the included site.js to the repository root, replacing the old site.js.
+4. Keep all other existing files and folders, including style.css, data.js, HTML pages, and the profile photo. Do not delete them.
+5. Commit changes.
+6. Open the live website. If the old version appears, close the tab and reopen the site or clear the site's cached data.
+
+Profile photo file to retain:
 WhatsApp Image 2026-12-26 at 10.43.16 PM.jpeg
-Keep that exact image file in the ROOT of the GitHub repository beside index.html. Do not rename or delete it.
-
-UPLOAD
-1. Extract this ZIP.
-2. Open your GitHub repository.
-3. Choose Add file > Upload files.
-4. Drag all 16 files from the extracted folder into the repository ROOT.
-5. Replace same-name files and add the new pages.
-6. Commit changes.
-7. Wait for GitHub Pages deployment to finish.
-8. Open your site and press Ctrl + F5.
-
-DESIGN
-- Premium charcoal + emerald/sage green colour palette, not blue.
-- Supporting text and body copy have been increased for comfortable reading.
-- Sections use consistent content and spacing.
-- No empty testimonial cards or invented third-party endorsements.
-- Personal reflections are presented as the portfolio owner's own reflections, not published articles.
-
-ADMIN
-Open /admin.html to edit profile basics and social URLs. Download the updated data.js, then upload it to GitHub and commit it. This is a browser-based editor only: it has no secure authentication and cannot update GitHub automatically.
-
-CONTACT
-The contact form prepares an email using the public email set in Admin Panel. Until an email is added, it displays a clear notice rather than pretending a message was sent.
-
-CHALLENGE
-The 7-day growth challenge stores checkmarks locally in the visitor's browser on that device.
