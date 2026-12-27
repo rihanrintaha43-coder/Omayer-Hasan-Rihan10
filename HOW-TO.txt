@@ -1,0 +1,1 @@
+Extract this ZIP. Upload only style.css to your GitHub repository root, replacing the existing style.css. Commit changes, then refresh the website with Ctrl+F5.
