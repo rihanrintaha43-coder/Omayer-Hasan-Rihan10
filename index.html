@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Official personal portfolio of Omayer Hasan Rihan — youth leadership, teamwork and talent development.">
+<title>Omayer Hasan Rihan | Personal Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">R</span><span>RIHAN<span class="muted">.</span></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <nav id="nav">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a>
+    <a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#testimonials">Testimonials</a>
+    <a class="nav-contact" href="#contact">Contact ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero section" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> PERSONAL PORTFOLIO</div>
+    <p class="hero-kicker">HELLO, I'M</p>
+    <h1>Omayer Hasan<br><span>Rihan.</span></h1>
+    <p class="hero-role">President <span>·</span> TalentVerse Bangladesh</p>
+    <p class="hero-desc" id="heroStatement">Building leadership, empowering young minds, and creating opportunities for the next generation.</p>
+    <div class="hero-actions"><a class="btn primary" href="#about">Explore Portfolio <span>↗</span></a><a class="btn secondary" href="#contact">Get in Touch</a></div>
+    <div class="hero-stats" id="stats"></div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="portrait-frame"><img id="profilePhoto" src="photo.jpg" alt="Omayer Hasan Rihan" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid'"><div id="photoFallback" class="photo-fallback">OHR</div></div>
+    <div class="floating-card"><span class="mini-dot"></span><div><b>Youth Leadership</b><small>Purpose · Growth · Impact</small></div></div>
+    <div class="vertical-note">LEARN · LEAD · CONTRIBUTE</div>
+  </div>
+</section>
+
+<section class="section about-section" id="about">
+  <div class="section-head"><span class="eyebrow">01 / ABOUT</span><h2>Driven by purpose.<br><span>Focused on growth.</span></h2></div>
+  <div class="about-grid"><p class="lead" id="aboutText">I am a student and youth leader interested in leadership, teamwork, communication, and organizational development. I aim to learn continuously, take responsibility, and contribute to meaningful opportunities for young people.</p>
+    <div class="about-tags"><span>Youth Leadership</span><span>Team Development</span><span>Talent Empowerment</span><span>Organizational Growth</span></div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="section-head"><span class="eyebrow">02 / EXPERIENCE</span><h2>Experience & <span>Involvement</span></h2></div>
+  <div class="timeline" id="experienceList"></div>
+</section>
+
+<section class="section two-col" id="education">
+  <div><div class="section-head"><span class="eyebrow">03 / EDUCATION</span><h2>Learning is a<br><span>continuous journey.</span></h2></div><div id="educationList" class="stack-list"></div></div>
+  <div id="skills"><div class="section-head"><span class="eyebrow">04 / SKILLS</span><h2>Core <span>Strengths</span></h2></div><div class="skill-cloud" id="skillsList"></div></div>
+</section>
+
+<section class="section" id="achievements">
+  <div class="section-head"><span class="eyebrow">05 / ACHIEVEMENTS</span><h2>Milestones that <span>matter.</span></h2></div>
+  <div class="achievement-grid" id="achievementList"></div>
+</section>
+
+<section class="section" id="testimonials">
+  <div class="section-head"><span class="eyebrow">06 / TESTIMONIALS</span><h2>Words of <span>support.</span></h2><p class="subnote">Testimonials will be displayed after the respective individuals approve the wording.</p></div>
+  <div class="testimonial-grid" id="testimonialList"></div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="contact-panel"><span class="eyebrow">07 / CONTACT</span><h2>Let's connect<br><span>with purpose.</span></h2><p>For collaboration, youth initiatives, and professional communication.</p><a id="emailLink" class="btn primary" href="mailto:your-email@example.com">Contact Me ↗</a></div>
+  <div class="contact-side"><div class="contact-line"><small>NAME</small><b>Omayer Hasan Rihan</b></div><div class="contact-line"><small>ROLE</small><b>President, TalentVerse Bangladesh</b></div><div class="contact-line"><small>LOCATION</small><b>Bangladesh</b></div><div class="contact-line"><small>EMAIL</small><b id="emailText">Add your email in Admin</b></div></div>
+</section>
+</main>
+<footer><a class="brand" href="#home"><span class="brand-mark">R</span><span>RIHAN<span class="muted">.</span></span></a><p>© <span id="year"></span> Omayer Hasan Rihan. All rights reserved.</p><a href="admin.html" class="admin-link">Admin</a></footer>
+<script src="data.js"></script><script src="script.js"></script>
+</body></html>
