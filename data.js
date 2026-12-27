@@ -1,31 +1,25 @@
-/* Edit this file to update the public portfolio. Keep valid JavaScript syntax. */
 window.PORTFOLIO_DATA = {
-  statement: "Building leadership, empowering young minds, and creating opportunities for the next generation.",
-  about: "I am a student and youth leader interested in leadership, teamwork, communication, and organizational development. I aim to learn continuously, take responsibility, and contribute to meaningful opportunities for young people.",
+  name: "Omayer Hasan Rihan",
+  role: "President, TalentVerse Bangladesh (TVBD)",
+  statement: "A student and youth leader focused on leadership, teamwork, communication and organizational development.",
+  about: "I am Omayer Hasan Rihan, a student and youth leader serving as President of TalentVerse Bangladesh (TVBD). I have experience supporting departmental coordination, member engagement and organizational activities. I aim to keep learning, take responsibility and contribute to meaningful youth initiatives.",
   photo: "photo.jpg",
   email: "",
-  stats: [
-    { value: "4+", label: "Months Experience" },
-    { value: "3", label: "Organizations" },
-    { value: "1", label: "Leadership Role" }
-  ],
+  socials: [],
   experience: [
-    { period: "2026–Present", role: "President", organization: "TalentVerse Bangladesh (TVBD)", detail: "Supporting team coordination, departmental monitoring, member engagement, and organizational development." },
-    { period: "2026–Present", role: "General Member", organization: "Ovilashi Foundation", detail: "General membership and participation in organizational initiatives." },
-    { period: "2026–Present", role: "General Member", organization: "Visionary Youth Alliance", detail: "General membership and youth-focused involvement." }
+    { title: "President", organization: "TalentVerse Bangladesh (TVBD)", period: "December 2026 – Present", description: "Supporting organizational coordination, departmental monitoring, member engagement and youth development initiatives." },
+    { title: "General Member", organization: "Ovilashi Foundation", period: "Membership", description: "Participating as a general member and developing experience in organizational teamwork." },
+    { title: "General Member", organization: "Visionary Youth Alliance", period: "Membership", description: "Engaged in a youth-focused community and learning through participation." }
   ],
   education: [
-    { period: "2026–Present", school: "Farid Ahmed Bhuyan Academy", detail: "Secondary Education · Class 10" },
-    { period: "Classes 6–8", school: "Khilpara M.L. High School", detail: "Secondary Education" }
+    { title: "Class 10", organization: "Farid Ahmed Bhuyan Academy", period: "2027 – Present", description: "Continuing secondary education." },
+    { title: "Previous Studies", organization: "Khilpara M.L. High School", period: "Classes 6–8", description: "Completed earlier stages of schooling." }
   ],
-  skills: ["Leadership", "Team Coordination", "Communication", "Public Speaking", "Organizational Development", "Time Management"],
+  skills: ["Leadership", "Team Coordination", "Communication", "Public Speaking", "Organizational Development", "Problem Solving", "Time Management"],
   achievements: [
-    { number: "2026", title: "Elected President", detail: "Elected President of TalentVerse Bangladesh." },
-    { number: "Nov 2026", title: "Member of the Month", detail: "Recognized as TVBD Member of the Month." },
-    { number: "2027", title: "Promoted to Class 10", detail: "Progressed to Class 10 at Farid Ahmed Bhuyan Academy." }
+    { title: "Elected President", organization: "TalentVerse Bangladesh", period: "December 2026", description: "Elected to lead the organization as President." },
+    { title: "Member of the Month", organization: "TalentVerse Bangladesh", period: "November 2026", description: "Recognized for contribution and participation." }
   ],
-  testimonials: [
-    { quote: "Rihan demonstrates strong leadership, responsibility, and dedication to organizational development. His initiative and commitment reflect promising leadership qualities.", name: "Fahad Abdur Rahman", title: "Founder & Chairman, TalentVerse Bangladesh", approved: false },
-    { quote: "Rihan has shown dedication to team coordination, communication, and departmental management. His proactive approach reflects a strong sense of responsibility.", name: "Shahriar Islam Sajim", title: "Chief Executive Officer, TalentVerse Bangladesh", approved: false }
-  ]
+  events: [],
+  testimonials: []
 };

@@ -1,46 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12"><title>Portfolio Admin | Rihan</title><link rel="stylesheet" href="style.css"><style>
-.admin-wrap{max-width:900px;margin:auto;padding:55px 24px 90px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.admin-top h1{font:800 30px Manrope;margin:8px 0}.admin-panel{border:1px solid #ffffff1a;background:#0e1521;border-radius:12px;padding:25px;margin:16px 0}.admin-panel h2{font:700 16px Manrope;margin:0 0 18px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:10px;letter-spacing:1px;color:#8ea4c4;text-transform:uppercase}.field input,.field textarea{width:100%;background:#080d16;border:1px solid #293a53;border-radius:6px;padding:12px;color:#edf4ff;font:13px "DM Sans";outline:none}.field textarea{min-height:90px;resize:vertical}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.notice{font-size:12px;color:#9eafc7;line-height:1.7}.warn{color:#f1c98b}.item-edit{padding:15px;border:1px solid #ffffff15;border-radius:8px;margin:12px 0}.item-edit h3{font:700 13px Manrope;margin:0 0 10px}.back{color:#9ab9eb;font-size:12px}
-</style></head><body><div class="admin-wrap">
-<div class="admin-top"><div><span class="eyebrow">PORTFOLIO MANAGEMENT</span><h1>Admin Editor</h1><p class="notice">Edit your content and export an updated <b>data.js</b> file.</p></div><a class="back" href="index.html">← View Website</a></div>
-<div class="admin-panel"><h2>Important publishing note</h2><p class="notice warn">This is a static-site editor, not a secure online CMS. Changes are prepared in this browser and downloaded as a file. To publish them for every visitor, replace data.js in your GitHub repository and commit the change. Do not put passwords, private information, or secret API keys in this site.</p></div>
-<div class="admin-panel"><h2>Home & About</h2><div class="field"><label>Hero Statement</label><textarea id="statement"></textarea></div><div class="field"><label>About Text</label><textarea id="about"></textarea></div><div class="field"><label>Profile Photo Filename</label><input id="photo" placeholder="photo.jpg"></div><div class="field"><label>Contact Email (optional)</label><input id="email" type="email" placeholder="you@example.com"></div></div>
-<div class="admin-panel"><h2>Home Statistics (up to 4)</h2><div id="stats"></div></div>
-<div class="admin-panel"><h2>Experience</h2><div id="experience"></div></div>
-<div class="admin-panel"><h2>Education</h2><div id="education"></div></div>
-<div class="admin-panel"><h2>Skills (comma separated)</h2><div class="field"><textarea id="skills"></textarea></div></div>
-<div class="admin-panel"><h2>Achievements</h2><div id="achievements"></div></div>
-<div class="admin-panel"><h2>Testimonials</h2><p class="notice">Only set Approved to true after the person has reviewed and agreed to publish the comment.</p><div id="testimonials"></div></div>
-<div class="admin-actions"><button class="btn primary" id="download">Download updated data.js ↓</button><button class="btn secondary" id="reset">Reset to original data</button></div>
-<p class="notice" id="status" aria-live="polite"></p>
-</div>
-<script src="data.js"></script><script>
-const original=JSON.parse(JSON.stringify(window.PORTFOLIO_DATA));
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function field(label,value,attr=""){return `<div class="field"><label>${label}</label><input ${attr} value="${esc(value)}"></div>`}
-function textarea(label,value){return `<div class="field"><label>${label}</label><textarea>${esc(value)}</textarea></div>`}
-function render(d){
- $("statement").value=d.statement||"";$("about").value=d.about||"";$("photo").value=d.photo||"";$("email").value=d.email||"";
- $("stats").innerHTML=(d.stats||[]).map((x,i)=>`<div class="item-edit"><h3>Statistic ${i+1}</h3>${field("Value",x.value)}${field("Label",x.label)}</div>`).join("");
- $("experience").innerHTML=(d.experience||[]).map((x,i)=>`<div class="item-edit"><h3>Experience ${i+1}</h3>${field("Period",x.period)}${field("Role",x.role)}${field("Organization",x.organization)}${textarea("Description",x.detail)}</div>`).join("");
- $("education").innerHTML=(d.education||[]).map((x,i)=>`<div class="item-edit"><h3>Education ${i+1}</h3>${field("Period",x.period)}${field("Institution",x.school)}${field("Details",x.detail)}</div>`).join("");
- $("skills").value=(d.skills||[]).join(", ");
- $("achievements").innerHTML=(d.achievements||[]).map((x,i)=>`<div class="item-edit"><h3>Achievement ${i+1}</h3>${field("Year / Number",x.number)}${field("Title",x.title)}${textarea("Description",x.detail)}</div>`).join("");
- $("testimonials").innerHTML=(d.testimonials||[]).map((x,i)=>`<div class="item-edit"><h3>Testimonial ${i+1}</h3>${textarea("Comment",x.quote)}${field("Name",x.name)}${field("Designation",x.title)}<div class="field"><label><input type="checkbox" ${x.approved?"checked":""}> Approved for publication</label></div></div>`).join("");
-}
-function readFields(container,keys,areas=[]){return [...$(container).children].map(card=>{let inputs=[...card.querySelectorAll("input:not([type=checkbox])")],tas=[...card.querySelectorAll("textarea")],o={};keys.forEach((k,i)=>o[k]=inputs[i]?.value??"");areas.forEach((k,i)=>o[k]=tas[i]?.value??"");return o;});}
-function collect(){
- const d={statement:$("statement").value,about:$("about").value,photo:$("photo").value.trim(),email:$("email").value.trim(),
- stats:readFields("stats",["value","label"]).slice(0,4),
- experience:readFields("experience",["period","role","organization"],["detail"]),
- education:readFields("education",["period","school","detail"]),
- skills:$("skills").value.split(",").map(s=>s.trim()).filter(Boolean),
- achievements:readFields("achievements",["number","title"],["detail"]),
- testimonials:[...$("testimonials").children].map(card=>({quote:card.querySelector("textarea").value,name:card.querySelectorAll("input:not([type=checkbox])")[0].value,title:card.querySelectorAll("input:not([type=checkbox])")[1].value,approved:card.querySelector('input[type=checkbox]').checked}))
- };return d;
-}
-render(original);
-$("download").onclick=()=>{const data=collect();const content="/* Generated by the portfolio Admin Editor. */\\nwindow.PORTFOLIO_DATA = "+JSON.stringify(data,null,2)+";\\n";const blob=new Blob([content],{type:"text/javascript"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="data.js";a.click();URL.revokeObjectURL(a.href);$("status").textContent="Updated data.js downloaded. Upload it to your GitHub repository, replacing the existing data.js, then commit changes.";};
-$("reset").onclick=()=>{render(original);$("status").textContent="Original content restored in this editor.";};
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Admin | Rihan</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="section"><p class="eyebrow">PORTFOLIO MANAGEMENT</p><h1>Admin <span>Panel</span></h1><p class="section-copy">Edit basic portfolio information and download an updated data.js file. This is a local browser editor, not a secure login system or online database.</p>
+<form id="editor" class="admin-form">
+<label>Full name<input id="name"></label><label>Role<input id="role"></label><label>Hero statement<textarea id="statement"></textarea></label><label>About<textarea id="about"></textarea></label><label>Profile photo filename<input id="photo" placeholder="photo.jpg"></label><label>Contact email<input id="email" type="email"></label>
+<button class="button primary" type="button" id="download">Download updated data.js</button><a class="button secondary" href="index.html">View Website</a>
+</form><p id="status" aria-live="polite"></p></main><script src="data.js"></script><script>
+const d=window.PORTFOLIO_DATA||{};["name","role","statement","about","photo","email"].forEach(k=>{const e=document.getElementById(k);if(e)e.value=d[k]||""});
+document.getElementById("download").addEventListener("click",()=>{const updated={...d};["name","role","statement","about","photo","email"].forEach(k=>updated[k]=document.getElementById(k).value.trim());const blob=new Blob(["window.PORTFOLIO_DATA = "+JSON.stringify(updated,null,2)+";"],{type:"text/javascript"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="data.js";a.click();URL.revokeObjectURL(a.href);document.getElementById("status").textContent="Updated data.js downloaded. Replace the existing data.js in your GitHub repository and commit changes."});
 </script></body></html>

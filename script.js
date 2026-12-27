@@ -1,18 +1,38 @@
 (() => {
- const d = window.PORTFOLIO_DATA || {};
- const $ = id => document.getElementById(id);
- $("heroStatement").textContent = d.statement || "";
- $("aboutText").textContent = d.about || "";
- if (d.photo) $("profilePhoto").src = d.photo;
- if (d.email) { $("emailLink").href = "mailto:"+d.email; $("emailText").textContent = d.email; }
- $("year").textContent = new Date().getFullYear();
- $("stats").innerHTML = (d.stats||[]).map(s=>`<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("");
- $("experienceList").innerHTML = (d.experience||[]).map(x=>`<article class="timeline-item"><small>${esc(x.period)}</small><h3>${esc(x.role)} · ${esc(x.organization)}</h3><p>${esc(x.detail)}</p></article>`).join("");
- $("educationList").innerHTML = (d.education||[]).map(x=>`<article class="stack-item"><small>${esc(x.period)}</small><h3>${esc(x.school)}</h3><p>${esc(x.detail)}</p></article>`).join("");
- $("skillsList").innerHTML = (d.skills||[]).map(x=>`<span>${esc(x)}</span>`).join("");
- $("achievementList").innerHTML = (d.achievements||[]).map(x=>`<article class="achievement-card"><div class="number">${esc(x.number)}</div><h3>${esc(x.title)}</h3><p>${esc(x.detail)}</p></article>`).join("");
- $("testimonialList").innerHTML = (d.testimonials||[]).filter(x=>x.approved).map(x=>`<article class="testimonial-card"><p>“${esc(x.quote)}”</p><h3>${esc(x.name)}</h3><small>${esc(x.title)}</small></article>`).join("") || '<p class="empty">Approved testimonials will appear here.</p>';
- $("menuToggle").addEventListener("click",()=>$("nav").classList.toggle("open"));
- document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>$("nav").classList.remove("open")));
- function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  const d = window.PORTFOLIO_DATA || {};
+  const byId = id => document.getElementById(id);
+  const put = (id, value) => { if (byId(id) && value) byId(id).textContent = value; };
+  put("hero-role", d.role);
+  put("hero-statement", d.statement);
+  put("about-text", d.about);
+  put("year", new Date().getFullYear());
+  const photo = byId("profile-photo");
+  const fallback = byId("photo-fallback");
+  if (photo) {
+    photo.src = d.photo || "photo.jpg";
+    photo.onerror = () => { photo.style.display = "none"; if (fallback) fallback.style.display = "grid"; };
+    photo.onload = () => { if (fallback) fallback.style.display = "none"; };
+  }
+  function cards(id, items, fields) {
+    const root = byId(id); if (!root || !Array.isArray(items)) return;
+    root.replaceChildren();
+    items.forEach(item => {
+      const card = document.createElement("article"); card.className = "info-card";
+      const title = document.createElement("h3"); title.textContent = item[fields[0]] || "";
+      const meta = document.createElement("p"); meta.className = "card-meta"; meta.textContent = [item[fields[1]], item.period].filter(Boolean).join(" · ");
+      const desc = document.createElement("p"); desc.textContent = item.description || "";
+      card.append(title, meta, desc); root.append(card);
+    });
+  }
+  cards("experience-list", d.experience, ["title","organization"]);
+  cards("education-list", d.education, ["title","organization"]);
+  cards("achievements-list", d.achievements, ["title","organization"]);
+  cards("events-list", d.events, ["title","organization"]);
+  cards("testimonials-list", (d.testimonials || []).filter(x => x.approved), ["name","role"]);
+  const skills = byId("skills-list");
+  (d.skills || []).forEach(value => { const el = document.createElement("span"); el.className = "skill"; el.textContent = value; skills?.append(el); });
+  const email = byId("email-link");
+  if (d.email && email) { email.href = "mailto:" + d.email; email.textContent = d.email; }
+  const socials = byId("social-links");
+  (d.socials || []).forEach(s => { if (!s.url) return; const a = document.createElement("a"); a.href = s.url; a.textContent = s.label || "Social"; a.target = "_blank"; a.rel = "noopener noreferrer"; socials?.append(a); });
 })();
