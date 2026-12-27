@@ -7,7 +7,7 @@ window.PORTFOLIO_DATA = {
   "heroIntro": "A student and youth leader interested in leadership, communication and creating meaningful opportunities for young people.",
   "about": "I am Omayer Hasan Rihan, a student and youth leader serving as President of TalentVerse Bangladesh. My interests include youth leadership, teamwork, communication and organizational development. I value consistent learning, responsibility and practical contribution.",
   "location": "Bangladesh",
-  "photo": "photo.jpg",
+  "photo": "WhatsApp Image 2026-12-26 at 10.43.16 PM.jpeg",
   "email": "",
   "socials": [
     {
