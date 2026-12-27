@@ -1,47 +1,50 @@
-OMAYER HASAN RIHAN — PREMIUM PERSONAL WEBSITE
+OMAYER HASAN RIHAN — FINAL COMPLETE PORTFOLIO
 
-INCLUDED FILES
-Core:
-- index.html
-- style.css
-- data.js
-- site.js
-- home.js
+PACKAGE CONTENTS (16 FILES)
+- index.html — full portfolio homepage
+- style.css — charcoal + emerald/sage theme; larger, readable typography
+- data.js — profile content and all website data
+- site.js — shared navigation, scroll reveal, progress bar, digital-card actions and challenge logic
+- home.js — homepage content rendering
+- pages.js — content rendering for the separate pages
+- about.html — About
+- organizations.html — organization profiles
+- projects.html — projects and contributions
+- achievements.html — achievements
+- blog.html — personal reflections
+- contact.html — contact form and public links
+- card.html — digital profile card
+- challenge.html — seven-day personal growth challenge
+- admin.html — local profile editor
+- README.txt — these instructions
 
-Pages:
-- about.html
-- organizations.html
-- projects.html
-- achievements.html
-- blog.html
-- contact.html
-- card.html
-- challenge.html
+IMPORTANT PROFILE PHOTO
+Your uploaded profile photo filename is already set in data.js:
+WhatsApp Image 2026-12-26 at 10.43.16 PM.jpeg
+Keep that exact image file in the ROOT of the GitHub repository beside index.html. Do not rename or delete it.
 
-Admin:
-- admin.html
-- pages.js
-- README.txt
-
-INSTALL
+UPLOAD
 1. Extract this ZIP.
-2. Upload every file in this folder to the ROOT of your GitHub repository (not inside a nested folder).
-3. Replace files with the same names.
-4. Keep your existing photo.jpg in the repository root.
-5. Commit changes.
-6. Open GitHub Pages and press Ctrl + F5.
+2. Open your GitHub repository.
+3. Choose Add file > Upload files.
+4. Drag all 16 files from the extracted folder into the repository ROOT.
+5. Replace same-name files and add the new pages.
+6. Commit changes.
+7. Wait for GitHub Pages deployment to finish.
+8. Open your site and press Ctrl + F5.
 
-PROFILE IMAGE
-The site looks for an image named photo.jpg beside index.html. Keep your existing image and filename.
+DESIGN
+- Premium charcoal + emerald/sage green colour palette, not blue.
+- Supporting text and body copy have been increased for comfortable reading.
+- Sections use consistent content and spacing.
+- No empty testimonial cards or invented third-party endorsements.
+- Personal reflections are presented as the portfolio owner's own reflections, not published articles.
 
-ADMIN PANEL
-Open /admin.html. Update the basic profile fields and social links, then download the new data.js file. Upload that file to GitHub and commit it. The editor does not write directly to GitHub and has no secure authentication or hosted database.
+ADMIN
+Open /admin.html to edit profile basics and social URLs. Download the updated data.js, then upload it to GitHub and commit it. This is a browser-based editor only: it has no secure authentication and cannot update GitHub automatically.
 
 CONTACT
-Add a correct public email in the Admin Panel before using the message form. Social links are blank by default until you add the correct URLs.
+The contact form prepares an email using the public email set in Admin Panel. Until an email is added, it displays a clear notice rather than pretending a message was sent.
 
 CHALLENGE
-The 7-day growth challenge is voluntary and based on small learning/reflection tasks. Checkmarks are stored locally in the visitor's browser.
-
-NOTE
-This is an original personal website design inspired by the general structure and interactive ideas of a public youth-leadership portfolio. It does not reproduce that website's source code or personal content.
+The 7-day growth challenge stores checkmarks locally in the visitor's browser on that device.
