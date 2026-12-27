@@ -1,0 +1,20 @@
+RIHAN INTRO LOADER UPDATE
+
+This update adds a branded welcome/loading screen showing:
+- OHR monogram
+- OMAYER HASAN RIHAN
+- Leadership Through Action.
+- Animated progress bar and percentage
+- Skip Intro button
+
+The intro appears once per browser tab/session, so normal navigation between pages does not repeatedly interrupt visitors.
+
+HOW TO INSTALL
+1. Extract this ZIP.
+2. Open your GitHub repository.
+3. Find the existing site.js file in the repository root.
+4. Open site.js, use Edit (pencil), replace its full contents with the new site.js from this ZIP, and commit.
+   Alternatively, use Add file > Upload files to upload the new site.js to the root and replace the old one.
+5. After the commit and Pages deployment, open the website and press Ctrl + F5.
+
+Only replace site.js. Do not delete any other file or your profile image.

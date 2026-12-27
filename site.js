@@ -1,5 +1,78 @@
 (() => {
  const d=window.PORTFOLIO_DATA||{},$=id=>document.getElementById(id);
+
+ // Branded intro loader — shown once per browser tab/session.
+ (function installRihanIntro(){
+   let alreadySeen=false;
+   try { alreadySeen=sessionStorage.getItem("rihan-intro-seen-v1")==="1"; } catch(e) {}
+   if(alreadySeen) return;
+   try { sessionStorage.setItem("rihan-intro-seen-v1","1"); } catch(e) {}
+
+   const style=document.createElement("style");
+   style.textContent=`
+    body.rihan-intro-lock{overflow:hidden!important}
+    .rihan-intro-screen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#1c3020 0%,#101a12 42%,#090d0a 78%);color:#f3f6ef;opacity:1;visibility:visible;transition:opacity .7s cubic-bezier(.2,.7,.2,1),visibility .7s;}
+    .rihan-intro-screen:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#b7d7aa0b 1px,transparent 1px),linear-gradient(90deg,#b7d7aa0b 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);}
+    .rihan-intro-screen:after{content:"";position:absolute;width:min(72vw,650px);aspect-ratio:1;border:1px solid #9bc89a22;border-radius:50%;box-shadow:0 0 0 45px #9bc89a08,0 0 0 90px #9bc89a05;pointer-events:none;}
+    .rihan-intro-inner{position:relative;z-index:1;width:min(760px,88vw);text-align:center;padding:35px 0;animation:rihanIntroRise .9s cubic-bezier(.2,.7,.2,1) both;}
+    .rihan-intro-mark{width:66px;height:66px;margin:0 auto 30px;border:1px solid #8eb487;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#29432c,#142318);box-shadow:0 0 45px #8fbd8730,inset 0 0 18px #b8d6ad16;color:#e0eed9;font:800 16px Manrope,sans-serif;letter-spacing:1px;}
+    .rihan-intro-kicker{margin:0 0 15px;color:#b5d2aa;font:700 10px "DM Sans",sans-serif;letter-spacing:3.8px;text-transform:uppercase;}
+    .rihan-intro-name{margin:0;color:#f4f6f0;font:800 clamp(31px,6.3vw,66px)/1.12 Manrope,sans-serif;letter-spacing:-2.2px;text-wrap:balance;}
+    .rihan-intro-name span{color:#a9d0a0;}
+    .rihan-intro-tagline{margin:15px 0 39px;color:#c0cbb9;font:500 clamp(13px,1.8vw,16px) "DM Sans",sans-serif;letter-spacing:1.1px;}
+    .rihan-intro-loader{width:min(330px,70vw);margin:0 auto;}
+    .rihan-intro-track{height:3px;border-radius:10px;background:#ffffff18;overflow:hidden;}
+    .rihan-intro-fill{height:100%;width:0;background:linear-gradient(90deg,#72a978,#c7dfbc);box-shadow:0 0 15px #a7d19a88;transition:width .18s ease;}
+    .rihan-intro-meta{display:flex;justify-content:space-between;margin-top:11px;color:#9dad96;font:600 9px "DM Sans",sans-serif;letter-spacing:1.7px;}
+    .rihan-intro-percent{color:#dcebd6;font-variant-numeric:tabular-nums;}
+    .rihan-intro-skip{position:absolute;right:26px;bottom:24px;z-index:2;border:1px solid #52694d;border-radius:7px;padding:9px 13px;background:#101a12;color:#c7d9bf;font:600 10px "DM Sans",sans-serif;letter-spacing:.7px;cursor:pointer;transition:background .2s,border-color .2s;}
+    .rihan-intro-skip:hover{background:#1a2a1b;border-color:#9bc89a;}
+    .rihan-intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none;}
+    @keyframes rihanIntroRise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(max-width:520px){.rihan-intro-mark{width:58px;height:58px;margin-bottom:25px}.rihan-intro-name{letter-spacing:-1.3px}.rihan-intro-tagline{margin-bottom:33px}.rihan-intro-skip{right:15px;bottom:15px}}
+    @media(prefers-reduced-motion:reduce){.rihan-intro-inner{animation:none}.rihan-intro-screen,.rihan-intro-fill{transition:none}}
+   `;
+   document.head.append(style);
+
+   const screen=document.createElement("div");
+   screen.className="rihan-intro-screen";
+   screen.setAttribute("role","status");
+   screen.setAttribute("aria-live","polite");
+   const inner=document.createElement("div");inner.className="rihan-intro-inner";
+   const mark=document.createElement("div");mark.className="rihan-intro-mark";mark.textContent=d.initials||"OHR";
+   const kicker=document.createElement("p");kicker.className="rihan-intro-kicker";kicker.textContent="WELCOME TO MY PORTFOLIO";
+   const name=document.createElement("h1");name.className="rihan-intro-name";
+   const fullName=d.name||"Omayer Hasan Rihan";
+   const words=fullName.trim().split(/\s+/);
+   const last=words.pop()||"Rihan";
+   name.append(document.createTextNode(words.join(" ")+" "));
+   const accent=document.createElement("span");accent.textContent=last;name.append(accent);
+   const tagline=document.createElement("p");tagline.className="rihan-intro-tagline";tagline.textContent=d.tagline||"Leadership Through Action.";
+   const loader=document.createElement("div");loader.className="rihan-intro-loader";
+   const track=document.createElement("div");track.className="rihan-intro-track";
+   const fill=document.createElement("div");fill.className="rihan-intro-fill";track.append(fill);
+   const meta=document.createElement("div");meta.className="rihan-intro-meta";
+   const loading=document.createElement("span");loading.textContent="INITIALIZING EXPERIENCE";
+   const percent=document.createElement("span");percent.className="rihan-intro-percent";percent.textContent="0%";
+   meta.append(loading,percent);loader.append(track,meta);
+   inner.append(mark,kicker,name,tagline,loader);
+   const skip=document.createElement("button");skip.className="rihan-intro-skip";skip.type="button";skip.textContent="Skip Intro →";
+   screen.append(inner,skip);document.body.append(screen);document.body.classList.add("rihan-intro-lock");
+
+   const start=performance.now();let value=0,loaded=false,closed=false;
+   const paint=()=>{fill.style.width=value+"%";percent.textContent=Math.round(value)+"%";};
+   const ticker=setInterval(()=>{if(!loaded){value=Math.min(92,value+Math.max(.7,(92-value)*.045));paint();}},70);
+   const close=(skipNow=false)=>{
+     if(closed)return;closed=true;loaded=true;clearInterval(ticker);
+     const finish=()=>{value=100;paint();setTimeout(()=>{screen.classList.add("is-leaving");document.body.classList.remove("rihan-intro-lock");setTimeout(()=>{screen.remove();style.remove();},750);},skipNow?80:310);};
+     const minimum=skipNow?0:Math.max(0,1250-(performance.now()-start));
+     setTimeout(finish,minimum);
+   };
+   skip.addEventListener("click",()=>close(true));
+   window.addEventListener("load",()=>close(false),{once:true});
+   if(document.readyState==="complete")setTimeout(()=>close(false),0);
+   setTimeout(()=>close(false),6500);
+ })();
  const header=`<a class="brand" href="index.html"><span class="brand-mark">OHR</span><span class="brand-name">OMAYER HASAN RIHAN<em>.</em></span></a>
  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i><i></i></button>
  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
