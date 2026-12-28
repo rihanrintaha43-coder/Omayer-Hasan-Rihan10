@@ -1,6 +1,13 @@
 (() => {
  const d=window.PORTFOLIO_DATA||{},$=id=>document.getElementById(id);
  const make=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
+ const projectImages={
+   "Personal Portfolio Website":"project-portfolio.webp",
+   "TVBD Department Coordination":"project-tvbd-coordination.webp",
+   "CW Five-Part Writing Series":"project-writing-series.webp",
+   "Communication & Public Speaking":"project-communication.webp",
+   "Blue Enigma":"blue-enigma-mark.svg"
+ };
  function add(root,cls,parts,index=0){if(!root)return null;const card=make("article",cls+" card reveal");card.style.setProperty("--delay",Math.min(index*65,260)+"ms");parts.forEach(p=>card.append(p));root.append(card);return card;}
  if($("hero-description"))$("hero-description").textContent=d.intro||"";
  if($("hero-role"))$("hero-role").textContent=d.role||"";
@@ -18,7 +25,7 @@
  (d.contributions||[]).forEach((x,i)=>add($("contribution-grid"),"contribution-card",[make("span","project-index",x.number),make("span","project-category",x.category),make("h3","",x.title),make("p","",x.description)],i));
  function projectCard(root,x,i){
    const card=add(root,"project-card",[],i);if(!card)return;
-   const img=make("img","project-thumb");img.src=x.image||"";img.alt=x.imageAlt||x.title;img.loading="lazy";img.decoding="async";img.onerror=()=>{img.classList.add("image-fallback");img.removeAttribute("src");};card.append(img);
+   const img=make("img","project-thumb");img.src=x.image||projectImages[x.title]||"";img.alt=x.imageAlt||x.title;img.loading="lazy";img.decoding="async";img.onerror=()=>{img.classList.add("image-fallback");img.removeAttribute("src");};card.append(img);
    if(x.imageNote)card.append(make("span","image-note",x.imageNote));
    card.append(make("span","project-index",String(i+1).padStart(2,"0")),make("span","project-status",x.status),make("span","project-category",x.category),make("h3","",x.title),make("p","",x.description));
    if(x.url){const a=make("a","project-visit","Explore related platform ↗");a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";card.append(a);}

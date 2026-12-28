@@ -1,0 +1,12 @@
+PREMIUM BLUE UPDATE NOTES
+
+The site uses Fahad Abdur Rahman's Ghost Leader website as a design reference
+for broad visual qualities: considered typography, polished navigation,
+theme switching, subtle motion and layered surfaces. This is an original
+implementation for Omayer Hasan Rihan, not a copy of the reference site's
+branding, text, assets or source code.
+
+The existing OHR profile, organizations, education, skills, experience,
+achievements, notes, challenge, contact, digital card, CV and Blue Enigma
+pages are retained. The Blue Enigma symbol is an original abstract compass /
+orbit mark created for this portfolio.

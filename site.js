@@ -9,12 +9,57 @@
   <div class="nav-group"><a href="organizations.html" data-nav="organizations">Organizations <span>⌄</span></a><div class="nav-menu"><a href="organizations.html#tvbd">TalentVerse Bangladesh</a><a href="organizations.html#ovilashi">Ovilashi Foundation</a><a href="organizations.html#vya">Visionary Youth Alliance</a></div></div>
   <a href="index.html#education" data-nav="education">Education</a><a href="index.html#skills" data-nav="skills">Skills</a>
   <a href="projects.html" data-nav="projects">Projects</a><a href="achievements.html" data-nav="achievements">Achievements</a><a href="blog.html" data-nav="blog">Notes</a><a href="contact.html" data-nav="contact">Contact</a>
-  <div class="nav-group"><a href="#" class="nav-more">More <span>⌄</span></a><div class="nav-menu"><a href="blue-enigma.html">✦ Blue Enigma</a><a href="card.html">Digital Profile Card</a><a href="challenge.html">7-Day Growth Challenge</a><a href="admin.html">Admin Panel</a></div></div></nav><a class="header-action" href="contact.html">Let's Connect <span>↗</span></a>`;
+  <div class="nav-group"><a href="#" class="nav-more">More <span>⌄</span></a><div class="nav-menu"><a href="blue-enigma.html">✦ Blue Enigma</a><a href="card.html">Digital Profile Card</a><a href="challenge.html">7-Day Growth Challenge</a><a href="admin.html">Admin Panel</a></div></div></nav>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/></svg>
+  </button><a class="header-action" href="contact.html">Let's Connect <span>↗</span></a>`;
   const footer = `<a class="brand" href="index.html"><span class="brand-mark">OHR</span><span class="brand-name">OMAYER HASAN RIHAN<em>.</em></span></a><p>© <span id="footer-year"></span> Omayer Hasan Rihan · <a href="mailto:${d.email||""}">Email</a></p><a class="footer-top" href="#top">Back to top ↑</a>`;
 
   document.querySelectorAll("[data-site-header]").forEach(x => x.innerHTML = header);
   document.querySelectorAll("[data-site-footer]").forEach(x => x.innerHTML = footer);
   if ($("footer-year")) $("footer-year").textContent = new Date().getFullYear();
+
+  // Theme switch: dark is the default; remember the visitor's choice.
+  const themeButton = $("theme-toggle");
+  const setTheme = mode => {
+    document.documentElement.dataset.theme = mode;
+    try { localStorage.setItem("ohr-theme", mode); } catch (e) {}
+    if (themeButton) {
+      const next = mode === "dark" ? "light" : "dark";
+      themeButton.setAttribute("aria-label", "Switch to " + next + " theme");
+      themeButton.setAttribute("title", "Switch to " + next + " theme");
+    }
+  };
+  let savedTheme = "dark";
+  try { savedTheme = localStorage.getItem("ohr-theme") || "dark"; } catch (e) {}
+  setTheme(savedTheme === "light" ? "light" : "dark");
+  themeButton?.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+  // One-time OHR signature intro on the home page (5.2 seconds including fade).
+  if (document.body.dataset.page === "home") {
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem("ohr-intro-seen") === "1"; } catch (e) {}
+    if (!alreadySeen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const intro = document.createElement("div");
+      intro.className = "ohr-intro";
+      intro.setAttribute("role", "dialog");
+      intro.setAttribute("aria-label", "Welcome to Omayer Hasan Rihan's portfolio");
+      intro.innerHTML = `<div class="ohr-intro-inner"><div class="ohr-intro-mark">OHR</div><div class="ohr-intro-name">Omayer Hasan Rihan</div><p class="ohr-intro-tagline">Leadership Through Action.</p><div class="ohr-intro-line" aria-hidden="true"></div></div><button class="ohr-intro-skip" type="button">SKIP INTRO ↗</button>`;
+      document.body.appendChild(intro);
+      document.body.style.overflow = "hidden";
+      let closed = false;
+      const closeIntro = () => {
+        if (closed) return; closed = true;
+        try { sessionStorage.setItem("ohr-intro-seen", "1"); } catch (e) {}
+        intro.classList.add("is-leaving");
+        document.body.style.overflow = "";
+        setTimeout(() => intro.remove(), 620);
+      };
+      intro.querySelector(".ohr-intro-skip")?.addEventListener("click", closeIntro);
+      setTimeout(closeIntro, 4600);
+    }
+  }
 
   const menu = $("menu-toggle"), nav = $("main-nav");
   menu?.addEventListener("click", () => {
@@ -149,4 +194,21 @@
   const effect=document.createElement("style");
   effect.textContent=`.ohr-typewriter::after{content:"";display:inline-block;width:2px;height:1em;margin-left:5px;vertical-align:-.12em;background:currentColor;animation:ohrBlink .8s steps(1,end) infinite}@keyframes ohrBlink{50%{opacity:0}}.ohr-cursor-glow{position:fixed;left:0;top:0;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:40;opacity:0;background:radial-gradient(circle,rgba(61,142,255,.16),rgba(48,122,255,.07) 30%,transparent 70%);transition:opacity .2s;will-change:transform}.ohr-cursor-glow.is-visible{opacity:1}@media(max-width:820px){.ohr-cursor-glow{display:none}}@media(prefers-reduced-motion:reduce){.ohr-cursor-glow{display:none}.ohr-typewriter::after{animation:none}}`;
   document.head.append(effect);
+
+  // Gentle title entrance and portrait depth effect (mouse devices only).
+  const heroTitle = document.querySelector(".hero h1");
+  if (heroTitle && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroTitle.classList.add("ohr-title-enter");
+  }
+  const portrait = document.querySelector(".hero-photo");
+  if (portrait && window.matchMedia("(hover:hover) and (pointer:fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    portrait.addEventListener("pointermove", e => {
+      const r = portrait.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      portrait.style.transform = `perspective(900px) rotateY(${(x*9).toFixed(2)}deg) rotateX(${(-y*7).toFixed(2)}deg)`;
+    }, {passive:true});
+    portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
+  }
 })();

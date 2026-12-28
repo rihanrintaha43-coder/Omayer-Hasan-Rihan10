@@ -194,6 +194,12 @@ window.PORTFOLIO_DATA = {
       "category": "PERSONAL DEVELOPMENT",
       "title": "Communication & Public Speaking",
       "description": "Continuing to develop communication, pronunciation, recitation and public-speaking skills through learning and practice."
+    },
+    {
+      "status": "SIGNATURE DIGITAL EXPERIENCE",
+      "category": "INTERACTIVE DESIGN",
+      "title": "Blue Enigma",
+      "description": "An original interactive portfolio experience exploring clarity, consistency, collaboration and contribution through a distinctive blue visual identity."
     }
   ],
   "achievements": [
