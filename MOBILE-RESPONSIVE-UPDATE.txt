@@ -1,0 +1,27 @@
+OMAYER HASAN RIHAN — FULL WEBSITE MOBILE RESPONSIVE UPDATE
+
+This package contains the complete website, not just a CSS patch.
+The shared style.css now includes a final site-wide responsive layer for:
+- phones (including narrow 320–360px screens)
+- larger phones and small tablets
+- tablets and compact laptop widths
+- navigation/menu touch targets
+- responsive grids, profile/gallery imagery, cards, typography and spacing
+- contact/admin forms and horizontally scrollable wide tables
+- Blue Enigma experience and the animated OHR intro
+- reduced-motion accessibility preferences
+
+UPLOAD:
+1. Extract this ZIP.
+2. Upload every file and folder inside the extracted package to the ROOT of the GitHub repository.
+3. Choose Replace files when GitHub asks.
+4. Commit the changes.
+5. Open the live site on a phone and refresh. If the old CSS remains cached, close the tab and reopen the site.
+
+IMPORTANT:
+- Keep style.css and style (1).css together in the repository root; style.css imports style (1).css.
+- Keep all image, JavaScript, SVG, and HTML files in the root as packaged.
+- This is a responsive code update. Real-device testing across every phone/browser has not been performed, so final visual QA on your own phone is still recommended.
+
+
+INTRO FIX: The OHR animated intro now plays on every Home Page load (5.2 seconds total), not only the first visit in a browser session.

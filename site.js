@@ -39,9 +39,6 @@
   // Signature opening inspired by the motion language of the Ghost Leader site.
   // One exact tagline; three short identity words replace the loading bar.
   if (document.body.dataset.page === "home") {
-    let alreadySeen = false;
-    try { alreadySeen = sessionStorage.getItem("ohr-intro-seen") === "1"; } catch (e) {}
-    if (!alreadySeen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const intro = document.createElement("div");
       intro.className = "ohr-intro";
       intro.setAttribute("role", "dialog");
@@ -66,7 +63,6 @@
       let closed = false;
       const closeIntro = () => {
         if (closed) return; closed = true;
-        try { sessionStorage.setItem("ohr-intro-seen", "1"); } catch (e) {}
         intro.classList.add("is-leaving");
         document.body.style.overflow = "";
         document.documentElement.classList.remove("ohr-intro-active");
@@ -74,7 +70,6 @@
       };
       // 4.2s on screen + 1.0s cinematic curtain exit = 5.2s total.
       setTimeout(closeIntro, 4200);
-    }
   }
 
   const menu = $("menu-toggle"), nav = $("main-nav");
