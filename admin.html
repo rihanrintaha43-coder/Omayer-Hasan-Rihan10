@@ -1,1 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Demo | OHR</title><link rel="stylesheet" href="style.css"><style>.admin{max-width:760px;margin:110px auto;padding:30px}.admin textarea{width:100%;padding:12px;background:#101a1c;border:1px solid #344941;color:white;margin:8px 0 18px}.admin label{color:#a8b8b3;font-size:12px}.notice{padding:15px;border:1px solid #6a5b36;color:#d9c99c;line-height:1.7;font-size:12px}</style></head><body><header class="topbar"><a class="brand" href="index.html"><span>OHR</span><small>ADMIN DEMO</small></a><a href="index.html">← Portfolio</a></header><main class="admin"><p class="eyebrow">LOCAL PREVIEW PANEL</p><h1>Admin <em>Demo</em></h1><div class="notice">Browser-only demo: no secure authentication or online database. Changes stay in this browser and are not published for other visitors. Do not enter passwords or sensitive information.</div><p>Preview a local announcement.</p><label for="announcement">Announcement</label><textarea id="announcement" rows="4" placeholder="Write an announcement"></textarea><button class="primary" id="save">Save local preview</button> <button class="secondary" id="clear">Clear</button><p id="status"></p><script>const field=document.getElementById('announcement'),status=document.getElementById('status');field.value=localStorage.getItem('ohr-demo-announcement')||'';document.getElementById('save').onclick=()=>{localStorage.setItem('ohr-demo-announcement',field.value);status.textContent='Saved in this browser only.'};document.getElementById('clear').onclick=()=>{localStorage.removeItem('ohr-demo-announcement');field.value='';status.textContent='Local preview cleared.'};</script></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c09"><title>Admin Demo | Omayer Hasan Rihan</title>
+<link rel="stylesheet" href="style.css?v=rihan2027"></head>
+<body data-page="admin">
+<header class="site-header" data-site-header></header>
+<main class="admin-shell">
+  <p class="eyebrow">LOCAL PREVIEW TOOL</p>
+  <h1>Admin <span style="color:var(--accent)">Demo</span></h1>
+  <div class="info-panel card">
+    <h3>Important notice</h3>
+    <p>This is a browser-only preview tool. It does not have secure authentication, a server database or permission to publish edits to GitHub Pages. Text saved here remains in this browser on this device. Do not enter passwords or private information.</p>
+  </div>
+  <form class="admin-form" id="local-admin-form">
+    <label class="wide">Local announcement<textarea id="announcement" placeholder="Write a preview announcement"></textarea></label>
+    <div class="actions"><button class="btn btn-primary" type="submit">Save local preview</button> <button class="btn btn-outline" type="button" id="clear-preview">Clear</button></div>
+  </form>
+  <p class="admin-status" id="admin-status" aria-live="polite"></p>
+  <a class="text-link" href="index.html">← Back to portfolio</a>
+</main>
+<footer class="site-footer" data-site-footer></footer>
+<script src="data.js?v=rihan2027"></script><script src="site.js?v=rihan2027"></script>
+<script>
+(() => {
+ const field=document.getElementById('announcement');
+ const status=document.getElementById('admin-status');
+ const key='ohr-local-admin-preview';
+ try { field.value=localStorage.getItem(key)||''; } catch(e) {}
+ document.getElementById('local-admin-form').addEventListener('submit',e=>{
+   e.preventDefault();
+   try { localStorage.setItem(key,field.value); status.textContent='Saved in this browser only. The public website has not changed.'; }
+   catch(err) { status.textContent='Local storage is unavailable in this browser.'; }
+ });
+ document.getElementById('clear-preview').addEventListener('click',()=>{
+   try { localStorage.removeItem(key); field.value=''; status.textContent='Local preview cleared.'; }
+   catch(err) { status.textContent='Local storage is unavailable in this browser.'; }
+ });
+})();
+</script>
+</body></html>

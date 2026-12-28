@@ -1,14 +1,19 @@
 window.PORTFOLIO_DATA = {
   "name": "Omayer Hasan Rihan",
+  "initials": "OHR",
   "role": "President, TalentVerse Bangladesh",
   "roleShort": "President · TalentVerse Bangladesh",
   "tagline": "Leadership Through Action.",
-  "intro": "A student and youth leader focused on teamwork, communication and meaningful opportunities for young people.",
-  "about": "I am Omayer Hasan Rihan, a student and youth leader serving as President of TalentVerse Bangladesh (TVBD). My interests include youth leadership, teamwork, communication and organizational development. I value consistent learning, responsibility and practical contribution. Through organizational involvement, I am developing my ability to coordinate teams, communicate clearly and follow through on shared goals.",
+  "intro": "A student and youth organizer focused on leadership, communication, teamwork and meaningful contribution. I believe progress comes from responsibility, consistency and learning through action.",
+  "about": "I am Omayer Hasan Rihan, a student and youth organizer serving as President of TalentVerse Bangladesh (TVBD). My interests include youth leadership, teamwork, communication and organizational development. Through organizational involvement, I am developing my ability to coordinate teams, communicate clearly, follow up on responsibilities and contribute to shared goals. I value honest work, continuous learning and practical progress.",
   "location": "Bangladesh",
-  "photo": "WhatsApp Image 2026-12-26 at 10.43.16 PM.jpeg",
+  "photo": "profile-rihan.webp",
   "email": "",
   "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/rihanrintaha43-coder"
+    },
     {
       "label": "Facebook",
       "url": ""
@@ -16,24 +21,20 @@ window.PORTFOLIO_DATA = {
     {
       "label": "LinkedIn",
       "url": ""
-    },
-    {
-      "label": "GitHub",
-      "url": ""
     }
   ],
   "stats": [
     {
-      "value": "4+",
-      "label": "Months of departmental coordination experience"
+      "value": "4+ Months",
+      "label": "Department coordination experience"
     },
     {
-      "value": "3",
+      "value": "03",
       "label": "Youth organizations and communities"
     },
     {
       "value": "01",
-      "label": "President, TalentVerse Bangladesh"
+      "label": "President · TalentVerse Bangladesh"
     },
     {
       "value": "2026",
@@ -48,7 +49,7 @@ window.PORTFOLIO_DATA = {
       "role": "President",
       "period": "December 2026 – Present",
       "motto": "Where Talent Meets Opportunity",
-      "description": "A youth-focused organization that connects young people with opportunities to discover, develop and showcase their abilities. As President, I support team coordination, departmental follow-up, member engagement and organizational activities."
+      "description": "Serving as President with a focus on departmental follow-up, team coordination, member engagement and organizational activity monitoring. Current contributions include checking departmental status, following up on assigned responsibilities, coordinating page-post tasks and supporting team communication."
     },
     {
       "id": "ovilashi",
@@ -57,7 +58,7 @@ window.PORTFOLIO_DATA = {
       "role": "General Member",
       "period": "General Membership",
       "motto": "Community Participation",
-      "description": "A community membership through which I continue to learn about teamwork, participation and contributing to shared initiatives."
+      "description": "Participating as a General Member and building experience in teamwork, community awareness and contributing to shared initiatives."
     },
     {
       "id": "vya",
@@ -65,39 +66,39 @@ window.PORTFOLIO_DATA = {
       "name": "Visionary Youth Alliance",
       "role": "General Member",
       "period": "General Membership",
-      "motto": "Youth Engagement",
-      "description": "A youth community where I participate as a General Member and continue developing my understanding of teamwork and youth engagement."
+      "motto": "Where Vision Meets Action",
+      "description": "Participating as a General Member in a youth-focused community, with an interest in collaboration, personal development and youth engagement."
     }
   ],
   "experience": [
     {
-      "period": "December 2026 – Present",
+      "period": "DECEMBER 2026 – PRESENT",
       "title": "President",
-      "organization": "TalentVerse Bangladesh",
-      "description": "Supporting organizational coordination, departmental monitoring, member engagement and follow-up of assigned activities."
+      "organization": "TalentVerse Bangladesh (TVBD)",
+      "description": "Supporting organizational coordination, departmental status monitoring, member engagement, task follow-up and communication across teams."
     },
     {
-      "period": "4+ Months",
+      "period": "4+ MONTHS",
       "title": "Department Coordination Experience",
-      "organization": "TalentVerse Bangladesh",
-      "description": "Contributed to departmental follow-up, task coordination, member communication and activity monitoring."
+      "organization": "TalentVerse Bangladesh (TVBD)",
+      "description": "Contributed to departmental follow-up, member communication, task coordination and activity monitoring."
     },
     {
-      "period": "General Membership",
-      "title": "Community Participation",
-      "organization": "Ovilashi Foundation & Visionary Youth Alliance",
-      "description": "Building experience through participation in youth and community-focused organizations."
+      "period": "ONGOING",
+      "title": "Youth & Community Participation",
+      "organization": "Ovilashi Foundation · Visionary Youth Alliance",
+      "description": "Building experience through participation as a General Member in youth and community-focused organizations."
     }
   ],
   "education": [
     {
-      "period": "2027 Academic Year",
+      "period": "2027 ACADEMIC YEAR",
       "title": "Class 10",
       "institution": "Farid Ahmed Bhuyan Academy",
-      "description": "Continuing secondary education."
+      "description": "Continuing secondary education alongside personal development and organizational responsibilities."
     },
     {
-      "period": "Classes 6–8",
+      "period": "CLASSES 6–8",
       "title": "Previous Studies",
       "institution": "Khilpara M.L. High School",
       "description": "Earlier secondary school education."
@@ -106,43 +107,43 @@ window.PORTFOLIO_DATA = {
   "skills": [
     {
       "name": "Leadership",
-      "description": "Taking responsibility and supporting shared goals."
+      "description": "Taking responsibility, supporting shared goals and learning to lead through consistent action."
     },
     {
       "name": "Team Coordination",
-      "description": "Following up on tasks and helping teams stay aligned."
+      "description": "Following up on assigned tasks and helping teams stay informed and aligned."
     },
     {
       "name": "Communication",
-      "description": "Sharing information clearly and respectfully."
+      "description": "Sharing information clearly, listening carefully and communicating respectfully."
     },
     {
-      "name": "Public Speaking",
-      "description": "Developing confidence in structured speaking and presentation."
+      "name": "Public Speaking Development",
+      "description": "Continuously developing confidence in structured speaking and presentation."
     },
     {
       "name": "Organizational Development",
-      "description": "Learning how teams, roles and processes work together."
+      "description": "Learning how teams, roles, processes and responsibilities work together."
     },
     {
       "name": "Problem Solving",
-      "description": "Breaking challenges into practical next steps."
+      "description": "Understanding challenges and identifying practical next steps."
     },
     {
       "name": "Time Management",
-      "description": "Organizing responsibilities and priorities."
+      "description": "Organizing responsibilities, priorities and follow-up."
     },
     {
       "name": "Content Coordination",
-      "description": "Tracking assigned page content and submission progress."
+      "description": "Coordinating assigned page content and tracking member submissions."
     }
   ],
   "contributions": [
     {
       "number": "01",
       "category": "ORGANIZATIONAL COORDINATION",
-      "title": "Department Follow-up",
-      "description": "Supporting regular status updates, task follow-up and communication across TVBD departments."
+      "title": "Department Status Follow-up",
+      "description": "Collecting current department status, active-member information and updates on ongoing work."
     },
     {
       "number": "02",
@@ -153,28 +154,46 @@ window.PORTFOLIO_DATA = {
     {
       "number": "03",
       "category": "CONTENT COORDINATION",
-      "title": "Page Activity Tracking",
-      "description": "Coordinating assigned social media page-post tasks and tracking member submissions and completion."
+      "title": "Social Media Task Tracking",
+      "description": "Assigning page-post tasks, tracking submissions and recording completion or non-submission."
+    },
+    {
+      "number": "04",
+      "category": "WRITING & TEAM SUPPORT",
+      "title": "Five-Part Writing Series",
+      "description": "Supported follow-up around the CW Department's five-part writing series, which was reported as completed."
+    },
+    {
+      "number": "05",
+      "category": "MEETING & LEARNING",
+      "title": "Communication Development Sessions",
+      "description": "Participated in learning and discussion activities covering communication, pronunciation, recitation and public speaking."
     }
   ],
   "projects": [
     {
-      "status": "PERSONAL PROJECT",
+      "status": "PERSONAL DIGITAL PROJECT",
       "category": "WEB DEVELOPMENT",
       "title": "Personal Portfolio Website",
-      "description": "Developing a multi-page personal website to present my profile, leadership experience, education, skills and achievements."
+      "description": "Building and maintaining a multi-page digital portfolio to present profile information, education, organizational involvement, skills, experience and achievements."
     },
     {
       "status": "ORGANIZATIONAL WORK",
       "category": "TEAM OPERATIONS",
-      "title": "Department Coordination",
-      "description": "Supporting team communication, activity follow-up and member engagement as part of my organizational responsibilities."
+      "title": "TVBD Department Coordination",
+      "description": "Supporting departmental monitoring, communication, member engagement and follow-up on assigned activities."
     },
     {
-      "status": "ONGOING LEARNING",
+      "status": "COMPLETED DEPARTMENT WORK",
+      "category": "WRITING & CONTENT",
+      "title": "CW Five-Part Writing Series",
+      "description": "A five-part writing series prepared by the CW Department and reported as completed."
+    },
+    {
+      "status": "ONGOING DEVELOPMENT",
       "category": "PERSONAL DEVELOPMENT",
       "title": "Communication & Public Speaking",
-      "description": "Continuing to build practical communication and public-speaking skills through learning and practice."
+      "description": "Continuing to develop communication, pronunciation, recitation and public-speaking skills through learning and practice."
     }
   ],
   "achievements": [
@@ -197,8 +216,14 @@ window.PORTFOLIO_DATA = {
       "body": "I believe leadership is built through everyday actions. A leader should understand the team's needs, make responsibilities clear and stay accountable for follow-up. Recognition matters less than the trust created by consistent work. I am continuing to learn these lessons through my responsibilities and experiences."
     },
     {
+      "category": "TEAMWORK",
+      "title": "Progress Is a Team Effort",
+      "intro": "Strong teams grow through clear communication, shared responsibility and consistent participation.",
+      "body": "A team becomes stronger when everyone understands their role and has the opportunity to contribute. Listening, respectful discussion and regular updates help people work toward shared goals. I want to keep improving how I support teamwork and coordination."
+    },
+    {
       "category": "COMMUNICATION",
-      "title": "Why Clear Communication Matters in a Team",
+      "title": "Why Clear Communication Matters",
       "intro": "Good teamwork depends on shared understanding, respectful communication and reliable updates.",
       "body": "When expectations are clear, people can focus on their responsibilities and ask for help when needed. Listening is just as important as speaking. I am working to improve how I share information, follow up on tasks and contribute to constructive team discussions."
     },
@@ -221,6 +246,10 @@ window.PORTFOLIO_DATA = {
     {
       "title": "Continuous Learning",
       "description": "Use feedback and experience to improve skills, habits and decision-making."
+    },
+    {
+      "title": "Accountability",
+      "description": "Be clear about progress, acknowledge delays and keep commitments visible."
     }
   ],
   "challenge": [
