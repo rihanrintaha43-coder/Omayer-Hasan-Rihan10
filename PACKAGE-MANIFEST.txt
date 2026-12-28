@@ -1,0 +1,14 @@
+OHR PREMIUM WEBSITE UPDATE PACKAGE
+Build: 2026-12-29
+Replace: site.js, home.js, pages.js, blue-enigma-mark.svg
+Documentation: README-UPLOAD-BN.md
+
+Existing repository files intentionally preserved:
+index.html and all other HTML pages; data.js; style.css; style (1).css;
+profile-rihan.webp; project-portfolio.webp; project-tvbd-coordination.webp;
+project-writing-series.webp; project-communication.webp; blue-enigma.js.
+
+Features included: responsive glass navigation, mobile drawer, page loader,
+5.2-second OHR intro, stat counters, card spotlight, project category filters,
+digital profile QR panel, challenge progress ring, and responsive typography.
+Challenge completion badge export/share buttons included.

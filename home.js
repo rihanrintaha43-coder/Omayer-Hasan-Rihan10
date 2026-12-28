@@ -2,11 +2,11 @@
  const d=window.PORTFOLIO_DATA||{},$=id=>document.getElementById(id);
  const make=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
  const projectImages={
-   "Personal Portfolio Website":"project-portfolio.webp",
-   "TVBD Department Coordination":"project-tvbd-coordination.webp",
-   "CW Five-Part Writing Series":"project-writing-series.webp",
-   "Communication & Public Speaking":"project-communication.webp",
-   "Blue Enigma":"blue-enigma-mark.svg"
+   "Personal Portfolio Website":"./project-portfolio.webp",
+   "TVBD Department Coordination":"./project-tvbd-coordination.webp",
+   "CW Five-Part Writing Series":"./project-writing-series.webp",
+   "Communication & Public Speaking":"./project-communication.webp",
+   "Blue Enigma":"./blue-enigma-mark.svg"
  };
  function add(root,cls,parts,index=0){if(!root)return null;const card=make("article",cls+" card reveal");card.style.setProperty("--delay",Math.min(index*65,260)+"ms");parts.forEach(p=>card.append(p));root.append(card);return card;}
  if($("hero-description"))$("hero-description").textContent=d.intro||"";

@@ -2,6 +2,282 @@
   const d = window.PORTFOLIO_DATA || {};
   const $ = id => document.getElementById(id);
 
+  // Load the small responsive override without replacing the original stylesheet.
+  if (!document.getElementById("ohr-responsive-update")) {
+    const updateStyle = document.createElement("style");
+    updateStyle.id = "ohr-responsive-update";
+    updateStyle.textContent = "\n/* OHR RESPONSIVE WEBSITE UPDATE — dynamically loaded by site.js */\n:where(.org-card,.timeline-item,.education-card,.skill-card,.project-card,.contribution-card,\n.achievement-item,.principle-card,.gallery-feature,.extra-card,.testimonial-card,\n.info-panel,.org-detail,.digital-card) { box-sizing:border-box; min-width:0; }\n:where(.org-card,.timeline-item,.education-card,.skill-card,.project-card,.contribution-card,\n.principle-card,.extra-card,.testimonial-card,.info-panel,.org-detail,.digital-card) { overflow-wrap:anywhere; }\n.org-card { padding:clamp(22px,2.2vw,30px)!important; }\n.timeline-item { padding:24px 28px!important; }\n.education-card,.contribution-card,.project-card,.extra-card,.testimonial-card,\n.info-panel,.org-detail,.digital-card { padding:clamp(22px,2.2vw,30px)!important; }\n.skill-card { padding:clamp(22px,2.3vw,31px)!important; gap:clamp(15px,1.9vw,23px)!important; align-items:flex-start; }\n.skill-card > div { flex:1 1 auto; min-width:0; }\n.principle-card { padding:clamp(22px,2.3vw,31px)!important; gap:12px!important; min-height:0!important; }\n.achievement-item { padding:22px 18px!important; gap:18px!important; }\n.project-card .project-thumb { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; margin:0 0 16px; }\n.gallery-feature { grid-template-columns:minmax(145px,190px) minmax(0,1fr)!important; align-items:center; gap:clamp(18px,2.5vw,30px)!important; padding:clamp(18px,2vw,26px)!important; }\n.gallery-feature > img { display:block; width:min(100%,190px)!important; height:224px!important; max-height:224px!important; aspect-ratio:4/5; margin:0 auto; object-fit:cover; object-position:center 28%; border-radius:16px!important; }\n.gallery-feature > div { min-width:0; padding:8px 4px!important; }\n.heading-note,.page-intro,.hero-description,.org-card > p:not(.org-motto),\n.about-content > p:not(.eyebrow),.timeline-item > p,.education-card > p,.skill-card p,\n.project-card > p,.contribution-card > p,.achievement-item > p,.principle-card > p,\n.gallery-feature > div > p:last-child,.extra-card > p:not(.eyebrow),.testimonial-card > p,\n.info-panel > p:not(.eyebrow),.org-detail p:not(.org-detail-role),\n.contact-inner > p:not(.eyebrow),.digital-card > p,.challenge-item span {\n font-size:clamp(18px,calc(1.1vw + 13px),24px)!important; line-height:1.8!important;\n}\n.ohr-intro { min-height:100vh; min-height:100dvh; padding:clamp(18px,3vw,34px); }\n.ohr-intro-inner { width:min(640px,94vw); padding:clamp(16px,3vw,28px); }\n.ohr-intro-mark { width:108px!important; height:108px!important; border-radius:50%!important; margin:0 auto 32px!important; }\n.ohr-intro-mark:before { inset:-12px!important; border-radius:50%!important; }\n.ohr-intro-mark:after { inset:-26px!important; border-radius:50%!important; }\n.ohr-orbit { border-radius:50%!important; }\n.ohr-orbit-a { inset:-19px!important; }\n.ohr-orbit-b { inset:-31px!important; }\n.ohr-intro-name span { display:inline; }\n@media(max-width:820px) {\n .heading-note,.page-intro,.hero-description,.org-card > p:not(.org-motto),\n .about-content > p:not(.eyebrow),.timeline-item > p,.education-card > p,.skill-card p,\n .project-card > p,.contribution-card > p,.achievement-item > p,.principle-card > p,\n .gallery-feature > div > p:last-child,.extra-card > p:not(.eyebrow),.testimonial-card > p,\n .info-panel > p:not(.eyebrow),.contact-inner > p:not(.eyebrow) { font-size:19px!important; line-height:1.78!important; }\n .gallery-feature { grid-template-columns:minmax(125px,170px) minmax(0,1fr)!important; }\n .gallery-feature > img { width:min(100%,170px)!important; height:205px!important; max-height:205px!important; }\n .skill-card,.principle-card { padding:22px 23px!important; }\n}\n@media(max-width:560px) {\n .gallery-feature { grid-template-columns:1fr!important; gap:16px!important; padding:19px!important; text-align:left; }\n .gallery-feature > img { width:158px!important; height:196px!important; max-height:196px!important; }\n .gallery-feature > div { padding:2px 3px!important; }\n .skill-card,.principle-card,.org-card,.education-card,.project-card,.contribution-card,\n .extra-card,.testimonial-card,.info-panel { padding:20px 18px!important; }\n .timeline-item { padding:19px 18px!important; }\n .achievement-item { grid-template-columns:70px minmax(0,1fr)!important; gap:12px!important; }\n .ohr-intro-mark { width:92px!important; height:92px!important; margin-bottom:28px!important; }\n .ohr-intro-name { font-size:clamp(23px,7vw,31px)!important; }\n .ohr-intro-tagline { font-size:13px!important; }\n}\n";
+
+    updateStyle.textContent += String.raw`
+/* GHOST-LEADER-INSPIRED OHR DESIGN SYSTEM — original implementation */
+:root {
+  --ohr-brand: #287a50;
+  --ohr-brand-bright: #3fae7c;
+  --ohr-brand-soft: #7fddb0;
+  --ohr-panel-glass: color-mix(in srgb, var(--panel, #121d16) 78%, transparent);
+  --ohr-ease: cubic-bezier(.2,.8,.2,1);
+}
+html { scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
+body { -webkit-font-smoothing: antialiased; }
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  min-height: 78px; padding: 0 clamp(16px,4.5vw,64px);
+  background: color-mix(in srgb, var(--bg, #080c09) 82%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--line, #304333) 76%, transparent);
+  backdrop-filter: blur(20px) saturate(1.22);
+  -webkit-backdrop-filter: blur(20px) saturate(1.22);
+  box-shadow: 0 8px 32px rgba(0,0,0,.08);
+}
+.brand { gap: 12px; text-decoration: none; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--ohr-brand-soft) 48%, var(--line, #304333));
+  color: #f1fff6;
+  background: linear-gradient(145deg, #287a50, #123c2b 72%, #0b1d16);
+  box-shadow: 0 7px 24px rgba(40,122,80,.28), inset 0 1px 0 rgba(255,255,255,.18);
+  font-size: 11px; letter-spacing: .8px;
+}
+.brand-name { font-size: 12px; letter-spacing: 1.3px; }
+.main-nav { gap: clamp(7px,1.05vw,16px); }
+.main-nav > a, .nav-group > a {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 10px 9px; border-radius: 10px;
+  font-size: clamp(10px,.82vw,12px); font-weight: 600;
+  color: var(--muted, #b0bca9);
+  transition: color .2s, background .2s, transform .2s;
+}
+.main-nav > a:hover, .nav-group > a:hover,
+.main-nav a.active {
+  color: var(--text, #f4f6ef);
+  background: color-mix(in srgb, var(--ohr-brand) 16%, transparent);
+}
+.main-nav a.active:after { display: none; }
+.nav-group > a span { color: var(--ohr-brand-soft); }
+.nav-menu {
+  top: calc(100% + 9px); left: 0; min-width: 220px;
+  padding: 9px; gap: 3px;
+  background: var(--ohr-panel-glass);
+  border: 1px solid var(--line, #304333);
+  border-radius: 16px;
+  box-shadow: 0 22px 60px rgba(0,0,0,.28);
+  backdrop-filter: blur(20px);
+}
+.nav-menu a {
+  display: block; padding: 10px 12px; border-radius: 9px;
+  font-size: 12px; color: var(--muted, #b0bca9);
+}
+.nav-menu a:hover { background: color-mix(in srgb, var(--ohr-brand) 18%, transparent); color: var(--text, #f4f6ef); }
+.header-action {
+  padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 45%, var(--line, #304333));
+  border-radius: 11px; font-size: 11px; font-weight: 700;
+  background: color-mix(in srgb, var(--ohr-brand) 10%, transparent);
+  transition: transform .25s var(--ohr-ease), background .25s;
+}
+.header-action:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--ohr-brand) 20%, transparent); }
+.menu-toggle {
+  width: 42px; height: 42px; border-radius: 12px;
+  border: 1px solid var(--line, #304333);
+  background: var(--panel, #121d16); cursor: pointer;
+}
+.menu-toggle i { width: 19px; margin: 4px auto; border-radius: 2px; transition: transform .25s, opacity .2s; }
+.menu-toggle[aria-expanded="true"] i:first-child { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] i:last-child { transform: translateY(-6px) rotate(-45deg); }
+.ohr-nav-scrim {
+  position: fixed; inset: 78px 0 0; z-index: 88;
+  border: 0; padding: 0; background: rgba(0,0,0,.48);
+  backdrop-filter: blur(3px); opacity: 0; visibility: hidden;
+  transition: opacity .28s, visibility .28s;
+}
+.ohr-nav-scrim.is-open { opacity: 1; visibility: visible; }
+@media (min-width: 961px) {
+  .ohr-nav-scrim { display: none !important; }
+}
+@media (max-width: 960px) {
+  .site-header { min-height: 72px; padding: 0 18px; gap: 12px; }
+  .menu-toggle { display: block; order: 3; }
+  .theme-toggle { margin-left: auto; }
+  .header-action { display: none; }
+  .main-nav {
+    position: fixed !important; z-index: 101;
+    left: 12px; top: 82px; bottom: 12px;
+    width: min(86vw, 360px); height: auto; max-height: calc(100dvh - 94px);
+    display: flex !important; flex-direction: column; align-items: stretch;
+    justify-content: flex-start; gap: 4px; overflow-y: auto; overscroll-behavior: contain;
+    padding: 18px 14px calc(22px + env(safe-area-inset-bottom)) !important;
+    border: 1px solid var(--line, #304333); border-radius: 22px;
+    background: var(--panel, #121d16);
+    box-shadow: 0 26px 80px rgba(0,0,0,.42);
+    transform: translateX(calc(-100% - 24px)); opacity: 0; visibility: hidden;
+    transition: transform .34s var(--ohr-ease), opacity .25s, visibility .34s;
+  }
+  .main-nav.open { transform: translateX(0); opacity: 1; visibility: visible; }
+  .main-nav > a, .nav-group > a {
+    width: 100%; min-height: 44px; padding: 12px 14px;
+    border-radius: 12px; font-size: 14px; justify-content: space-between;
+  }
+  .nav-group { width: 100%; }
+  .nav-menu {
+    position: static; min-width: 0; width: 100%; margin: 5px 0 8px;
+    padding: 7px; border-radius: 13px; box-shadow: none;
+    background: color-mix(in srgb, var(--bg, #080c09) 70%, transparent);
+  }
+  .nav-menu a { padding: 11px 12px; font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .site-header { min-height: 68px; }
+  .brand-mark { width: 38px; height: 38px; }
+  .brand-name { font-size: 9px; letter-spacing: .65px; }
+  .ohr-nav-scrim { inset: 68px 0 0; }
+  .main-nav { top: 76px; max-height: calc(100dvh - 88px); }
+}
+.card {
+  position: relative; isolation: isolate;
+  transition: transform .3s var(--ohr-ease), box-shadow .3s, border-color .3s;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(300px circle at var(--ohr-mx,50%) var(--ohr-my,0%),
+    color-mix(in srgb, var(--ohr-brand-bright) 12%, transparent), transparent 70%);
+  opacity: 0; transition: opacity .3s;
+}
+.card:hover::before { opacity: 1; }
+.card:hover { transform: translateY(-4px); }
+.page-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 84% 8%, color-mix(in srgb, var(--ohr-brand) 20%, transparent), transparent 52%),
+    linear-gradient(180deg, color-mix(in srgb, var(--panel, #121d16) 32%, transparent), transparent);
+}
+.page-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .16;
+  background-image: linear-gradient(var(--line, #304333) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--line, #304333) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse at 78% 15%, #000, transparent 68%);
+}
+.hero { isolation: isolate; }
+.hero::before { opacity: .75; }
+.hero-glow { filter: blur(70px); }
+.hero-orbit { border-color: color-mix(in srgb, var(--ohr-brand-soft) 48%, transparent); }
+.hero-orbit.outer { border-color: color-mix(in srgb, var(--ohr-brand-bright) 22%, transparent); }
+.hero-photo { box-shadow: 0 28px 90px rgba(0,0,0,.32), 0 0 40px color-mix(in srgb, var(--ohr-brand) 18%, transparent); }
+.section-heading { align-items: flex-end; }
+.section-heading h2, .page-title { letter-spacing: -.035em; }
+.heading-note, .page-intro { max-width: 440px; }
+.org-card, .skill-card, .principle-card, .project-card, .contribution-card,
+.education-card, .extra-card, .testimonial-card, .info-panel, .org-detail,
+.digital-card, .gallery-feature, .timeline-item {
+  border-radius: 18px;
+}
+.project-card .project-thumb {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; border-radius: 12px; background: var(--panel, #121d16);
+}
+.project-card .project-thumb.image-fallback { display: none; }
+.project-filters {
+  display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 14px;
+  margin: 0 0 10px; scrollbar-width: none;
+}
+.project-filters::-webkit-scrollbar { display: none; }
+.project-filter {
+  flex: 0 0 auto; border: 1px solid var(--line, #304333);
+  border-radius: 999px; background: var(--panel, #121d16);
+  color: var(--muted, #b0bca9); padding: 9px 16px;
+  font: 700 11px Manrope, sans-serif; cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s, transform .2s;
+}
+.project-filter:hover { transform: translateY(-2px); border-color: var(--ohr-brand-bright); color: var(--text, #f4f6ef); }
+.project-filter[aria-pressed="true"] { color: #fff; border-color: var(--ohr-brand); background: linear-gradient(120deg,var(--ohr-brand),var(--ohr-brand-bright)); }
+.project-card[hidden] { display: none !important; }
+.digital-qr {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin-top: 22px; padding: 14px; border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 32%, var(--line, #304333));
+  border-radius: 14px; background: rgba(255,255,255,.035);
+}
+.digital-qr img {
+  display: block; width: 116px; height: 116px; padding: 7px;
+  border-radius: 10px; background: #fff; object-fit: contain;
+}
+.digital-qr p { max-width: 250px; margin: 0; color: var(--muted, #b0bca9); font-size: 13px; line-height: 1.65; }
+.ohr-challenge-ring {
+  display: flex; align-items: center; gap: 18px; margin: 18px 0 20px;
+  padding: 15px 17px; border: 1px solid var(--line, #304333);
+  border-radius: 16px; background: rgba(255,255,255,.025);
+}
+.ohr-challenge-ring svg { width: 94px; height: 94px; flex: 0 0 94px; transform: rotate(-90deg); }
+.ohr-challenge-ring circle { fill: none; stroke-width: 8; }
+.ohr-challenge-ring .track { stroke: color-mix(in srgb, var(--muted, #b0bca9) 20%, transparent); }
+.ohr-challenge-ring .progress {
+  stroke: var(--ohr-brand-bright); stroke-linecap: round;
+  stroke-dasharray: 276.46; stroke-dashoffset: 276.46;
+  transition: stroke-dashoffset .65s var(--ohr-ease);
+}
+.ohr-challenge-ring .ring-value {
+  transform: rotate(90deg); transform-origin: 50% 50%;
+  fill: var(--text, #f4f6ef); font: 800 18px Manrope, sans-serif;
+}
+.ohr-challenge-ring strong { display: block; color: var(--text, #f4f6ef); font: 800 15px Manrope, sans-serif; }
+.ohr-challenge-ring small { display: block; margin-top: 5px; color: var(--muted, #b0bca9); font-size: 12px; line-height: 1.6; }
+.ohr-page-loader {
+  position: fixed; inset: 0; z-index: 99990; display: grid; place-items: center;
+  background: #06100b; color: #eef7f1; opacity: 1; visibility: visible;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+.ohr-page-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.ohr-page-loader-inner { display: grid; justify-items: center; gap: 17px; text-align: center; padding: 24px; }
+.ohr-page-loader-mark {
+  width: 64px; height: 64px; display: grid; place-items: center; position: relative;
+  border-radius: 19px; color: white; font: 900 15px Manrope, sans-serif; letter-spacing: 1px;
+  background: linear-gradient(135deg,#287a50,#143d2c);
+  box-shadow: 0 12px 40px rgba(40,122,80,.28);
+}
+.ohr-page-loader-mark::before, .ohr-page-loader-mark::after {
+  content: ""; position: absolute; inset: -9px; border: 1.5px solid #79d6ab;
+  border-top-color: transparent; border-radius: 50%; animation: ohrPageSpin 1.2s linear infinite;
+}
+.ohr-page-loader-mark::after { inset: -16px; border-color: #3fae7c66; border-bottom-color: #8ce6bc; animation-direction: reverse; animation-duration: 1.8s; }
+.ohr-page-loader-label { color: #c9e9d8; font: 700 10px Manrope, sans-serif; letter-spacing: 2.4px; }
+@keyframes ohrPageSpin { to { transform: rotate(360deg); } }
+.site-footer {
+  padding: 28px clamp(18px,5vw,72px);
+  border-top: 1px solid var(--line, #304333);
+  background: color-mix(in srgb, var(--panel, #121d16) 40%, transparent);
+}
+.back-top { z-index: 120; border-radius: 13px; backdrop-filter: blur(12px); }
+@media(max-width:820px) {
+  .section-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .heading-note,.page-intro { max-width: 100%; }
+  .ohr-challenge-ring { gap: 13px; }
+}
+@media(max-width:560px) {
+  .ohr-challenge-ring { padding: 12px; gap: 11px; }
+  .ohr-challenge-ring svg { width: 78px; height: 78px; flex-basis: 78px; }
+  .digital-qr { align-items: flex-start; }
+  .digital-qr img { width: 100px; height: 100px; }
+  .page-hero { padding-top: 58px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ohr-page-loader-mark::before,.ohr-page-loader-mark::after { animation: none; }
+  .card,.card::before,.nav-menu,.main-nav { transition-duration: .01ms !important; }
+}
+`;
+
+    updateStyle.textContent += String.raw`
+.ohr-challenge-completion {
+  margin-top: 18px; padding: 20px; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 45%, var(--line, #304333));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ohr-brand) 17%, var(--panel, #121d16)), var(--panel, #121d16));
+}
+.ohr-challenge-completion[hidden] { display:none !important; }
+.ohr-challenge-completion > strong { display:block; color:var(--text,#f4f6ef); font:800 17px Manrope,sans-serif; }
+.ohr-challenge-completion > p { margin:7px 0 15px; color:var(--muted,#b0bca9); font-size:13px; line-height:1.7; }
+.ohr-challenge-actions { display:flex; flex-wrap:wrap; gap:9px; }
+.ohr-challenge-actions .btn { cursor:pointer; border:0; }
+`;
+    document.head.appendChild(updateStyle);
+  }
+
   const header = `<a class="brand" href="index.html"><span class="brand-mark">OHR</span><span class="brand-name">OMAYER HASAN RIHAN<em>.</em></span></a>
   <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i><i></i></button>
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
@@ -64,24 +340,65 @@
       const closeIntro = () => {
         if (closed) return; closed = true;
         intro.classList.add("is-leaving");
-        document.body.style.overflow = "";
-        document.documentElement.classList.remove("ohr-intro-active");
-        setTimeout(() => intro.remove(), 1000);
+        // Keep the page locked until the complete 1-second exit animation ends.
+        setTimeout(() => {
+          intro.remove();
+          document.body.style.overflow = "";
+          document.documentElement.classList.remove("ohr-intro-active");
+        }, 1000);
       };
-      // 4.2s on screen + 1.0s cinematic curtain exit = 5.2s total.
+      // 4.2s visible intro + 1.0s smooth exit = 5.2s total.
       setTimeout(closeIntro, 4200);
   }
 
+
+  if (document.body.dataset.page !== "home") {
+    const loader = document.createElement("div");
+    loader.className = "ohr-page-loader";
+    loader.setAttribute("aria-hidden", "true");
+    loader.innerHTML = `<div class="ohr-page-loader-inner">
+      <div class="ohr-page-loader-mark">OHR</div>
+      <div class="ohr-page-loader-label">OMAYER HASAN RIHAN</div>
+    </div>`;
+    document.body.appendChild(loader);
+    let loaderClosed = false;
+    const finishPageLoader = () => {
+      if (loaderClosed) return;
+      loaderClosed = true;
+      loader.classList.add("is-hidden");
+      setTimeout(() => loader.remove(), 520);
+    };
+    window.addEventListener("load", () => setTimeout(finishPageLoader, 120), { once: true });
+    setTimeout(finishPageLoader, 1500);
+  }
+
   const menu = $("menu-toggle"), nav = $("main-nav");
-  menu?.addEventListener("click", () => {
-    const opened = nav.classList.toggle("open");
-    menu.setAttribute("aria-expanded", String(opened));
-  });
+  const navScrim = document.createElement("button");
+  navScrim.className = "ohr-nav-scrim";
+  navScrim.type = "button";
+  navScrim.setAttribute("aria-label", "Close navigation menu");
+  document.body.appendChild(navScrim);
+  const closeNavigation = () => {
+    nav?.classList.remove("open");
+    menu?.setAttribute("aria-expanded", "false");
+    navScrim.classList.remove("is-open");
+    document.body.classList.remove("ohr-menu-open");
+  };
+  const openNavigation = () => {
+    if (!nav) return;
+    nav.classList.add("open");
+    menu?.setAttribute("aria-expanded", "true");
+    navScrim.classList.add("is-open");
+    document.body.classList.add("ohr-menu-open");
+  };
+  menu?.addEventListener("click", () => nav?.classList.contains("open") ? closeNavigation() : openNavigation());
+  navScrim.addEventListener("click", closeNavigation);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeNavigation(); });
   nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", e => {
     if (a.classList.contains("nav-more")) {
       e.preventDefault(); a.parentElement.classList.toggle("open"); return;
     }
-    if (!a.closest(".nav-menu")) { nav.classList.remove("open"); menu?.setAttribute("aria-expanded", "false"); }
+    if (!a.closest(".nav-menu")) closeNavigation();
   }));
 
   const page = document.body.dataset.page;
@@ -97,11 +414,21 @@
 
   function revealAll() {
     const list = document.querySelectorAll(".reveal:not([data-reveal-bound])");
-    if (!("IntersectionObserver" in window)) { list.forEach(x => x.classList.add("visible")); return; }
-    const io = window.__rihanFinalObserver || (window.__rihanFinalObserver = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
-    }, { threshold: .12, rootMargin: "0px 0px -30px 0px" }));
-    list.forEach(x => { x.dataset.revealBound = "1"; io.observe(x); });
+    if (!("IntersectionObserver" in window)) { list.forEach(x => x.classList.add("visible")); }
+    else {
+      const io = window.__rihanFinalObserver || (window.__rihanFinalObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+      }, { threshold: .12, rootMargin: "0px 0px -30px 0px" }));
+      list.forEach(x => { x.dataset.revealBound = "1"; io.observe(x); });
+    }
+    document.querySelectorAll(".card:not([data-ohr-spotlight])").forEach(card => {
+      card.dataset.ohrSpotlight = "1";
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--ohr-mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--ohr-my", `${e.clientY - r.top}px`);
+      }, { passive: true });
+    });
   }
   revealAll();
   new MutationObserver(revealAll).observe(document.body, { childList: true, subtree: true });
@@ -159,10 +486,29 @@
   });
 
   const taskRoot = $("challenge-tasks");
+  let challengeRingProgress = null, challengeRingValue = null;
+  if (taskRoot) {
+    const ring = document.createElement("div");
+    ring.className = "ohr-challenge-ring";
+    ring.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="Challenge completion progress">
+      <circle class="track" cx="50" cy="50" r="44"></circle>
+      <circle class="progress" cx="50" cy="50" r="44"></circle>
+      <text class="ring-value" x="50" y="56" text-anchor="middle">0%</text>
+    </svg><div><strong>Your weekly progress</strong><small>Every completed task is one more step forward.</small></div>`;
+    const heading = taskRoot.parentElement?.querySelector("h3");
+    if (heading) heading.insertAdjacentElement("afterend", ring);
+    else taskRoot.parentElement?.insertBefore(ring, taskRoot);
+    challengeRingProgress = ring.querySelector(".progress");
+    challengeRingValue = ring.querySelector(".ring-value");
+  }
   function updateChallenge() {
     const boxes = [...document.querySelectorAll("#challenge-tasks input")], done = boxes.filter(x => x.checked).length;
+    const ratio = boxes.length ? done / boxes.length : 0;
     if ($("challenge-count")) $("challenge-count").textContent = `${done} / ${boxes.length} completed`;
-    if ($("challenge-bar")) $("challenge-bar").style.width = (boxes.length ? done / boxes.length * 100 : 0) + "%";
+    if ($("challenge-bar")) $("challenge-bar").style.width = (ratio * 100) + "%";
+    if (challengeRingProgress) challengeRingProgress.style.strokeDashoffset = (276.46 * (1 - ratio)).toFixed(2);
+    if (challengeRingValue) challengeRingValue.textContent = `${Math.round(ratio * 100)}%`;
+    if (challengeCompletion) challengeCompletion.hidden = !(boxes.length && done === boxes.length);
   }
   if (taskRoot) {
     (d.challenge || []).forEach((task, i) => {
@@ -173,11 +519,77 @@
       input.addEventListener("change",()=>{localStorage.setItem("rihan-final-task-"+i,input.checked?"1":"0");updateChallenge();});
     }); updateChallenge();
   }
+  let challengeCompletion = null;
+  if (taskRoot) {
+    challengeCompletion = document.createElement("div");
+    challengeCompletion.className = "ohr-challenge-completion";
+    challengeCompletion.hidden = true;
+    challengeCompletion.innerHTML = `<strong>Challenge completed — well done!</strong>
+      <p>You completed every step in this seven-day growth activity.</p>
+      <div class="ohr-challenge-actions">
+        <button type="button" class="btn btn-primary" id="download-growth-badge">Download Badge</button>
+        <button type="button" class="btn btn-outline" id="share-growth-badge">Share Progress</button>
+      </div>`;
+    taskRoot.parentElement?.append(challengeCompletion);
+    $("download-growth-badge")?.addEventListener("click", () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200; canvas.height = 760;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const bg = ctx.createLinearGradient(0, 0, 1200, 760);
+      bg.addColorStop(0, "#071b13"); bg.addColorStop(1, "#123e2b");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 760);
+      ctx.strokeStyle = "#79ddb0"; ctx.lineWidth = 4; ctx.strokeRect(34, 34, 1132, 692);
+      ctx.strokeStyle = "rgba(121,221,176,.32)"; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.arc(600, 250, 155, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+      ctx.font = "800 34px Arial"; ctx.fillText("OHR · PERSONAL GROWTH", 600, 105);
+      ctx.font = "800 74px Arial"; ctx.fillText("7-DAY CHALLENGE", 600, 245);
+      ctx.fillStyle = "#9be7bd"; ctx.font = "600 38px Arial"; ctx.fillText("COMPLETION BADGE", 600, 330);
+      ctx.fillStyle = "#f2fff7"; ctx.font = "700 46px Arial"; ctx.fillText("Omayer Hasan Rihan", 600, 465);
+      ctx.fillStyle = "#c6e9d5"; ctx.font = "28px Arial"; ctx.fillText("Leadership Through Action.", 600, 525);
+      ctx.font = "22px Arial"; ctx.fillText(new Date().toLocaleDateString(), 600, 625);
+      const a = document.createElement("a");
+      a.download = "OHR-7-Day-Growth-Challenge-Badge.png";
+      a.href = canvas.toDataURL("image/png"); a.click();
+    });
+    $("share-growth-badge")?.addEventListener("click", async () => {
+      const text = "I completed the 7-Day Personal Growth Challenge on Omayer Hasan Rihan's portfolio. Leadership Through Action.";
+      try {
+        if (navigator.share) await navigator.share({ title: "7-Day Growth Challenge", text, url: location.href });
+        else { await navigator.clipboard.writeText(text + " " + location.href); $("card-status") && ($("card-status").textContent = "Progress message copied."); }
+      } catch (e) {
+        try { await navigator.clipboard.writeText(text + " " + location.href); } catch (_) {}
+      }
+    });
+  }
   $("reset-challenge")?.addEventListener("click",()=>{
     (d.challenge||[]).forEach((_,i)=>localStorage.removeItem("rihan-final-task-"+i));
     document.querySelectorAll("#challenge-tasks input").forEach(x=>x.checked=false);updateChallenge();
   });
   if ($("current-year")) $("current-year").textContent = new Date().getFullYear();
+
+  function animateProfileStats() {
+    document.querySelectorAll("#stats-bar .stat strong:not([data-ohr-counted])").forEach(el => {
+      el.dataset.ohrCounted = "1";
+      const raw = el.textContent.trim();
+      const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+      if (!match) return;
+      const target = Number(match[1]), suffix = match[2] || "";
+      const start = performance.now(), duration = 850;
+      const step = now => {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  const statsRoot = $("stats-bar");
+  if (statsRoot) new MutationObserver(animateProfileStats).observe(statsRoot, { childList: true, subtree: true });
+  setTimeout(animateProfileStats, 500);
+
 
   /* Letter-by-letter rotating headline */
   const roleTarget=$("hero-role");

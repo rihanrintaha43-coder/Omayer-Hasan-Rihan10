@@ -1,41 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Blue Enigma Symbol</title>
-<desc id="desc">An abstract blue orbital compass symbol representing clarity, consistency, collaboration and contribution.</desc>
+<title id="title">Blue Enigma — Signal Aperture Symbol</title>
+<desc id="desc">A unique blue geometric aperture and orbital compass symbol representing clarity, consistency, collaboration and contribution.</desc>
 <defs>
-  <radialGradient id="bg" cx="50%" cy="38%" r="70%">
-    <stop offset="0" stop-color="#173f78"/>
-    <stop offset=".68" stop-color="#091d3b"/>
-    <stop offset="1" stop-color="#040d1d"/>
-  </radialGradient>
-  <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#b9f3ff"/><stop offset=".48" stop-color="#5db7ff"/><stop offset="1" stop-color="#356fe8"/>
-  </linearGradient>
-  <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
-    <stop stop-color="#3478e8"/><stop offset=".52" stop-color="#81ddff"/><stop offset="1" stop-color="#d5f8ff"/>
-  </linearGradient>
-  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-    <feGaussianBlur stdDeviation="8" result="blur"/>
-    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
+ <radialGradient id="bg" cx="50%" cy="42%" r="68%"><stop offset="0" stop-color="#153f78"/><stop offset=".68" stop-color="#071a36"/><stop offset="1" stop-color="#030a18"/></radialGradient>
+ <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7f7ff"/><stop offset=".42" stop-color="#77d8ff"/><stop offset="1" stop-color="#3976ef"/></linearGradient>
+ <linearGradient id="deep" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#174b9c"/><stop offset=".55" stop-color="#42a9ef"/><stop offset="1" stop-color="#c9f6ff"/></linearGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<circle cx="256" cy="256" r="242" fill="url(#bg)" stroke="#4b9bf2" stroke-opacity=".7" stroke-width="3"/>
-<circle cx="256" cy="256" r="211" fill="none" stroke="#75caff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 12"/>
-<circle cx="256" cy="256" r="166" fill="none" stroke="url(#ice)" stroke-opacity=".55" stroke-width="3"/>
-<ellipse cx="256" cy="256" rx="202" ry="92" transform="rotate(-38 256 256)" fill="none" stroke="#68cfff" stroke-opacity=".42" stroke-width="2"/>
-<ellipse cx="256" cy="256" rx="202" ry="92" transform="rotate(38 256 256)" fill="none" stroke="#4d8df0" stroke-opacity=".38" stroke-width="2"/>
-<path d="M256 106 292 216 406 256 292 296 256 406 220 296 106 256 220 216Z"
-      fill="#0b2a52" fill-opacity=".8" stroke="url(#beam)" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
-<path d="M256 158 279 231 354 256 279 281 256 354 233 281 158 256 233 231Z"
-      fill="none" stroke="#b9edff" stroke-opacity=".9" stroke-width="3" stroke-linejoin="round"/>
-<path d="M256 190 278 234 322 256 278 278 256 322 234 278 190 256 234 234Z"
-      fill="url(#ice)" fill-opacity=".2" stroke="#b9edff" stroke-width="2"/>
-<circle cx="256" cy="256" r="22" fill="#d8f7ff" filter="url(#glow)"/>
-<circle cx="256" cy="256" r="8" fill="#276fdb"/>
-<g fill="#bcefff" filter="url(#glow)">
-  <circle cx="256" cy="62" r="7"/><circle cx="450" cy="256" r="7"/>
-  <circle cx="256" cy="450" r="7"/><circle cx="62" cy="256" r="7"/>
-</g>
-<g stroke="#83d8ff" stroke-width="2" stroke-linecap="round" opacity=".9">
-  <path d="M256 62v27M450 256h-27M256 450v-27M62 256h27"/>
-</g>
+<circle cx="256" cy="256" r="242" fill="url(#bg)" stroke="#5bb9ff" stroke-opacity=".72" stroke-width="3"/>
+<circle cx="256" cy="256" r="214" fill="none" stroke="#75d5ff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="2 13"/>
+<circle cx="256" cy="256" r="178" fill="none" stroke="url(#ice)" stroke-opacity=".5" stroke-width="2.5"/>
+<path d="M256 58 292 168 398 114 344 220 454 256 344 292 398 398 292 344 256 454 220 344 114 398 168 292 58 256 168 220 114 114 220 168Z" fill="none" stroke="url(#deep)" stroke-width="4" stroke-linejoin="round" opacity=".92"/>
+<ellipse cx="256" cy="256" rx="194" ry="85" transform="rotate(-42 256 256)" fill="none" stroke="#61c9ff" stroke-opacity=".48" stroke-width="2"/>
+<ellipse cx="256" cy="256" rx="194" ry="85" transform="rotate(42 256 256)" fill="none" stroke="#4b8df1" stroke-opacity=".44" stroke-width="2"/>
+<path d="M256 135 292 220 377 256 292 292 256 377 220 292 135 256 220 220Z" fill="#0b2c59" fill-opacity=".82" stroke="url(#ice)" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M256 186 282 230 326 256 282 282 256 326 230 282 186 256 230 230Z" fill="#1a65b2" fill-opacity=".5" stroke="#c6f2ff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M256 211 277 235 301 256 277 277 256 301 235 277 211 256 235 235Z" fill="url(#ice)" fill-opacity=".2" stroke="#8ee4ff" stroke-width="2"/>
+<circle cx="256" cy="256" r="19" fill="#e0fbff" filter="url(#glow)"/><circle cx="256" cy="256" r="7" fill="#286fd7"/>
+<g fill="#c9f5ff" filter="url(#glow)"><circle cx="256" cy="60" r="7"/><circle cx="452" cy="256" r="7"/><circle cx="256" cy="452" r="7"/><circle cx="60" cy="256" r="7"/></g>
+<g fill="none" stroke="#86dfff" stroke-width="2.5" stroke-linecap="round"><path d="M256 70v22M442 256h-22M256 442v-22M70 256h22"/></g>
 </svg>
