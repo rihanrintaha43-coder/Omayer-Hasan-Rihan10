@@ -36,7 +36,8 @@
   setTheme(savedTheme === "light" ? "light" : "dark");
   themeButton?.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
-  // One-time OHR signature intro on the home page (5.2 seconds including fade).
+  // Signature opening inspired by the motion language of the Ghost Leader site.
+  // One exact tagline; three short identity words replace the loading bar.
   if (document.body.dataset.page === "home") {
     let alreadySeen = false;
     try { alreadySeen = sessionStorage.getItem("ohr-intro-seen") === "1"; } catch (e) {}
@@ -44,9 +45,23 @@
       const intro = document.createElement("div");
       intro.className = "ohr-intro";
       intro.setAttribute("role", "dialog");
-      intro.setAttribute("aria-label", "Welcome to Omayer Hasan Rihan's portfolio");
-      intro.innerHTML = `<div class="ohr-intro-inner"><div class="ohr-intro-mark">OHR</div><div class="ohr-intro-name">Omayer Hasan Rihan</div><p class="ohr-intro-tagline">Leadership Through Action.</p><div class="ohr-intro-line" aria-hidden="true"></div></div><button class="ohr-intro-skip" type="button">SKIP INTRO ↗</button>`;
+      intro.setAttribute("aria-label", "Welcome to Omayer Hasan Rihan");
+      intro.innerHTML = `
+        <div class="ohr-intro-curtain ohr-intro-curtain-top" aria-hidden="true"></div>
+        <div class="ohr-intro-curtain ohr-intro-curtain-bottom" aria-hidden="true"></div>
+        <div class="ohr-intro-atmosphere" aria-hidden="true"><i></i><i></i><span></span></div>
+        <div class="ohr-intro-inner">
+          <div class="ohr-intro-mark" aria-label="OHR logo">
+            <span class="ohr-mark-core">OHR</span>
+            <i class="ohr-orbit ohr-orbit-a" aria-hidden="true"></i>
+            <i class="ohr-orbit ohr-orbit-b" aria-hidden="true"></i>
+          </div>
+          <div class="ohr-intro-name">Omayer Hasan <span>Rihan</span></div>
+          <p class="ohr-intro-tagline">Leadership Through Action.</p>
+          <div class="ohr-intro-words" aria-label="Vision, Purpose, Impact"><span>VISION</span><i>•</i><span>PURPOSE</span><i>•</i><span>IMPACT</span></div>
+        </div>`;
       document.body.appendChild(intro);
+      document.documentElement.classList.add("ohr-intro-active");
       document.body.style.overflow = "hidden";
       let closed = false;
       const closeIntro = () => {
@@ -54,10 +69,11 @@
         try { sessionStorage.setItem("ohr-intro-seen", "1"); } catch (e) {}
         intro.classList.add("is-leaving");
         document.body.style.overflow = "";
-        setTimeout(() => intro.remove(), 620);
+        document.documentElement.classList.remove("ohr-intro-active");
+        setTimeout(() => intro.remove(), 1000);
       };
-      intro.querySelector(".ohr-intro-skip")?.addEventListener("click", closeIntro);
-      setTimeout(closeIntro, 4600);
+      // 4.2s on screen + 1.0s cinematic curtain exit = 5.2s total.
+      setTimeout(closeIntro, 4200);
     }
   }
 
