@@ -1,0 +1,50 @@
+OMAYER HASAN RIHAN — BLUE ENIGMA ULTRA PORTFOLIO UPDATE
+Target repository:
+https://github.com/rihanrintaha43-coder/Omayer-Hasan-Rihan10
+
+WHAT THIS PACKAGE ADDS
+- Blue Enigma: an original interactive signature experience (not a copy of Ghost Leader).
+- Blue/electric-blue portfolio branding and additional restrained animations.
+- Typewriter headline, blue cursor-follow glow, scroll reveals, animated orbital identity.
+- Official organization links for TVBD, Ovilashi Foundation and Visionary Youth Alliance.
+- Project cards with four generated illustrative thumbnails. These are concept visuals, not real event photographs.
+- Public email contact and an updated printable CV/profile card.
+
+FILES TO UPLOAD TO THE ROOT
+Replace existing files:
+  index.html
+  data.js
+  home.js
+  pages.js
+  site.js
+  style.css
+  contact.html
+  card.html
+  cv.html
+
+Add new files:
+  blue-enigma.html
+  blue-enigma.js
+  assets/ (upload the entire folder with all five files inside)
+
+IMPORTANT
+- Upload the files to the repository ROOT, not into a new folder.
+- Keep the existing "style (1).css" file. The updated style.css imports it.
+- Keep your existing profile-rihan.webp and other original files.
+- Do not delete about.html, organizations.html, projects.html, achievements.html, blog.html,
+  gallery.html, challenge.html, admin.html or existing image files.
+- If GitHub warns about replacing a file, replace only the exact files in the list above.
+- Commit message suggestion: Add Blue Enigma experience and portfolio upgrade
+
+CONTACT PRIVACY
+This public website includes the email address supplied for the portfolio.
+Personal phone/WhatsApp numbers are not included because a public website is visible to everyone.
+Consider using a separate portfolio email and getting a parent/guardian's approval before publishing personal contact information.
+
+ILLUSTRATIVE IMAGE NOTE
+The new project thumbnails were generated as conceptual illustrations. They are not documentary
+photos of events or evidence of project delivery. Their captions say "Illustrative project visual".
+
+ADMIN NOTE
+The existing Admin demo remains a local browser preview only. It is not secure authentication
+and does not automatically publish edits to GitHub.
