@@ -16,7 +16,6 @@ html { scroll-behavior: smooth; }
 body { font-size: 17px; line-height: 1.85; }
 img { max-width: 100%; }
 
-/* Hero copy: keep the main name heading unchanged; enlarge the supporting copy. */
 .hero-content { min-width: 0; }
 .hero-description { font-size: 18px; line-height: 1.9; }
 .hero-role { flex-wrap: wrap; font-size: 15px; line-height: 1.7; }
@@ -29,14 +28,12 @@ img { max-width: 100%; }
 .hero-float b { font-size: 12px; }
 .hero-float small { font-size: 10px; }
 
-/* Navigation and section descriptions. */
 .main-nav > a, .nav-group > a { font-size: 13px; }
 .nav-menu a { font-size: 13px; padding: 10px 12px; }
 .header-action { font-size: 12px; }
 .heading-note { font-size: 15px; line-height: 1.9; }
 .page-intro { font-size: 17px; line-height: 1.9; }
 
-/* Home cards and information blocks. */
 .stat p { font-size: 13px; line-height: 1.65; }
 .org-card h3 { font-size: 19px; }
 .org-role { font-size: 12px; }
@@ -66,7 +63,6 @@ img { max-width: 100%; }
 .testimonial-card small { font-size: 12px; }
 .testimonial-empty { font-size: 15px; line-height: 1.9; }
 
-/* Sub-pages, contact and interactive cards. */
 .info-panel h3 { font-size: 19px; }
 .info-panel p, .org-detail p { font-size: 15px; line-height: 1.9; }
 .org-detail h2 { font-size: 23px; }
@@ -79,8 +75,6 @@ img { max-width: 100%; }
 .challenge-item span { font-size: 14px; line-height: 1.75; }
 .challenge-count, .form-status { font-size: 13px; }
 
-/* Fixed circular loading ring around the OHR logo.
-   It is a complete ring with a brighter rotating segment, not a broken arc. */
 .rihan-intro-mark { position: relative; z-index: 1; }
 .rihan-intro-mark::after {
   content: "";
@@ -94,11 +88,8 @@ img { max-width: 100%; }
   animation: ohrIntroRingSpin 1.65s linear infinite;
   pointer-events: none;
 }
-@keyframes ohrIntroRingSpin {
-  to { transform: rotate(360deg); }
-}
+@keyframes ohrIntroRingSpin { to { transform: rotate(360deg); } }
 
-/* Responsive sizing: readable without allowing text to overflow mobile screens. */
 @media (max-width: 820px) {
   .main-nav > a, .nav-group > a { font-size: 15px; }
   .nav-menu a { font-size: 14px; }
@@ -121,6 +112,133 @@ img { max-width: 100%; }
   .skill-card p, .info-panel p, .org-detail p { font-size: 14px; }
   .stat p { font-size: 11px; }
   .rihan-intro-mark::after { inset: -13px; }
+}
+
+/* FINAL SPACING + PORTRAIT REFINEMENT
+   Cards now have consistent inner breathing room.
+   The profile image remains visible, but is presented at a smaller scale. */
+
+/* Skills cards shown in the third screenshot */
+.skill-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 26px 30px;
+  min-height: 142px;
+  border-radius: 14px;
+}
+.skill-card .skill-number {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #456449;
+  border-radius: 10px;
+  color: #b8dcb2;
+  background: #1a2b1d;
+  font: 700 13px Manrope, sans-serif;
+}
+.skill-card > div { min-width: 0; padding-top: 1px; }
+.skill-card h3 { margin: 0 0 10px; line-height: 1.4; }
+.skill-card p { margin: 0; line-height: 1.8; color: #b0bca9; }
+
+/* Personal principle cards shown in the first screenshot */
+.principle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.principle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 25px 30px;
+  min-height: 150px;
+  border-radius: 14px;
+}
+.principle-card .project-category {
+  display: block;
+  margin: 0 0 13px;
+  line-height: 1.5;
+}
+.principle-card h3 {
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+.principle-card p {
+  margin: 0;
+  line-height: 1.85;
+  color: #b0bca9;
+}
+
+/* Gallery portrait: smaller, centered and no longer stretched across the whole card */
+.gallery-feature {
+  display: grid;
+  grid-template-columns: minmax(190px, 270px) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 22px;
+  overflow: hidden;
+}
+.gallery-feature > img {
+  display: block;
+  width: 100%;
+  height: 245px;
+  max-height: 245px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 10px;
+}
+.gallery-feature > div { min-width: 0; padding: 8px 6px; }
+.gallery-feature h3 { margin: 8px 0 12px; line-height: 1.4; }
+.gallery-feature > div > p:last-child {
+  margin: 0;
+  line-height: 1.85;
+  color: #b0bca9;
+}
+
+/* General safety spacing for information cards so text never touches the border */
+.info-panel, .org-detail, .education-card, .timeline-item,
+.project-card, .contribution-card, .extra-card, .testimonial-card,
+.digital-card, .principle-card, .skill-card {
+  box-sizing: border-box;
+}
+.org-detail { padding: 27px 30px; }
+.education-card, .info-panel, .extra-card, .testimonial-card { padding: 25px 28px; }
+
+@media (max-width: 820px) {
+  .skill-card { padding: 23px 24px; gap: 16px; }
+  .principle-card { padding: 23px 24px; }
+  .gallery-feature {
+    grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px;
+  }
+  .gallery-feature > img { height: 210px; max-height: 210px; }
+}
+@media (max-width: 560px) {
+  .skill-card { padding: 20px 18px; gap: 13px; min-height: 0; }
+  .skill-card .skill-number { flex-basis: 34px; width: 34px; height: 34px; font-size: 11px; }
+  .skill-card h3 { font-size: 16px; }
+  .skill-card p { font-size: 13px; }
+  .principle-card { padding: 20px 18px; min-height: 0; }
+  .principle-card h3 { font-size: 17px; }
+  .principle-card p { font-size: 13px; }
+  .gallery-feature {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  .gallery-feature > img {
+    width: min(100%, 240px);
+    height: 190px;
+    max-height: 190px;
+    margin: 0 auto;
+    object-position: center 28%;
+  }
+  .gallery-feature > div { padding: 4px 2px 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rihan-intro-mark::after { animation: none; }
