@@ -1,7 +1,11 @@
-OMAYER HASAN RIHAN — PORTFOLIO PRO
-Upload the entire portfolio-pro folder to the root of your GitHub repository and commit.
-URL: https://rihanrintaha43-coder.github.io/Omayer-Hasan-Rihan10/portfolio-pro/
+OHR PORTFOLIO — SPACING & PORTRAIT FIX
 
-Included: responsive dark design, intro animation, profile photo, about, education, experience, achievements, projects, gallery-ready section, blog/journal, printable CV, contact message copier, admin demo.
+Upload ONLY style.css to the ROOT of your existing GitHub repository and replace the old style.css.
+Do not delete or replace style (1).css, site.js, home.js, pages.js, data.js, index.html or any image.
 
-Limitations: Admin demo is browser-only and not secure; it does not publish changes. A real visitor counter needs an analytics provider. A real online contact form needs a form service/backend. Add verified certificates, project details and real contact/social links when available. Review the starter CV before formal use.
+This file keeps the current import of style (1).css and adds:
+- inner padding and consistent spacing for Skills and Personal Principle cards
+- smaller gallery portrait (still visible)
+- responsive layout for mobile
+
+After committing, open the website and press Ctrl+F5.

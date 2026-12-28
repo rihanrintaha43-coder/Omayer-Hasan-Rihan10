@@ -4,20 +4,23 @@ window.PORTFOLIO_DATA = {
   "role": "President, TalentVerse Bangladesh",
   "roleShort": "President · TalentVerse Bangladesh",
   "tagline": "Leadership Through Action.",
-  "signatureName": "Blue Enigma",
   "intro": "A student and youth organizer focused on leadership, communication, teamwork and meaningful contribution. I believe progress comes from responsibility, consistency and learning through action.",
   "about": "I am Omayer Hasan Rihan, a student and youth organizer serving as President of TalentVerse Bangladesh (TVBD). My interests include youth leadership, teamwork, communication and organizational development. Through organizational involvement, I am developing my ability to coordinate teams, communicate clearly, follow up on responsibilities and contribute to shared goals. I value honest work, continuous learning and practical progress.",
   "location": "Bangladesh",
   "photo": "profile-rihan.webp",
-  "email": "rihan.rintaha43@gmail.com",
+  "email": "",
   "socials": [
     {
       "label": "GitHub",
       "url": "https://github.com/rihanrintaha43-coder"
     },
     {
-      "label": "Email",
-      "url": "mailto:rihan.rintaha43@gmail.com"
+      "label": "Facebook",
+      "url": ""
+    },
+    {
+      "label": "LinkedIn",
+      "url": ""
     }
   ],
   "stats": [
@@ -46,7 +49,6 @@ window.PORTFOLIO_DATA = {
       "role": "President",
       "period": "December 2026 – Present",
       "motto": "Where Talent Meets Opportunity",
-      "url": "https://talentversebd.github.io/tvbd/",
       "description": "Serving as President with a focus on departmental follow-up, team coordination, member engagement and organizational activity monitoring. Current contributions include checking departmental status, following up on assigned responsibilities, coordinating page-post tasks and supporting team communication."
     },
     {
@@ -56,7 +58,6 @@ window.PORTFOLIO_DATA = {
       "role": "General Member",
       "period": "General Membership",
       "motto": "Community Participation",
-      "url": "https://linktr.ee/ovilashi.official",
       "description": "Participating as a General Member and building experience in teamwork, community awareness and contributing to shared initiatives."
     },
     {
@@ -66,7 +67,6 @@ window.PORTFOLIO_DATA = {
       "role": "General Member",
       "period": "General Membership",
       "motto": "Where Vision Meets Action",
-      "url": "https://vya-7.github.io/visionary-youth-alliance/",
       "description": "Participating as a General Member in a youth-focused community, with an interest in collaboration, personal development and youth engagement."
     }
   ],
@@ -175,47 +175,25 @@ window.PORTFOLIO_DATA = {
       "status": "PERSONAL DIGITAL PROJECT",
       "category": "WEB DEVELOPMENT",
       "title": "Personal Portfolio Website",
-      "description": "Building and maintaining a multi-page digital portfolio to present profile information, education, organizational involvement, skills, experience and achievements.",
-      "image": "assets/project-portfolio.webp",
-      "imageAlt": "Illustrative visual of a personal digital portfolio interface",
-      "imageNote": "Illustrative project visual"
+      "description": "Building and maintaining a multi-page digital portfolio to present profile information, education, organizational involvement, skills, experience and achievements."
     },
     {
       "status": "ORGANIZATIONAL WORK",
       "category": "TEAM OPERATIONS",
       "title": "TVBD Department Coordination",
-      "description": "Supporting departmental monitoring, communication, member engagement and follow-up on assigned activities.",
-      "image": "assets/project-tvbd-coordination.webp",
-      "imageAlt": "Illustrative visual of a youth team coordinating around a shared project",
-      "imageNote": "Illustrative project visual",
-      "url": "https://talentversebd.github.io/tvbd/"
+      "description": "Supporting departmental monitoring, communication, member engagement and follow-up on assigned activities."
     },
     {
       "status": "COMPLETED DEPARTMENT WORK",
       "category": "WRITING & CONTENT",
       "title": "CW Five-Part Writing Series",
-      "description": "A five-part writing series prepared by the CW Department and reported as completed.",
-      "image": "assets/project-writing-series.webp",
-      "imageAlt": "Illustrative visual of writing and creative learning",
-      "imageNote": "Illustrative project visual"
+      "description": "A five-part writing series prepared by the CW Department and reported as completed."
     },
     {
       "status": "ONGOING DEVELOPMENT",
       "category": "PERSONAL DEVELOPMENT",
       "title": "Communication & Public Speaking",
-      "description": "Continuing to develop communication, pronunciation, recitation and public-speaking skills through learning and practice.",
-      "image": "assets/project-communication.webp",
-      "imageAlt": "Illustrative visual of a microphone and public speaking stage",
-      "imageNote": "Illustrative project visual"
-    },
-    {
-      "status": "SIGNATURE DIGITAL EXPERIENCE",
-      "category": "INTERACTIVE DESIGN",
-      "title": "Blue Enigma",
-      "description": "An original interactive portfolio experience built around a blue digital signal room, personal principles and a journey of continuous learning.",
-      "image": "assets/blue-enigma-mark.svg",
-      "imageAlt": "Blue Enigma glowing constellation emblem",
-      "imageNote": "Original digital concept"
+      "description": "Continuing to develop communication, pronunciation, recitation and public-speaking skills through learning and practice."
     }
   ],
   "achievements": [
@@ -289,39 +267,5 @@ window.PORTFOLIO_DATA = {
     "A team grows stronger when every member has the opportunity to contribute.",
     "Keep learning. Keep improving. Keep showing up.",
     "Ideas matter most when they become thoughtful action."
-  ],
-  "enigma": [
-    {
-      "key": "clarity",
-      "number": "01",
-      "name": "Clarity",
-      "title": "See the signal.",
-      "description": "Start with a clear purpose. Understand what needs to be done, why it matters and what a practical next step looks like.",
-      "prompt": "A clear direction turns uncertainty into a plan."
-    },
-    {
-      "key": "consistency",
-      "number": "02",
-      "name": "Consistency",
-      "title": "Keep showing up.",
-      "description": "Progress is built through repeatable actions, steady follow-up and the willingness to keep learning.",
-      "prompt": "Small, consistent actions create meaningful progress."
-    },
-    {
-      "key": "collaboration",
-      "number": "03",
-      "name": "Collaboration",
-      "title": "Connect the dots.",
-      "description": "Listen, share information and make space for others to contribute. Strong outcomes are rarely built alone.",
-      "prompt": "A stronger team begins with shared understanding."
-    },
-    {
-      "key": "contribution",
-      "number": "04",
-      "name": "Contribution",
-      "title": "Turn intent into impact.",
-      "description": "Move from ideas to useful action. Take responsibility for your part and reflect on what can improve.",
-      "prompt": "Let the work speak through thoughtful contribution."
-    }
   ]
 };
