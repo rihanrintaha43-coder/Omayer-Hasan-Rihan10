@@ -1,7 +1,22 @@
-OMAYER HASAN RIHAN — PORTFOLIO PRO
-Upload the entire portfolio-pro folder to the root of your GitHub repository and commit.
-URL: https://rihanrintaha43-coder.github.io/Omayer-Hasan-Rihan10/portfolio-pro/
+OHR TYPEWRITER + CURSOR LIGHT FIX
 
-Included: responsive dark design, intro animation, profile photo, about, education, experience, achievements, projects, gallery-ready section, blog/journal, printable CV, contact message copier, admin demo.
+This package contains a replacement site.js. It preserves the existing site navigation, footer, scroll progress, reveal effects, profile image, sharing, contact form, digital card, and challenge functions, and adds:
 
-Limitations: Admin demo is browser-only and not secure; it does not publish changes. A real visitor counter needs an analytics provider. A real online contact form needs a form service/backend. Add verified certificates, project details and real contact/social links when available. Review the starter CV before formal use.
+1) Letter-by-letter typing animation cycling through:
+   President, TalentVerse Bangladesh
+   Focused on Youth Leadership
+   Building Through Teamwork
+   Learning Through Action
+
+2) A soft green light that smoothly follows the mouse pointer on desktop.
+   It is hidden on touch/mobile devices.
+
+HOW TO INSTALL:
+1. Extract this ZIP.
+2. Open the existing GitHub repository root.
+3. Add file -> Upload files.
+4. Upload ONLY site.js, replacing the existing site.js.
+5. Commit changes.
+6. Open the live website and press Ctrl+F5.
+
+Do not upload this into a new folder. Do not delete or replace index.html, home.js, data.js, style.css, or other files.
