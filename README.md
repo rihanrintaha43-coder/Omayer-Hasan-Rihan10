@@ -21,3 +21,13 @@ The main branch is deployed through GitHub Pages Actions. Commit changes to main
 
 ## Archive
 Historical ZIPs, duplicate data snapshots and upload instructions are preserved in _archive/. That directory is intentionally excluded from the published Jekyll site.
+
+## Brand palette — Deep Emerald + Champagne Gold
+
+- Deep Forest background: `#071A14`
+- Emerald surface: `#102A21`
+- Champagne Gold accent: `#D6B76A`
+- Soft Emerald interaction: `#35B879`
+- Warm Ivory text: `#F4F1E8`
+
+This palette is applied consistently to the site shell, navigation, cards, buttons, OHR intro, Blue Enigma artwork and favicon.

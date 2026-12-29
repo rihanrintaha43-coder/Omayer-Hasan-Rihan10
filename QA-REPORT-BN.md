@@ -1,5 +1,11 @@
 # OHR Portfolio — Final QA Report
 
+## Brand refresh — Deep Emerald + Champagne Gold
+- Replaced the blue-forward interface palette with Deep Forest `#071A14`, Emerald Surface `#102A21`, Champagne Gold `#D6B76A`, Soft Emerald `#35B879` and Warm Ivory `#F4F1E8`.
+- Applied the new theme to navigation, buttons, cards, headings, hero overlays, Intro loading rings, page loaders, Blue Enigma artwork and browser favicon.
+- All 13 pages receive a matching browser theme-color and versioned CSS/JS URLs to avoid stale cached blue styling.
+
+
 তারিখ: 29 ডিসেম্বর 2026
 
 ## সংশোধিত সমস্যা
