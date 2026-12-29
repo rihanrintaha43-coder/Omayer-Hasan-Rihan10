@@ -62,3 +62,8 @@
  .page-text-row{grid-template-columns:1fr;gap:6px}.save-dock{align-items:stretch;flex-direction:column}.save-dock .admin-btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.admin-btn{transition:none}}
+
+
+/* One-action save status feedback */
+#publish-button:not(:disabled){min-width:190px}
+#publish-button:disabled{filter:saturate(.55)}

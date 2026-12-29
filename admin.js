@@ -4,6 +4,7 @@
   const REPO = "Omayer-Hasan-Rihan10";
   const BRANCH = "main";
   const API = "https://api.github.com";
+  const SESSION_TOKEN_KEY = "ohr-content-studio-session-token";
   const PAGE_FILES = ["index.html","about.html","organizations.html","projects.html","achievements.html","blog.html","gallery.html","contact.html","cv.html","card.html","blue-enigma.html","challenge.html"];
   const SOURCE_FILES = ["site.js","home.js","pages.js","blue-enigma.js"];
   const ALL_FILES = ["data.js"].concat(PAGE_FILES,SOURCE_FILES);
@@ -78,17 +79,46 @@
     setStatus("All content loaded · no unpublished changes",false);
     notify("Connected. Your website content is ready to edit.");
   }
+  async function verifyConnection(value, storeSession) {
+    token=value;
+    const user=await api("/user"),repository=await api("/repos/"+OWNER+"/"+REPO);
+    if(!repository.permissions||!repository.permissions.push)throw new Error("This GitHub token does not have write access to the OHR repository. Check Contents: Read and write.");
+    connectedUser=user.login||"GitHub user";
+    if(storeSession) {
+      try { sessionStorage.setItem(SESSION_TOKEN_KEY,value); }
+      catch (_) { throw new Error("This browser tab cannot keep the connection. Allow session storage for this site and try again."); }
+    }
+    await loadRepository();
+  }
   async function connect(event) {
     event.preventDefault();
     const input=$("github-token"),value=input.value.trim();
     if(!value)return notify("Paste your fine-grained GitHub token first.",true);
-    $("connect-button").disabled=true;$("connect-button").textContent="Checking access…";token=value;
+    $("connect-button").disabled=true;$("connect-button").textContent="Checking access…";
     try {
-      const user=await api("/user"),repository=await api("/repos/"+OWNER+"/"+REPO);
-      if(!repository.permissions||!repository.permissions.push)throw new Error("This token/account does not have write access to the OHR repository. Check the Contents permission and repository selection.");
-      connectedUser=user.login||"GitHub user";input.value="";await loadRepository();
+      await verifyConnection(value,true);
+      input.value="";
+      notify("Connected. This tab will remember the connection until you close it or disconnect.");
     } catch(error) {
-      token="";connectedUser="";notify("Could not connect: "+error.message,true);
+      token="";connectedUser="";
+      try { sessionStorage.removeItem(SESSION_TOKEN_KEY); } catch (_) {}
+      notify("Could not connect: "+error.message,true);
+    } finally {
+      $("connect-button").disabled=false;$("connect-button").textContent="Connect GitHub";
+    }
+  }
+  async function reconnectCurrentTab() {
+    let saved="";
+    try { saved=sessionStorage.getItem(SESSION_TOKEN_KEY)||""; } catch (_) {}
+    if(!saved)return;
+    $("connect-button").disabled=true;$("connect-button").textContent="Restoring connection…";
+    try {
+      await verifyConnection(saved,false);
+      notify("GitHub connection restored. You can edit and press Save Changes.");
+    } catch(error) {
+      token="";connectedUser="";
+      try { sessionStorage.removeItem(SESSION_TOKEN_KEY); } catch (_) {}
+      notify("Your saved tab connection expired or was revoked. Connect GitHub again: "+error.message,true);
     } finally {
       $("connect-button").disabled=false;$("connect-button").textContent="Connect GitHub";
     }
@@ -252,15 +282,13 @@
     });
   }
   async function publish() {
-    if(!token)return notify("Connect GitHub before publishing.",true);
+    if(!token)return notify("Connect GitHub once in this tab before saving.",true);
     let changed;
     try{
       changed=collectChangedFiles();const files=Object.keys(changed);
       if(!files.length)return notify("There are no changes to publish.");
       validateChangedFiles(changed);
-      const summary=files.slice(0,7).join(", ")+(files.length>7?" and "+(files.length-7)+" more":"");
-      if(!confirm("Publish "+files.length+" changed file(s) to the live website?\n\n"+summary+"\n\nGitHub Pages will deploy automatically after the commit."))return;
-      $("publish-button").dataset.busy="1";$("publish-button").disabled=true;$("publish-button").textContent="Publishing…";
+      $("publish-button").dataset.busy="1";$("publish-button").disabled=true;$("publish-button").textContent="Saving…";
       setStatus("Checking the latest GitHub version…",true);
       const ref=await api("/repos/"+OWNER+"/"+REPO+"/git/ref/heads/"+BRANCH);
       if(ref.object.sha!==loadedHead)throw new Error("The GitHub branch changed after you loaded this editor. Reload from GitHub to avoid overwriting someone else's changes.");
@@ -277,15 +305,15 @@
       files.forEach(file=>{originals[file]=changed[file];});loadedHead=commit.sha;
       originalDataString=JSON.stringify(dataModel);pageEdits={};sourceEdits={};
       renderStructuredEditor();renderPageEditor($("page-select").value);renderSourceEditor($("source-select").value);
-      $("loaded-commit").textContent="Saved commit · "+commit.sha.slice(0,7);setStatus("Published to GitHub · deployment is starting",false);
-      notify("Your changes were committed successfully. GitHub Pages is now building the live website.");
+      $("loaded-commit").textContent="Saved commit · "+commit.sha.slice(0,7);setStatus("Saved to GitHub · live website is updating automatically",false);
+      notify("Saved successfully. Your live website is now updating automatically through GitHub Pages.");
       const link=document.createElement("a");link.href=commit.html_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="View GitHub commit ↗";link.className="admin-help-link";$("save-status").append(" ",link);
     }catch(error){notify("Publish failed: "+error.message,true);setStatus("Publish failed · your edits are still here",true);}
-    finally{$("publish-button").dataset.busy="0";$("publish-button").textContent="Publish website changes";updatePublishState();}
+    finally{$("publish-button").dataset.busy="0";$("publish-button").textContent="Save Changes";updatePublishState();}
   }
   function disconnect() {
     if(hasChanges()&&!confirm("You have unpublished edits. Disconnect and discard them?"))return;
-    token="";connectedUser="";originals={};dataModel=null;originalDataString="";pageEdits={};sourceEdits={};
+    token="";connectedUser="";try{sessionStorage.removeItem(SESSION_TOKEN_KEY);}catch(_){}originals={};dataModel=null;originalDataString="";pageEdits={};sourceEdits={};
     $("workspace").hidden=true;$("connect-card").hidden=false;$("github-token").value="";setStatus("Disconnected",false);
     notify("GitHub token cleared from this browser tab.");
   }
@@ -315,4 +343,5 @@
   });
   document.querySelectorAll(".admin-tab").forEach(button=>button.addEventListener("click",()=>switchTab(button.dataset.tab)));
   window.addEventListener("beforeunload",event=>{if(hasChanges()){event.preventDefault();event.returnValue="";}});
+  reconnectCurrentTab();
 })();

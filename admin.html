@@ -8,7 +8,7 @@
   <title>OHR Content Studio | Omayer Hasan Rihan</title>
   <meta name="description" content="Private editing workspace for the Omayer Hasan Rihan portfolio.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=ohr-content-studio-20261230">
+  <link rel="stylesheet" href="style.css?v=ohr-content-studio-one-save-20261230b">
   <link rel="stylesheet" href="admin-panel.css?v=ohr-content-studio-20261230">
   <script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem("ohr-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}})();</script>
 </head>
@@ -26,7 +26,7 @@
       <div class="connect-copy">
         <p class="admin-kicker">STEP 01 / CONNECT</p>
         <h2>Connect your GitHub repository</h2>
-        <p>Use a fine-grained GitHub token limited to this portfolio repository. The token stays in this browser tab's memory and is never saved in this website.</p>
+        <p>Use a fine-grained GitHub token limited to this portfolio repository. After you connect once, the token is kept in this tab's session only so page refreshes do not ask you to connect again. It is cleared when you disconnect or close the tab.</p>
       </div>
       <form id="connect-form" class="connect-form">
         <label for="github-token">Fine-grained GitHub token</label>
@@ -51,7 +51,7 @@
     <section class="admin-workspace" id="workspace" hidden>
       <div class="workspace-top card">
         <div>
-          <p class="admin-kicker">STEP 02 / EDIT</p>
+          <p class="admin-kicker">STEP 02 / EDIT & SAVE</p>
           <h2>Your website content</h2>
           <p class="connected-as" id="connected-as">Connected to GitHub</p>
         </div>
@@ -94,12 +94,12 @@
       </section>
       <div class="save-dock card">
         <div class="save-state"><span class="save-dot" id="save-dot"></span><span id="save-status">No unpublished changes</span><small id="loaded-commit"></small></div>
-        <button type="button" class="admin-btn admin-btn-primary" id="publish-button" disabled>Publish website changes</button>
+        <button type="button" class="admin-btn admin-btn-primary" id="publish-button" disabled>Save Changes</button>
       </div>
     </section>
     <div class="admin-notice" id="admin-notice" role="status" aria-live="polite"></div>
     <section class="admin-faq">
-      <p><strong>How publishing works:</strong> edits are committed to the <code>main</code> branch in one GitHub commit. GitHub Pages then builds and publishes the website automatically. The site is not changed until you press Publish.</p>
+      <p><strong>How publishing works:</strong> edits are committed to the <code>main</code> branch in one GitHub commit. GitHub Pages then builds and publishes the website automatically. Press Save Changes once; GitHub Pages automatically updates the live website after its deployment finishes.</p>
       <p><a href="index.html">← Return to OHR Portfolio</a> · <a href="https://github.com/rihanrintaha43-coder/Omayer-Hasan-Rihan10" target="_blank" rel="noopener noreferrer">Open GitHub repository ↗</a></p>
     </section>
   </main>

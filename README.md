@@ -34,4 +34,6 @@ This palette is applied consistently to the site shell, navigation, cards, butto
 
 ## OHR Content Studio
 
-Open `/admin.html` to edit all structured portfolio data, static page text/SEO/accessibility labels, and selected JavaScript-generated UI strings. To publish, connect a GitHub fine-grained personal access token restricted to this repository with **Contents: Read and write** and Metadata read-only. The token is held in browser memory only and is not saved in the site or browser storage. Publishing creates one atomic commit on `main`, which triggers GitHub Pages deployment. Keep the token private and revoke it when no longer needed.
+Open `/admin.html` to edit all structured portfolio data, static page text/SEO/accessibility labels, and selected JavaScript-generated UI strings. To publish, connect a GitHub fine-grained personal access token restricted to this repository with **Contents: Read and write** and Metadata read-only. The token is kept in the current tab's session storage for that tab session only (not localStorage, and never in repository files). Publishing creates one atomic commit on `main`, which triggers GitHub Pages deployment. Keep the token private and revoke it when no longer needed.
+
+The editor uses a single **Save Changes** action: after the first connection in a tab, pressing Save commits edits and automatically triggers GitHub Pages deployment. The connection is restored after refresh in that same tab; closing the tab or pressing Disconnect clears it.

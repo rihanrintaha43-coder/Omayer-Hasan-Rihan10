@@ -1,6 +1,9 @@
 # OHR Portfolio — Final QA Report
 
 ## Admin CMS — OHR Content Studio
+- Save button is now the single publish action: no second publish confirmation; it commits changes to GitHub and triggers GitHub Pages deployment.
+- Fine-grained token is kept in the current tab's sessionStorage to restore after refresh in that same tab; Disconnect or closing the tab clears the session. No token is stored in localStorage or in repository files.
+
 - Replaced the local-only admin demo with a GitHub-connected content manager.
 - Structured editor covers all nested fields and repeatable arrays in data.js, including add/remove/reorder controls.
 - Page Text editor covers text nodes and common accessibility/SEO text attributes across the 12 public HTML pages.
