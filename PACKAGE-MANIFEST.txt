@@ -1,15 +1,9 @@
-OHR PORTFOLIO — FINAL BLUE REPAIR PACKAGE
-Build: 2026-12-29
-Files: 47 actual files (13 HTML, 9 JavaScript, 2 CSS, 7 raster images, 1 SVG, 3 nested ZIP backups, 12 documentation/text files).
+OHR WEBSITE REPAIR PACKAGE — 2026-12-29
 
-Core updated files: all 13 HTML pages (cache-busting), style.css, style (1).css,
-site.js, gallery.html, README-UPLOAD-BN.md, FINAL-QA-REPORT-BN.md,
-AUDIT-REPORT-BN.md.
-
-Features retained or repaired: responsive navigation, dark-blue/cyan theme,
-5.2-second OHR intro with Skip control and Reduced Motion bypass, project cards,
-profile card, challenge progress, Blue Enigma interactive page, six-item portfolio
-visual gallery, focus-visible keyboard styling and responsive card spacing.
-
-Original data, legacy files, source images, SVG and all three nested ZIP backups
-were preserved. No original file was deleted.
+Source archive: Omayer-Hasan-Rihan10-main.zip (46 ZIP entries including root directory).
+Updated: site.js; all 13 HTML pages (cache-busting references); README-UPLOAD-BN.md; PACKAGE-MANIFEST.txt.
+Preserved: all original assets, 13 HTML pages, all CSS/JS/data variants, documentation and 3 nested legacy ZIP backups.
+Active common files: style.css -> imports style (1).css; data.js; site.js.
+Page scripts: index -> home.js; content pages -> pages.js; blue-enigma -> blue-enigma.js.
+No original file intentionally deleted.
+See README-UPLOAD-BN.md for install and verification details.
