@@ -1041,3 +1041,5 @@ a:hover { color: #F0DCA7; }
   .hero-content { grid-row: 2 !important; }
 }
 
+/* Portrait fallback is hidden until a genuine image error occurs. */
+.photo-fallback { display: none; }

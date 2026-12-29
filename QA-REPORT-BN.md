@@ -1,6 +1,7 @@
 # OHR Portfolio — Final QA Report
 
 ## Homepage recovery — 29 December 2026
+- The OHR placeholder initials are hidden by default so they cannot cover a successfully loaded portrait; the JS error handler still reveals them if the image truly fails.
 - Hero portrait URL is resolved against the deployed project base URL, with a retry to the canonical `profile-rihan.webp` asset.
 - Added server-rendered fallback cards for profile statistics, organizations, experience, education, skills, contributions, projects, achievements and principles. `home.js` replaces these fallbacks from `data.js` when JavaScript runs, preventing duplicates.
 - Disabled JavaScript no longer leaves the OHR intro overlay covering the homepage.
