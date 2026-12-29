@@ -553,9 +553,28 @@ body { overflow-wrap: break-word; }
 
   const image = $("profile-photo"), fallback = $("photo-fallback");
   if (image) {
-    image.src = d.photo || "profile-rihan.webp";
-    image.onerror = () => { image.style.display = "none"; if (fallback) fallback.style.display = "grid"; };
-    image.onload = () => { if (fallback) fallback.style.display = "none"; };
+    const defaultPhoto = new URL("./profile-rihan.webp", document.baseURI).href;
+    const requestedPhoto = String(d.photo || "./profile-rihan.webp").trim();
+    let photoUrl = defaultPhoto;
+    try { photoUrl = new URL(requestedPhoto, document.baseURI).href; } catch (_) {}
+    image.loading = "eager";
+    image.decoding = "async";
+    image.fetchPriority = "high";
+    image.style.display = "block";
+    image.onerror = () => {
+      if (image.dataset.ohrRetry !== "1" && image.src !== defaultPhoto) {
+        image.dataset.ohrRetry = "1";
+        image.src = defaultPhoto;
+        return;
+      }
+      image.style.display = "none";
+      if (fallback) fallback.style.display = "grid";
+    };
+    image.onload = () => {
+      image.style.display = "block";
+      if (fallback) fallback.style.display = "none";
+    };
+    image.src = photoUrl;
   }
 
   const quotes = d.quotes || []; let qi = 0;

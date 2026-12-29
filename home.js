@@ -1,6 +1,8 @@
 (() => {
  const d=window.PORTFOLIO_DATA||{},$=id=>document.getElementById(id);
  const make=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
+ // Replace server-rendered fallback cards with the current central data when JS is available.
+ ["stats-bar","org-grid","timeline","education-grid","skill-list","contribution-grid","project-grid","achievement-list","principle-grid"].forEach(id=>{const root=$(id);if(root)root.replaceChildren();});
  const projectImages={
    "Personal Portfolio Website":"./project-portfolio.webp",
    "TVBD Department Coordination":"./project-tvbd-coordination.webp",

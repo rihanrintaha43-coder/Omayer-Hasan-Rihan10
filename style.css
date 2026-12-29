@@ -1015,3 +1015,22 @@ a:hover { color: #F0DCA7; }
 :focus-visible { outline-color:#E2C982 !important; }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 
+/* CONTENT-SAFETY FALLBACK:
+   Important page content stays visible even when JavaScript or IntersectionObserver
+   is unavailable. Motion remains decorative; it must never hide portfolio sections. */
+.reveal,
+.reveal:not(.visible),
+.reveal.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+#profile-photo {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
