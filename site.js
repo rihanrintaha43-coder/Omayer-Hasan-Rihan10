@@ -11,10 +11,10 @@
     updateStyle.textContent += String.raw`
 /* GHOST-LEADER-INSPIRED OHR DESIGN SYSTEM — original implementation */
 :root {
-  --ohr-brand: #287a50;
-  --ohr-brand-bright: #3fae7c;
-  --ohr-brand-soft: #7fddb0;
-  --ohr-panel-glass: color-mix(in srgb, var(--panel, #121d16) 78%, transparent);
+  --ohr-brand: #1763b1;
+  --ohr-brand-bright: #3b9fff;
+  --ohr-brand-soft: #8bd3ff;
+  --ohr-panel-glass: color-mix(in srgb, var(--panel, #12171d) 78%, transparent);
   --ohr-ease: cubic-bezier(.2,.8,.2,1);
 }
 html { scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
@@ -22,8 +22,8 @@ body { -webkit-font-smoothing: antialiased; }
 .site-header {
   position: sticky; top: 0; z-index: 100;
   min-height: 78px; padding: 0 clamp(16px,4.5vw,64px);
-  background: color-mix(in srgb, var(--bg, #080c09) 82%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--line, #304333) 76%, transparent);
+  background: color-mix(in srgb, var(--bg, #080a0c) 82%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--line, #303843) 76%, transparent);
   backdrop-filter: blur(20px) saturate(1.22);
   -webkit-backdrop-filter: blur(20px) saturate(1.22);
   box-shadow: 0 8px 32px rgba(0,0,0,.08);
@@ -31,10 +31,10 @@ body { -webkit-font-smoothing: antialiased; }
 .brand { gap: 12px; text-decoration: none; }
 .brand-mark {
   width: 42px; height: 42px; border-radius: 13px;
-  border: 1px solid color-mix(in srgb, var(--ohr-brand-soft) 48%, var(--line, #304333));
-  color: #f1fff6;
-  background: linear-gradient(145deg, #287a50, #123c2b 72%, #0b1d16);
-  box-shadow: 0 7px 24px rgba(40,122,80,.28), inset 0 1px 0 rgba(255,255,255,.18);
+  border: 1px solid color-mix(in srgb, var(--ohr-brand-soft) 48%, var(--line, #303843));
+  color: #f1f7ff;
+  background: linear-gradient(145deg, #1763b1, #123b68 72%, #07172b);
+  box-shadow: 0 7px 24px rgba(23,99,177,.28), inset 0 1px 0 rgba(255,255,255,.18);
   font-size: 11px; letter-spacing: .8px;
 }
 .brand-name { font-size: 12px; letter-spacing: 1.3px; }
@@ -43,12 +43,12 @@ body { -webkit-font-smoothing: antialiased; }
   display: inline-flex; align-items: center; gap: 5px;
   padding: 10px 9px; border-radius: 10px;
   font-size: clamp(10px,.82vw,12px); font-weight: 600;
-  color: var(--muted, #b0bca9);
+  color: var(--muted, #a9b1bc);
   transition: color .2s, background .2s, transform .2s;
 }
 .main-nav > a:hover, .nav-group > a:hover,
 .main-nav a.active {
-  color: var(--text, #f4f6ef);
+  color: var(--text, #eff2f6);
   background: color-mix(in srgb, var(--ohr-brand) 16%, transparent);
 }
 .main-nav a.active:after { display: none; }
@@ -57,18 +57,18 @@ body { -webkit-font-smoothing: antialiased; }
   top: calc(100% + 9px); left: 0; min-width: 220px;
   padding: 9px; gap: 3px;
   background: var(--ohr-panel-glass);
-  border: 1px solid var(--line, #304333);
+  border: 1px solid var(--line, #303843);
   border-radius: 16px;
   box-shadow: 0 22px 60px rgba(0,0,0,.28);
   backdrop-filter: blur(20px);
 }
 .nav-menu a {
   display: block; padding: 10px 12px; border-radius: 9px;
-  font-size: 12px; color: var(--muted, #b0bca9);
+  font-size: 12px; color: var(--muted, #a9b1bc);
 }
-.nav-menu a:hover { background: color-mix(in srgb, var(--ohr-brand) 18%, transparent); color: var(--text, #f4f6ef); }
+.nav-menu a:hover { background: color-mix(in srgb, var(--ohr-brand) 18%, transparent); color: var(--text, #eff2f6); }
 .header-action {
-  padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 45%, var(--line, #304333));
+  padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 45%, var(--line, #303843));
   border-radius: 11px; font-size: 11px; font-weight: 700;
   background: color-mix(in srgb, var(--ohr-brand) 10%, transparent);
   transition: transform .25s var(--ohr-ease), background .25s;
@@ -76,8 +76,8 @@ body { -webkit-font-smoothing: antialiased; }
 .header-action:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--ohr-brand) 20%, transparent); }
 .menu-toggle {
   width: 42px; height: 42px; border-radius: 12px;
-  border: 1px solid var(--line, #304333);
-  background: var(--panel, #121d16); cursor: pointer;
+  border: 1px solid var(--line, #303843);
+  background: var(--panel, #12171d); cursor: pointer;
 }
 .menu-toggle i { width: 19px; margin: 4px auto; border-radius: 2px; transition: transform .25s, opacity .2s; }
 .menu-toggle[aria-expanded="true"] i:first-child { transform: translateY(6px) rotate(45deg); }
@@ -105,8 +105,8 @@ body { -webkit-font-smoothing: antialiased; }
     display: flex !important; flex-direction: column; align-items: stretch;
     justify-content: flex-start; gap: 4px; overflow-y: auto; overscroll-behavior: contain;
     padding: 18px 14px calc(22px + env(safe-area-inset-bottom)) !important;
-    border: 1px solid var(--line, #304333); border-radius: 22px;
-    background: var(--panel, #121d16);
+    border: 1px solid var(--line, #303843); border-radius: 22px;
+    background: var(--panel, #12171d);
     box-shadow: 0 26px 80px rgba(0,0,0,.42);
     transform: translateX(calc(-100% - 24px)); opacity: 0; visibility: hidden;
     transition: transform .34s var(--ohr-ease), opacity .25s, visibility .34s;
@@ -120,7 +120,7 @@ body { -webkit-font-smoothing: antialiased; }
   .nav-menu {
     position: static; min-width: 0; width: 100%; margin: 5px 0 8px;
     padding: 7px; border-radius: 13px; box-shadow: none;
-    background: color-mix(in srgb, var(--bg, #080c09) 70%, transparent);
+    background: color-mix(in srgb, var(--bg, #080a0c) 70%, transparent);
   }
   .nav-menu a { padding: 11px 12px; font-size: 13px; }
 }
@@ -147,12 +147,12 @@ body { -webkit-font-smoothing: antialiased; }
   position: relative; isolation: isolate; overflow: hidden;
   background:
     radial-gradient(ellipse at 84% 8%, color-mix(in srgb, var(--ohr-brand) 20%, transparent), transparent 52%),
-    linear-gradient(180deg, color-mix(in srgb, var(--panel, #121d16) 32%, transparent), transparent);
+    linear-gradient(180deg, color-mix(in srgb, var(--panel, #12171d) 32%, transparent), transparent);
 }
 .page-hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .16;
-  background-image: linear-gradient(var(--line, #304333) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--line, #304333) 1px, transparent 1px);
+  background-image: linear-gradient(var(--line, #303843) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--line, #303843) 1px, transparent 1px);
   background-size: 38px 38px;
   mask-image: radial-gradient(ellipse at 78% 15%, #000, transparent 68%);
 }
@@ -172,7 +172,7 @@ body { -webkit-font-smoothing: antialiased; }
 }
 .project-card .project-thumb {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-  object-fit: cover; border-radius: 12px; background: var(--panel, #121d16);
+  object-fit: cover; border-radius: 12px; background: var(--panel, #12171d);
 }
 .project-card .project-thumb.image-fallback { display: none; }
 .project-filters {
@@ -181,33 +181,33 @@ body { -webkit-font-smoothing: antialiased; }
 }
 .project-filters::-webkit-scrollbar { display: none; }
 .project-filter {
-  flex: 0 0 auto; border: 1px solid var(--line, #304333);
-  border-radius: 999px; background: var(--panel, #121d16);
-  color: var(--muted, #b0bca9); padding: 9px 16px;
+  flex: 0 0 auto; border: 1px solid var(--line, #303843);
+  border-radius: 999px; background: var(--panel, #12171d);
+  color: var(--muted, #a9b1bc); padding: 9px 16px;
   font: 700 11px Manrope, sans-serif; cursor: pointer;
   transition: color .2s, border-color .2s, background .2s, transform .2s;
 }
-.project-filter:hover { transform: translateY(-2px); border-color: var(--ohr-brand-bright); color: var(--text, #f4f6ef); }
+.project-filter:hover { transform: translateY(-2px); border-color: var(--ohr-brand-bright); color: var(--text, #eff2f6); }
 .project-filter[aria-pressed="true"] { color: #fff; border-color: var(--ohr-brand); background: linear-gradient(120deg,var(--ohr-brand),var(--ohr-brand-bright)); }
 .project-card[hidden] { display: none !important; }
 .digital-qr {
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-  margin-top: 22px; padding: 14px; border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 32%, var(--line, #304333));
+  margin-top: 22px; padding: 14px; border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 32%, var(--line, #303843));
   border-radius: 14px; background: rgba(255,255,255,.035);
 }
 .digital-qr img {
   display: block; width: 116px; height: 116px; padding: 7px;
   border-radius: 10px; background: #fff; object-fit: contain;
 }
-.digital-qr p { max-width: 250px; margin: 0; color: var(--muted, #b0bca9); font-size: 13px; line-height: 1.65; }
+.digital-qr p { max-width: 250px; margin: 0; color: var(--muted, #a9b1bc); font-size: 13px; line-height: 1.65; }
 .ohr-challenge-ring {
   display: flex; align-items: center; gap: 18px; margin: 18px 0 20px;
-  padding: 15px 17px; border: 1px solid var(--line, #304333);
+  padding: 15px 17px; border: 1px solid var(--line, #303843);
   border-radius: 16px; background: rgba(255,255,255,.025);
 }
 .ohr-challenge-ring svg { width: 94px; height: 94px; flex: 0 0 94px; transform: rotate(-90deg); }
 .ohr-challenge-ring circle { fill: none; stroke-width: 8; }
-.ohr-challenge-ring .track { stroke: color-mix(in srgb, var(--muted, #b0bca9) 20%, transparent); }
+.ohr-challenge-ring .track { stroke: color-mix(in srgb, var(--muted, #a9b1bc) 20%, transparent); }
 .ohr-challenge-ring .progress {
   stroke: var(--ohr-brand-bright); stroke-linecap: round;
   stroke-dasharray: 276.46; stroke-dashoffset: 276.46;
@@ -215,13 +215,13 @@ body { -webkit-font-smoothing: antialiased; }
 }
 .ohr-challenge-ring .ring-value {
   transform: rotate(90deg); transform-origin: 50% 50%;
-  fill: var(--text, #f4f6ef); font: 800 18px Manrope, sans-serif;
+  fill: var(--text, #eff2f6); font: 800 18px Manrope, sans-serif;
 }
-.ohr-challenge-ring strong { display: block; color: var(--text, #f4f6ef); font: 800 15px Manrope, sans-serif; }
-.ohr-challenge-ring small { display: block; margin-top: 5px; color: var(--muted, #b0bca9); font-size: 12px; line-height: 1.6; }
+.ohr-challenge-ring strong { display: block; color: var(--text, #eff2f6); font: 800 15px Manrope, sans-serif; }
+.ohr-challenge-ring small { display: block; margin-top: 5px; color: var(--muted, #a9b1bc); font-size: 12px; line-height: 1.6; }
 .ohr-page-loader {
   position: fixed; inset: 0; z-index: 99990; display: grid; place-items: center;
-  background: #06100b; color: #eef7f1; opacity: 1; visibility: visible;
+  background: #060a10; color: #eef2f7; opacity: 1; visibility: visible;
   transition: opacity .45s ease, visibility .45s ease;
 }
 .ohr-page-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -229,20 +229,20 @@ body { -webkit-font-smoothing: antialiased; }
 .ohr-page-loader-mark {
   width: 64px; height: 64px; display: grid; place-items: center; position: relative;
   border-radius: 19px; color: white; font: 900 15px Manrope, sans-serif; letter-spacing: 1px;
-  background: linear-gradient(135deg,#287a50,#143d2c);
-  box-shadow: 0 12px 40px rgba(40,122,80,.28);
+  background: linear-gradient(135deg,#284c7a,#14263d);
+  box-shadow: 0 12px 40px rgba(23,99,177,.28);
 }
 .ohr-page-loader-mark::before, .ohr-page-loader-mark::after {
-  content: ""; position: absolute; inset: -9px; border: 1.5px solid #79d6ab;
+  content: ""; position: absolute; inset: -9px; border: 1.5px solid #79a1d6;
   border-top-color: transparent; border-radius: 50%; animation: ohrPageSpin 1.2s linear infinite;
 }
-.ohr-page-loader-mark::after { inset: -16px; border-color: #3fae7c66; border-bottom-color: #8ce6bc; animation-direction: reverse; animation-duration: 1.8s; }
-.ohr-page-loader-label { color: #c9e9d8; font: 700 10px Manrope, sans-serif; letter-spacing: 2.4px; }
+.ohr-page-loader-mark::after { inset: -16px; border-color: #3f6fae66; border-bottom-color: #8cb3e6; animation-direction: reverse; animation-duration: 1.8s; }
+.ohr-page-loader-label { color: #c9d7e9; font: 700 10px Manrope, sans-serif; letter-spacing: 2.4px; }
 @keyframes ohrPageSpin { to { transform: rotate(360deg); } }
 .site-footer {
   padding: 28px clamp(18px,5vw,72px);
-  border-top: 1px solid var(--line, #304333);
-  background: color-mix(in srgb, var(--panel, #121d16) 40%, transparent);
+  border-top: 1px solid var(--line, #303843);
+  background: color-mix(in srgb, var(--panel, #12171d) 40%, transparent);
 }
 .back-top { z-index: 120; border-radius: 13px; backdrop-filter: blur(12px); }
 @media(max-width:820px) {
@@ -266,12 +266,12 @@ body { -webkit-font-smoothing: antialiased; }
     updateStyle.textContent += String.raw`
 .ohr-challenge-completion {
   margin-top: 18px; padding: 20px; border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 45%, var(--line, #304333));
-  background: linear-gradient(145deg, color-mix(in srgb, var(--ohr-brand) 17%, var(--panel, #121d16)), var(--panel, #121d16));
+  border: 1px solid color-mix(in srgb, var(--ohr-brand-bright) 45%, var(--line, #303843));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ohr-brand) 17%, var(--panel, #12171d)), var(--panel, #12171d));
 }
 .ohr-challenge-completion[hidden] { display:none !important; }
-.ohr-challenge-completion > strong { display:block; color:var(--text,#f4f6ef); font:800 17px Manrope,sans-serif; }
-.ohr-challenge-completion > p { margin:7px 0 15px; color:var(--muted,#b0bca9); font-size:13px; line-height:1.7; }
+.ohr-challenge-completion > strong { display:block; color:var(--text,#eff2f6); font:800 17px Manrope,sans-serif; }
+.ohr-challenge-completion > p { margin:7px 0 15px; color:var(--muted,#a9b1bc); font-size:13px; line-height:1.7; }
 .ohr-challenge-actions { display:flex; flex-wrap:wrap; gap:9px; }
 .ohr-challenge-actions .btn { cursor:pointer; border:0; }
 `;
@@ -314,11 +314,12 @@ body { -webkit-font-smoothing: antialiased; }
 
   // Signature opening inspired by the motion language of the Ghost Leader site.
   // One exact tagline; three short identity words replace the loading bar.
-  if (document.body.dataset.page === "home") {
+  if (document.body.dataset.page === "home" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const intro = document.createElement("div");
       intro.className = "ohr-intro";
       intro.setAttribute("role", "dialog");
       intro.setAttribute("aria-label", "Welcome to Omayer Hasan Rihan");
+      intro.setAttribute("aria-modal", "true");
       intro.innerHTML = `
         <div class="ohr-intro-curtain ohr-intro-curtain-top" aria-hidden="true"></div>
         <div class="ohr-intro-curtain ohr-intro-curtain-bottom" aria-hidden="true"></div>
@@ -332,23 +333,27 @@ body { -webkit-font-smoothing: antialiased; }
           <div class="ohr-intro-name">Omayer Hasan <span>Rihan</span></div>
           <p class="ohr-intro-tagline">Leadership Through Action.</p>
           <div class="ohr-intro-words" aria-label="Vision, Purpose, Impact"><span>VISION</span><i>•</i><span>PURPOSE</span><i>•</i><span>IMPACT</span></div>
-        </div>`;
+        </div><button class="ohr-intro-skip" type="button" aria-label="Skip welcome animation">SKIP INTRO ↗</button>`;
       document.body.appendChild(intro);
       document.documentElement.classList.add("ohr-intro-active");
       document.body.style.overflow = "hidden";
       let closed = false;
-      const closeIntro = () => {
+      let introTimer;
+      const closeIntro = (skip = false) => {
         if (closed) return; closed = true;
+        clearTimeout(introTimer);
+        if (skip) intro.classList.add("is-skipping");
         intro.classList.add("is-leaving");
-        // Keep the page locked until the complete 1-second exit animation ends.
         setTimeout(() => {
           intro.remove();
           document.body.style.overflow = "";
           document.documentElement.classList.remove("ohr-intro-active");
-        }, 1000);
+        }, skip ? 320 : 1000);
       };
-      // 4.2s visible intro + 1.0s smooth exit = 5.2s total.
-      setTimeout(closeIntro, 4200);
+      intro.querySelector(".ohr-intro-skip")?.addEventListener("click", () => closeIntro(true));
+      intro.querySelector(".ohr-intro-skip")?.focus({ preventScroll: true });
+      // 4.2s visible intro + 1.0s exit = approximately 5.2s total.
+      introTimer = setTimeout(() => closeIntro(false), 4200);
   }
 
 
@@ -537,17 +542,17 @@ body { -webkit-font-smoothing: antialiased; }
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       const bg = ctx.createLinearGradient(0, 0, 1200, 760);
-      bg.addColorStop(0, "#071b13"); bg.addColorStop(1, "#123e2b");
+      bg.addColorStop(0, "#07101b"); bg.addColorStop(1, "#12253e");
       ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 760);
-      ctx.strokeStyle = "#79ddb0"; ctx.lineWidth = 4; ctx.strokeRect(34, 34, 1132, 692);
+      ctx.strokeStyle = "#79a4dd"; ctx.lineWidth = 4; ctx.strokeRect(34, 34, 1132, 692);
       ctx.strokeStyle = "rgba(121,221,176,.32)"; ctx.lineWidth = 2; ctx.beginPath();
       ctx.arc(600, 250, 155, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
       ctx.font = "800 34px Arial"; ctx.fillText("OHR · PERSONAL GROWTH", 600, 105);
       ctx.font = "800 74px Arial"; ctx.fillText("7-DAY CHALLENGE", 600, 245);
-      ctx.fillStyle = "#9be7bd"; ctx.font = "600 38px Arial"; ctx.fillText("COMPLETION BADGE", 600, 330);
-      ctx.fillStyle = "#f2fff7"; ctx.font = "700 46px Arial"; ctx.fillText("Omayer Hasan Rihan", 600, 465);
-      ctx.fillStyle = "#c6e9d5"; ctx.font = "28px Arial"; ctx.fillText("Leadership Through Action.", 600, 525);
+      ctx.fillStyle = "#9bbce7"; ctx.font = "600 38px Arial"; ctx.fillText("COMPLETION BADGE", 600, 330);
+      ctx.fillStyle = "#f2f8ff"; ctx.font = "700 46px Arial"; ctx.fillText("Omayer Hasan Rihan", 600, 465);
+      ctx.fillStyle = "#c6d5e9"; ctx.font = "28px Arial"; ctx.fillText("Leadership Through Action.", 600, 525);
       ctx.font = "22px Arial"; ctx.fillText(new Date().toLocaleDateString(), 600, 625);
       const a = document.createElement("a");
       a.download = "OHR-7-Day-Growth-Challenge-Badge.png";
