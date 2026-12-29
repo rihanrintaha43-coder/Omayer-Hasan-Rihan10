@@ -13,10 +13,58 @@
   <title>Omayer Hasan Rihan | Personal Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=ohr-blue-repair-20261229">
+  <link rel="stylesheet" href="style.css?v=ohr-ultra-intro-20261229-2">
+  <style id="ohr-intro-critical">
+    .ohr-intro-screen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;background:#050b18;color:#edf6ff;opacity:1;visibility:visible;pointer-events:none}
+    .ohr-intro-screen.is-leaving{opacity:0;visibility:hidden;transition:opacity .8s cubic-bezier(.22,.75,.25,1),visibility 0s linear .8s}
+    .ohr-intro-skip{pointer-events:auto}
+  </style>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
+  <section class="ohr-intro-screen" id="ohr-intro-screen" role="status" aria-label="Welcome to Omayer Hasan Rihan" aria-live="polite">
+    <div class="ohr-intro-atmosphere" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="ohr-intro-content">
+      <div class="ohr-intro-emblem" aria-label="OHR logo">
+        <div class="ohr-intro-orbit ohr-intro-orbit-a" aria-hidden="true"><i></i></div>
+        <div class="ohr-intro-orbit ohr-intro-orbit-b" aria-hidden="true"><i></i></div>
+        <div class="ohr-intro-orbit ohr-intro-orbit-c" aria-hidden="true"></div>
+        <div class="ohr-intro-logo">OHR</div>
+      </div>
+      <p class="ohr-intro-overline"><span></span> PERSONAL DIGITAL EXPERIENCE</p>
+      <h1 class="ohr-intro-name">Omayer Hasan <span>Rihan</span></h1>
+      <p class="ohr-intro-tagline">Leadership Through Action.</p>
+      <div class="ohr-intro-loading" aria-hidden="true">
+        <span class="ohr-intro-loading-label">INITIALIZING EXPERIENCE</span>
+        <span class="ohr-intro-progress"><i></i></span>
+      </div>
+      <button class="ohr-intro-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+    </div>
+    <span class="ohr-intro-corner ohr-intro-corner-left" aria-hidden="true">OHR / 001</span>
+    <span class="ohr-intro-corner ohr-intro-corner-right" aria-hidden="true">LEADERSHIP · GROWTH · IMPACT</span>
+  </section>
+  <script>
+    (() => {
+      const intro = document.getElementById('ohr-intro-screen');
+      if (!intro) return;
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      let closing = false;
+      const closeIntro = () => {
+        if (closing) return;
+        closing = true;
+        if (reducedMotion) { intro.remove(); return; }
+        intro.classList.add('is-leaving');
+        window.setTimeout(() => intro.remove(), 850);
+      };
+      intro.querySelector('.ohr-intro-skip')?.addEventListener('click', closeIntro, { once: true });
+      if (reducedMotion) window.setTimeout(closeIntro, 60);
+      else window.setTimeout(closeIntro, 4400);
+      window.addEventListener('pageshow', event => {
+        if (event.persisted && intro.isConnected) intro.remove();
+      }, { once: true });
+    })();
+  </script>
+
   <div class="read-progress"><span id="read-progress"></span></div>
   <header class="site-header" data-site-header></header>
 
@@ -240,7 +288,7 @@
   <button class="back-top" id="back-top" aria-label="Back to top">↑</button>
 
   <script src="data.js?v=ohr-blue-repair-20261229"></script>
-  <script src="site.js?v=ohr-blue-repair-20261229"></script>
+  <script src="site.js?v=ohr-ultra-intro-20261229-2"></script>
   <script src="home.js?v=ohr-blue-repair-20261229"></script>
 </body>
 </html>

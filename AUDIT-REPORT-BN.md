@@ -14,3 +14,12 @@
 ## Not verified in this environment
 
 Live Pages deployment, every breakpoint in a full browser QA matrix, assistive-technology testing, remote services and all click flows have not been fully validated. The updated files should be smoke-tested after GitHub Pages deployment.
+
+## Intro Architecture Revision — 2026-12-29
+
+- Home Intro is now static HTML in `index.html`, rather than being created by the shared `site.js` controller.
+- Critical visibility rules are inline in the document head; full visual treatment is in `style.css`.
+- It no longer locks body scrolling. Pointer events pass through to the site except on the Skip control.
+- The intro sequence is approximately 4.4s visible + 0.8s fade-out.
+- Previous dynamic intro creation and its old CSS block were removed to prevent duplicates.
+- See `FINAL-QA-REPORT-BN.md` for Chromium and static validation results and deployment limitations.
