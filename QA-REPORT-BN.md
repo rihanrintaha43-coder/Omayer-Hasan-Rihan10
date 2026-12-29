@@ -1,28 +1,41 @@
-# OHR Portfolio — QA Report
+# OHR Portfolio — Final QA Report
 
 তারিখ: 29 ডিসেম্বর 2026
 
 ## সংশোধিত সমস্যা
+1. Mobile hero section-এ experience floating card এবং photo caption-এর মধ্যে আলাদা vertical gap, stacking order ও bounded width দেওয়া হয়েছে।
+2. Mobile statistics 2-column grid-এ vertical stack করা হয়েছে; number-এর নিচে label থাকে, পাশের cell-এ ঢোকে না।
+3. Counter animation-এ 03 ও 01-এর leading zero বজায় থাকে।
+4. Blue Enigma-র Clarity, Consistency, Collaboration, Contribution data যুক্ত; click এবং Arrow/Home/End keyboard navigation কাজ করে।
+5. 7-Day Challenge completion-panel initialization order ঠিক; 7/7 হলে 100% ও completion panel দেখা যায়, Reset 0/7 করে।
+6. Contact email একটি central data.js source থেকে footer, Contact page, Digital Profile Card এবং downloadable vCard-এ ব্যবহৃত হয়।
+7. Homepage Intro heading-কে paragraph করা হয়েছে; homepage-এ একটি main H1 আছে।
+8. 13টি HTML page-এ unique description, canonical URL, favicon, Open Graph ও Twitter card metadata যোগ করা হয়েছে। Admin Demo noindex।
+9. প্রতিটি secondary page-এ HTML-এর মধ্যেই Skip to content link যোগ হয়েছে; Blue Enigma link তার main content target করে।
+10. Mobile menu-তে aria-controls/expanded state sync, More menu keyboard state, Escape close/reset যোগ হয়েছে।
+11. Public navigation থেকে local-only Admin Demo সরানো হয়েছে।
+12. favicon.svg, robots.txt ও sitemap.xml যোগ করা হয়েছে।
+13. Duplicate/legacy source files, old screenshots/docs ও ZIP packages _archive/ subfolders-এ রাখা হয়েছে। style (1).css root-এ রাখা হয়েছে কারণ style.css সেটি import করে।
 
-1. Mobile hero section-এ experience floating card ও photo caption-এর overlap কমাতে পৃথক vertical positions, stacking order ও bounded card widths যোগ করা হয়েছে।
-2. Mobile statistics-কে 2-column grid-এর প্রতিটি cell-এ vertical layout করা হয়েছে, ফলে number ও label আলাদা লাইনে থাকে।
-3. Counter animation-এ 03 ও 01-এর leading zero রাখা হয়েছে।
-4. Blue Enigma-এর Clarity, Consistency, Collaboration ও Contribution-এর data data.js-এ যোগ করা হয়েছে; click ও arrow/Home/End keyboard navigation যোগ হয়েছে।
-5. Challenge page-এ completion-panel variable initialization আগেই করা হয়েছে, যাতে Temporal Dead Zone error না হয়। localStorage unavailable হলেও page যেন ভেঙে না যায়, সেই guard যোগ করা হয়েছে।
-6. Email data centralised করা হয়েছে; footer, contact page, digital card ও vCard একই email source ব্যবহার করে।
-7. Homepage intro heading-কে non-heading text করা হয়েছে, ফলে primary page-এর H1 hierarchy ঠিক থাকে।
-8. সব 13টি HTML page-এ unique description, canonical URL, favicon এবং Open Graph/Twitter metadata যোগ করা হয়েছে। Admin page noindex।
-9. Subpage-এ skip-to-content link, menu aria-controls/expanded state এবং More menu keyboard state যোগ হয়েছে। Escape দিয়ে menu বন্ধ হলে expanded state reset হয়।
-10. Primary navigation থেকে local-only Admin Demo সরানো হয়েছে।
-11. Favicon, robots.txt ও sitemap.xml যোগ করা হয়েছে।
-12. পুরোনো duplicate/backup/document files _archive/-এ সংরক্ষণ করা হয়েছে। style (1).css root-এ রাখা হয়েছে, কারণ মূল style.css সেটি import করে।
+## Chromium QA — GitHub Pages build artifact
+GitHub Actions run 52504124988-এর successful github-pages artifact download করে exact deployed HTML/CSS/JS assets Chromium-এ source-rendered হয়েছে। Sandbox local-server navigation block করায় CSS, scripts ও local images in-memory HTML document-এ inline করা হয়েছিল; remote-hosted page-এ সরাসরি network browser navigation দাবি করা হচ্ছে না।
 
-## Verification scope
-- GitHub source files ও commit/deploy status পরীক্ষা করা হয়েছে।
-- JavaScript source syntax ও static HTML references validate করা হয়েছে।
-- Mobile hero/stats CSS-এর visual regression আলাদাভাবে পরীক্ষা করা প্রয়োজন।
-- GitHub Pages deployment complete হওয়ার পর বাস্তব mobile browser-এ cache-cleared smoke test করা উচিত।
-- Lighthouse/Core Web Vitals score এই report-এ দাবি করা হয়নি।
+- 13টি HTML page × 14 viewport widths (320, 360, 390, 412, 600, 768, 820, 960, 1024, 1100, 1101, 1150, 1280, 1366px): 182 responsive checks; horizontal overflow 0।
+- 13/13 page: meta description, canonical, favicon, main element ও single main H1; duplicate IDs 0।
+- Intro initial visibility, main CTA while Intro visible, 5.45-second cleanup: PASS।
+- Mobile hero experience card vs portrait caption: bounding-box overlap false।
+- Mobile stat cards: separate 2-column grid cells; value/label separate; card overlap false।
+- Navigation drawer open, More menu aria-expanded, Escape close/reset: PASS।
+- Blue Enigma: 4 buttons, click update and keyboard next-signal update: PASS।
+- Growth challenge: seven tasks, 100% completion, completion panel and reset to 0/7: PASS।
+- Digital Profile Card email and vCard EMAIL line: PASS।
+- Reduced-motion Intro exit, theme toggle, project category filter: PASS।
+- Uncaught page runtime errors: 0।
 
-## Important
-Deployment pipeline success একা সব interaction বা সব device-এ pixel-perfect layout প্রমাণ করে না। Live release-এর পর অন্তত একটি Android Chrome এবং একটি desktop browser-এ visual check করা উচিত।
+## Search / repository
+- sitemap.xml-এ 12 public URLs; Admin Demo বাদ। robots.txt sitemap reference করে।
+- Admin Demo primary navigation-এ নেই এবং noindex, nofollow।
+- Old backup files delete না করে _archive/ এ সংরক্ষিত; প্রয়োজনীয় style (1).css রাখা হয়েছে।
+
+## Verification boundary
+এই Chromium run GitHub Pages Actions-এর deployed artifact-এর source assets-এর উপর। Live domain-এর real-device/remote browser click-through এবং Lighthouse/Core Web Vitals score এই রিপোর্টে দাবি করা হয়নি। প্রকাশিত পরিবর্তন Android Chrome ও Desktop browser-এ cache-cleared smoke test করলে অতিরিক্ত confidence পাওয়া যাবে।
