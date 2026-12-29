@@ -90,10 +90,10 @@ body { -webkit-font-smoothing: antialiased; }
   transition: opacity .28s, visibility .28s;
 }
 .ohr-nav-scrim.is-open { opacity: 1; visibility: visible; }
-@media (min-width: 961px) {
+@media (min-width: 1101px) {
   .ohr-nav-scrim { display: none !important; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .site-header { min-height: 72px; padding: 0 18px; gap: 12px; }
   .menu-toggle { display: block; order: 3; }
   .theme-toggle { margin-left: auto; }
@@ -354,18 +354,18 @@ body { overflow-wrap: break-word; }
   }
 
   const header = `<a class="brand" href="index.html"><span class="brand-mark">OHR</span><span class="brand-name">OMAYER HASAN RIHAN<em>.</em></span></a>
-  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i><i></i></button>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false"><i></i><i></i><i></i></button>
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
   <a href="index.html" data-nav="home">Home</a><a href="about.html" data-nav="about">About</a>
   <div class="nav-group"><a href="organizations.html" data-nav="organizations">Organizations <span>⌄</span></a><div class="nav-menu"><a href="organizations.html#tvbd">TalentVerse Bangladesh</a><a href="organizations.html#ovilashi">Ovilashi Foundation</a><a href="organizations.html#vya">Visionary Youth Alliance</a></div></div>
   <a href="index.html#education" data-nav="education">Education</a><a href="index.html#skills" data-nav="skills">Skills</a>
   <a href="projects.html" data-nav="projects">Projects</a><a href="achievements.html" data-nav="achievements">Achievements</a><a href="blog.html" data-nav="blog">Notes</a><a href="contact.html" data-nav="contact">Contact</a>
-  <div class="nav-group"><a href="#" class="nav-more">More <span>⌄</span></a><div class="nav-menu"><a href="blue-enigma.html">✦ Blue Enigma</a><a href="card.html">Digital Profile Card</a><a href="challenge.html">7-Day Growth Challenge</a><a href="admin.html">Admin Panel</a></div></div></nav>
+  <div class="nav-group"><a href="#" class="nav-more" aria-expanded="false">More <span>⌄</span></a><div class="nav-menu"><a href="gallery.html">Gallery</a><a href="cv.html">CV / Print</a><a href="blue-enigma.html">✦ Blue Enigma</a><a href="card.html">Digital Profile Card</a><a href="challenge.html">7-Day Growth Challenge</a></div></div></nav>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
     <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
     <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/></svg>
   </button><a class="header-action" href="contact.html">Let's Connect <span>↗</span></a>`;
-  const footer = `<a class="brand" href="index.html"><span class="brand-mark">OHR</span><span class="brand-name">OMAYER HASAN RIHAN<em>.</em></span></a><p>© <span id="footer-year"></span> Omayer Hasan Rihan · <a href="mailto:${d.email||""}">Email</a></p><a class="footer-top" href="#top">Back to top ↑</a>`;
+  const footer = `<a class="brand" href="index.html"><span class="brand-mark">OHR</span><span class="brand-name">OMAYER HASAN RIHAN<em>.</em></span></a><p>© <span id="footer-year"></span> Omayer Hasan Rihan · <a href="${d.email ? `mailto:${d.email}` : "contact.html"}">${d.email ? "Email" : "Contact"}</a></p><a class="footer-top" href="#top">Back to top ↑</a>`;
 
   document.querySelectorAll("[data-site-header]").forEach(x => x.innerHTML = header);
   document.querySelectorAll("[data-site-footer]").forEach(x => x.innerHTML = footer);
@@ -408,6 +408,17 @@ body { overflow-wrap: break-word; }
     setTimeout(finishPageLoader, 1500);
   }
 
+  if (!$("skip-to-content") && $("main")) {
+    const skip = document.createElement("a");
+    skip.id = "skip-to-content";
+    skip.className = "skip-link";
+    skip.href = "#main-content";
+    skip.textContent = "Skip to content";
+    const main = $("main");
+    main.id = main.id || "main-content";
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+
   const menu = $("menu-toggle"), nav = $("main-nav");
   const navScrim = document.createElement("button");
   navScrim.className = "ohr-nav-scrim";
@@ -416,6 +427,8 @@ body { overflow-wrap: break-word; }
   document.body.appendChild(navScrim);
   const closeNavigation = () => {
     nav?.classList.remove("open");
+    nav?.querySelectorAll(".nav-group.open").forEach(group => group.classList.remove("open"));
+    nav?.querySelectorAll(".nav-more").forEach(link => link.setAttribute("aria-expanded", "false"));
     menu?.setAttribute("aria-expanded", "false");
     navScrim.classList.remove("is-open");
     document.body.classList.remove("ohr-menu-open");
@@ -432,7 +445,11 @@ body { overflow-wrap: break-word; }
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeNavigation(); });
   nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", e => {
     if (a.classList.contains("nav-more")) {
-      e.preventDefault(); a.parentElement.classList.toggle("open"); return;
+      e.preventDefault();
+      const group = a.parentElement;
+      const expanded = group.classList.toggle("open");
+      a.setAttribute("aria-expanded", String(expanded));
+      return;
     }
     if (!a.closest(".nav-menu")) closeNavigation();
   }));
@@ -479,6 +496,18 @@ body { overflow-wrap: break-word; }
   }
   ["hero-socials", "contact-social-links", "card-socials"].forEach(addSocials);
   if ($("email-display")) $("email-display").textContent = d.email ? ("Public email: " + d.email) : "A public email address has not been added yet.";
+  document.querySelectorAll("[data-contact-email]").forEach(el => {
+    if (d.email) {
+      el.textContent = d.email;
+      if (el.tagName === "A") el.href = "mailto:" + d.email;
+    } else if (el.tagName === "A") {
+      el.href = "contact.html";
+      el.textContent = "Contact page";
+    }
+  });
+  document.querySelectorAll("[data-contact-email-action]").forEach(el => {
+    el.href = d.email ? ("mailto:" + d.email + "?subject=Portfolio%20Enquiry") : "contact.html";
+  });
 
   const image = $("profile-photo"), fallback = $("photo-fallback");
   if (image) {
@@ -523,6 +552,7 @@ body { overflow-wrap: break-word; }
 
   const taskRoot = $("challenge-tasks");
   let challengeRingProgress = null, challengeRingValue = null;
+  let challengeCompletion = null;
   if (taskRoot) {
     const ring = document.createElement("div");
     ring.className = "ohr-challenge-ring";
@@ -549,13 +579,12 @@ body { overflow-wrap: break-word; }
   if (taskRoot) {
     (d.challenge || []).forEach((task, i) => {
       const label=document.createElement("label");label.className="challenge-item";
-      const input=document.createElement("input");input.type="checkbox";input.checked=localStorage.getItem("rihan-final-task-"+i)==="1";
+      const input=document.createElement("input");input.type="checkbox";try { input.checked=localStorage.getItem("rihan-final-task-"+i)==="1"; } catch (_) { input.checked=false; }
       const text=document.createElement("div"),b=document.createElement("b"),span=document.createElement("span");
       b.textContent=`Day ${i+1}`;span.textContent=task;text.append(b,span);label.append(input,text);taskRoot.append(label);
-      input.addEventListener("change",()=>{localStorage.setItem("rihan-final-task-"+i,input.checked?"1":"0");updateChallenge();});
+      input.addEventListener("change",()=>{try { localStorage.setItem("rihan-final-task-"+i,input.checked?"1":"0"); } catch (_) {} updateChallenge();});
     }); updateChallenge();
   }
-  let challengeCompletion = null;
   if (taskRoot) {
     challengeCompletion = document.createElement("div");
     challengeCompletion.className = "ohr-challenge-completion";
@@ -600,7 +629,7 @@ body { overflow-wrap: break-word; }
     });
   }
   $("reset-challenge")?.addEventListener("click",()=>{
-    (d.challenge||[]).forEach((_,i)=>localStorage.removeItem("rihan-final-task-"+i));
+    (d.challenge||[]).forEach((_,i)=>{ try { localStorage.removeItem("rihan-final-task-"+i); } catch (_) {} });
     document.querySelectorAll("#challenge-tasks input").forEach(x=>x.checked=false);updateChallenge();
   });
   if ($("current-year")) $("current-year").textContent = new Date().getFullYear();
@@ -612,11 +641,12 @@ body { overflow-wrap: break-word; }
       const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
       if (!match) return;
       const target = Number(match[1]), suffix = match[2] || "";
+      const numberWidth = match[1].split(".")[0].length;
       const start = performance.now(), duration = 850;
       const step = now => {
         const p = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        el.textContent = `${String(Math.round(target * eased)).padStart(numberWidth, "0")}${suffix}`;
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);

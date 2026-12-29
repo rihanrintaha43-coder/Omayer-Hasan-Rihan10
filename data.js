@@ -8,7 +8,7 @@ window.PORTFOLIO_DATA = {
   "about": "I am Omayer Hasan Rihan, a student and youth organizer serving as President of TalentVerse Bangladesh (TVBD). My interests include youth leadership, teamwork, communication and organizational development. Through organizational involvement, I am developing my ability to coordinate teams, communicate clearly, follow up on responsibilities and contribute to shared goals. I value honest work, continuous learning and practical progress.",
   "location": "Bangladesh",
   "photo": "profile-rihan.webp",
-  "email": "",
+  "email": "rihan.rintaha43@gmail.com",
   "socials": [
     {
       "label": "GitHub",
@@ -266,6 +266,40 @@ window.PORTFOLIO_DATA = {
     "Recognize a teammate's effort with sincere appreciation.",
     "Reflect on one challenge and identify a constructive next step.",
     "Review what you learned and choose one next step."
+  ],
+  "enigma": [
+    {
+      "number": "01",
+      "key": "clarity",
+      "name": "Clarity",
+      "title": "See the signal.",
+      "description": "Start with a clear purpose. Understand what needs to be done, why it matters and what a practical next step looks like.",
+      "prompt": "A clear direction turns uncertainty into a plan."
+    },
+    {
+      "number": "02",
+      "key": "consistency",
+      "name": "Consistency",
+      "title": "Keep showing up.",
+      "description": "Meaningful progress is built through steady effort, dependable habits and thoughtful follow-through, even when results take time.",
+      "prompt": "Small actions become meaningful progress when repeated with care."
+    },
+    {
+      "number": "03",
+      "key": "collaboration",
+      "name": "Collaboration",
+      "title": "Build together.",
+      "description": "Listen to different perspectives, communicate clearly and make room for every team member to contribute toward a shared goal.",
+      "prompt": "Better outcomes begin when people move forward together."
+    },
+    {
+      "number": "04",
+      "key": "contribution",
+      "name": "Contribution",
+      "title": "Turn intent into impact.",
+      "description": "Ideas gain value when they become useful action. Take responsibility, support the people around you and make each contribution count.",
+      "prompt": "Purpose becomes real through actions that help others."
+    }
   ],
   "quotes": [
     "Small steps, taken consistently, can create meaningful progress.",

@@ -13,6 +13,16 @@
   });
   document.querySelector(".signal-display")?.setAttribute("data-active",item.key);
  }
- buttons.forEach((b,i)=>b.addEventListener("click",()=>activate(Number(b.dataset.signal??i))));
+ buttons.forEach((b,i)=>{
+  b.addEventListener("click",()=>activate(Number(b.dataset.signal??i)));
+  b.addEventListener("keydown",e=>{
+   let next=null;
+   if(e.key==="ArrowRight"||e.key==="ArrowDown")next=(i+1)%buttons.length;
+   else if(e.key==="ArrowLeft"||e.key==="ArrowUp")next=(i-1+buttons.length)%buttons.length;
+   else if(e.key==="Home")next=0;
+   else if(e.key==="End")next=buttons.length-1;
+   if(next!==null){e.preventDefault();buttons[next].focus();activate(next);}
+  });
+ });
  if(buttons.length)activate(0);
 })();

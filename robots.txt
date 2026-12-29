@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rihanrintaha43-coder.github.io/Omayer-Hasan-Rihan10/sitemap.xml

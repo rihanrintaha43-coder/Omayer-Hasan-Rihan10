@@ -1,0 +1,23 @@
+# Omayer Hasan Rihan — Personal Portfolio
+
+A static multi-page personal portfolio deployed through GitHub Pages.
+
+## Active website files
+- index.html — homepage and independent OHR intro sequence.
+- style.css and style (1).css — shared styling. Both are required: style.css imports style (1).css.
+- data.js — single source of portfolio, email, organization, project and Blue Enigma signal data.
+- site.js — shared navigation, theme, accessibility and interaction controller.
+- home.js / pages.js — homepage and detail-page rendering.
+- blue-enigma.js — keyboard-accessible Blue Enigma signal controls.
+- favicon.svg, robots.txt, sitemap.xml — browser identity and crawler metadata.
+
+## Public pages
+Home, About, Organizations, Projects, Achievements, Notes, Blue Enigma, Digital Profile Card, 7-Day Growth Challenge, Gallery, CV and Contact.
+
+admin.html is a local-only preview demo. It has no authentication or server-side publishing capability, is excluded from the primary navigation, and is marked noindex.
+
+## Deployment
+The main branch is deployed through GitHub Pages Actions. Commit changes to main and confirm that build and deploy jobs succeed.
+
+## Archive
+Historical ZIPs, duplicate data snapshots and upload instructions are preserved in _archive/. That directory is intentionally excluded from the published Jekyll site.
