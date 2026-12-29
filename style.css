@@ -1034,3 +1034,10 @@ a:hover { color: #F0DCA7; }
   object-fit: cover;
 }
 
+/* MOBILE HERO PRIORITY: show the profile portrait before the intro copy */
+@media (max-width: 820px) {
+  .hero-grid { display: grid !important; grid-template-columns: minmax(0,1fr) !important; }
+  .hero-art { grid-row: 1 !important; }
+  .hero-content { grid-row: 2 !important; }
+}
+

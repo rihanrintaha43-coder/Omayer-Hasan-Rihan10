@@ -1,5 +1,13 @@
 # OHR Portfolio — Final QA Report
 
+## Homepage recovery — 29 December 2026
+- Hero portrait URL is resolved against the deployed project base URL, with a retry to the canonical `profile-rihan.webp` asset.
+- Added server-rendered fallback cards for profile statistics, organizations, experience, education, skills, contributions, projects, achievements and principles. `home.js` replaces these fallbacks from `data.js` when JavaScript runs, preventing duplicates.
+- Disabled JavaScript no longer leaves the OHR intro overlay covering the homepage.
+- `.reveal` content remains visible if JavaScript/IntersectionObserver fails.
+- On mobile/tablet, the profile portrait is placed before the hero copy so it is visible immediately on opening.
+
+
 ## Brand refresh — Deep Emerald + Champagne Gold
 - Replaced the blue-forward interface palette with Deep Forest `#071A14`, Emerald Surface `#102A21`, Champagne Gold `#D6B76A`, Soft Emerald `#35B879` and Warm Ivory `#F4F1E8`.
 - Applied the new theme to navigation, buttons, cards, headings, hero overlays, Intro loading rings, page loaders, Blue Enigma artwork and browser favicon.
