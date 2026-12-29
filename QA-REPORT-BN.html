@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>OHR Portfolio — Final QA Report | Omayer-Hasan-Rihan10</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="OHR Portfolio — Final QA Report" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Personal Portfolio Website of Omayer Hasan Rihan" />
+<meta property="og:description" content="Personal Portfolio Website of Omayer Hasan Rihan" />
+<link rel="canonical" href="https://rihanrintaha43-coder.github.io/Omayer-Hasan-Rihan10/QA-REPORT-BN.html" />
+<meta property="og:url" content="https://rihanrintaha43-coder.github.io/Omayer-Hasan-Rihan10/QA-REPORT-BN.html" />
+<meta property="og:site_name" content="Omayer-Hasan-Rihan10" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="OHR Portfolio — Final QA Report" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Personal Portfolio Website of Omayer Hasan Rihan","headline":"OHR Portfolio — Final QA Report","url":"https://rihanrintaha43-coder.github.io/Omayer-Hasan-Rihan10/QA-REPORT-BN.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/Omayer-Hasan-Rihan10/assets/css/style.css?v=43849a2efcbffb2f2931c3e5d6f8d1453c3b88f3">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Omayer-Hasan-Rihan10/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      
+      <h1><a href="https://rihanrintaha43-coder.github.io/Omayer-Hasan-Rihan10/">Omayer-Hasan-Rihan10</a></h1>
+      
+
+      <h1 id="ohr-portfolio--final-qa-report">OHR Portfolio — Final QA Report</h1>
+
+<p>তারিখ: 29 ডিসেম্বর 2026</p>
+
+<h2 id="সংশোধিত-সমস্যা">সংশোধিত সমস্যা</h2>
+<ol>
+  <li>Mobile hero section-এ experience floating card এবং photo caption-এর মধ্যে আলাদা vertical gap, stacking order ও bounded width দেওয়া হয়েছে।</li>
+  <li>Mobile statistics 2-column grid-এ vertical stack করা হয়েছে; number-এর নিচে label থাকে, পাশের cell-এ ঢোকে না।</li>
+  <li>Counter animation-এ 03 ও 01-এর leading zero বজায় থাকে।</li>
+  <li>Blue Enigma-র Clarity, Consistency, Collaboration, Contribution data যুক্ত; click এবং Arrow/Home/End keyboard navigation কাজ করে।</li>
+  <li>7-Day Challenge completion-panel initialization order ঠিক; 7/7 হলে 100% ও completion panel দেখা যায়, Reset 0/7 করে।</li>
+  <li>Contact email একটি central data.js source থেকে footer, Contact page, Digital Profile Card এবং downloadable vCard-এ ব্যবহৃত হয়।</li>
+  <li>Homepage Intro heading-কে paragraph করা হয়েছে; homepage-এ একটি main H1 আছে।</li>
+  <li>13টি HTML page-এ unique description, canonical URL, favicon, Open Graph ও Twitter card metadata যোগ করা হয়েছে। Admin Demo noindex।</li>
+  <li>প্রতিটি secondary page-এ HTML-এর মধ্যেই Skip to content link যোগ হয়েছে; Blue Enigma link তার main content target করে।</li>
+  <li>Mobile menu-তে aria-controls/expanded state sync, More menu keyboard state, Escape close/reset যোগ হয়েছে।</li>
+  <li>Public navigation থেকে local-only Admin Demo সরানো হয়েছে।</li>
+  <li>favicon.svg, robots.txt ও sitemap.xml যোগ করা হয়েছে।</li>
+  <li>Duplicate/legacy source files, old screenshots/docs ও ZIP packages _archive/ subfolders-এ রাখা হয়েছে। style (1).css root-এ রাখা হয়েছে কারণ style.css সেটি import করে।</li>
+</ol>
+
+<h2 id="chromium-qa--github-pages-build-artifact">Chromium QA — GitHub Pages build artifact</h2>
+<p>GitHub Actions run 52504124988-এর successful github-pages artifact download করে exact deployed HTML/CSS/JS assets Chromium-এ source-rendered হয়েছে। Sandbox local-server navigation block করায় CSS, scripts ও local images in-memory HTML document-এ inline করা হয়েছিল; remote-hosted page-এ সরাসরি network browser navigation দাবি করা হচ্ছে না।</p>
+
+<ul>
+  <li>13টি HTML page × 14 viewport widths (320, 360, 390, 412, 600, 768, 820, 960, 1024, 1100, 1101, 1150, 1280, 1366px): 182 responsive checks; horizontal overflow 0।</li>
+  <li>13/13 page: meta description, canonical, favicon, main element ও single main H1; duplicate IDs 0।</li>
+  <li>Intro initial visibility, main CTA while Intro visible, 5.45-second cleanup: PASS।</li>
+  <li>Mobile hero experience card vs portrait caption: bounding-box overlap false।</li>
+  <li>Mobile stat cards: separate 2-column grid cells; value/label separate; card overlap false।</li>
+  <li>Navigation drawer open, More menu aria-expanded, Escape close/reset: PASS।</li>
+  <li>Blue Enigma: 4 buttons, click update and keyboard next-signal update: PASS।</li>
+  <li>Growth challenge: seven tasks, 100% completion, completion panel and reset to 0/7: PASS।</li>
+  <li>Digital Profile Card email and vCard EMAIL line: PASS।</li>
+  <li>Reduced-motion Intro exit, theme toggle, project category filter: PASS।</li>
+  <li>Uncaught page runtime errors: 0।</li>
+</ul>
+
+<h2 id="search--repository">Search / repository</h2>
+<ul>
+  <li>sitemap.xml-এ 12 public URLs; Admin Demo বাদ। robots.txt sitemap reference করে।</li>
+  <li>Admin Demo primary navigation-এ নেই এবং noindex, nofollow।</li>
+  <li>Old backup files delete না করে _archive/ এ সংরক্ষিত; প্রয়োজনীয় style (1).css রাখা হয়েছে।</li>
+</ul>
+
+<h2 id="verification-boundary">Verification boundary</h2>
+<p>এই Chromium run GitHub Pages Actions-এর deployed artifact-এর source assets-এর উপর। Live domain-এর real-device/remote browser click-through এবং Lighthouse/Core Web Vitals score এই রিপোর্টে দাবি করা হয়নি। প্রকাশিত পরিবর্তন Android Chrome ও Desktop browser-এ cache-cleared smoke test করলে অতিরিক্ত confidence পাওয়া যাবে।</p>
+
+
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>
