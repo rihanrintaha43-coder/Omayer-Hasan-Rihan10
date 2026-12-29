@@ -1,14 +1,9 @@
-OHR PREMIUM WEBSITE UPDATE PACKAGE
-Build: 2026-12-29
-Replace: site.js, home.js, pages.js, blue-enigma-mark.svg
-Documentation: README-UPLOAD-BN.md
+OHR WEBSITE REPAIR PACKAGE — 2026-12-29
 
-Existing repository files intentionally preserved:
-index.html and all other HTML pages; data.js; style.css; style (1).css;
-profile-rihan.webp; project-portfolio.webp; project-tvbd-coordination.webp;
-project-writing-series.webp; project-communication.webp; blue-enigma.js.
-
-Features included: responsive glass navigation, mobile drawer, page loader,
-5.2-second OHR intro, stat counters, card spotlight, project category filters,
-digital profile QR panel, challenge progress ring, and responsive typography.
-Challenge completion badge export/share buttons included.
+Source archive: Omayer-Hasan-Rihan10-main.zip (46 ZIP entries including root directory).
+Updated: site.js; all 13 HTML pages (cache-busting references); README-UPLOAD-BN.md; PACKAGE-MANIFEST.txt.
+Preserved: all original assets, 13 HTML pages, all CSS/JS/data variants, documentation and 3 nested legacy ZIP backups.
+Active common files: style.css -> imports style (1).css; data.js; site.js.
+Page scripts: index -> home.js; content pages -> pages.js; blue-enigma -> blue-enigma.js.
+No original file intentionally deleted.
+See README-UPLOAD-BN.md for install and verification details.
