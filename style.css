@@ -1043,3 +1043,27 @@ a:hover { color: #F0DCA7; }
 
 /* Portrait fallback is hidden until a genuine image error occurs. */
 .photo-fallback { display: none; }
+
+/* TARGETED CARD BREATHING ROOM — CONTACT + NOTES */
+.contact-premium-card,
+.article-grid .article-card,
+.article-grid .blog-feature {
+  box-sizing: border-box;
+  padding: 28px 30px;
+}
+
+@media (max-width: 820px) {
+  .contact-premium-card,
+  .article-grid .article-card,
+  .article-grid .blog-feature {
+    padding: 24px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-premium-card,
+  .article-grid .article-card,
+  .article-grid .blog-feature {
+    padding: 20px 18px;
+  }
+}
