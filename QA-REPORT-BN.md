@@ -1,5 +1,15 @@
 # OHR Portfolio — Final QA Report
 
+## Admin CMS — OHR Content Studio
+- Replaced the local-only admin demo with a GitHub-connected content manager.
+- Structured editor covers all nested fields and repeatable arrays in data.js, including add/remove/reorder controls.
+- Page Text editor covers text nodes and common accessibility/SEO text attributes across the 12 public HTML pages.
+- Advanced source editor covers site.js, home.js, pages.js and blue-enigma.js with JavaScript syntax validation before publishing.
+- Fine-grained PAT is supplied at runtime, held only in memory, and is not written to localStorage/sessionStorage or repository files.
+- Save uses Git Data API to create one atomic commit after checking the loaded main-branch SHA, then lets GitHub Pages Actions deploy.
+- Required permissions: selected repository only; Contents read/write; Metadata default read-only.
+
+
 ## Homepage recovery — 29 December 2026
 - The OHR placeholder initials are hidden by default so they cannot cover a successfully loaded portrait; the JS error handler still reveals them if the image truly fails.
 - Hero portrait URL is resolved against the deployed project base URL, with a retry to the canonical `profile-rihan.webp` asset.

@@ -31,3 +31,7 @@ Historical ZIPs, duplicate data snapshots and upload instructions are preserved 
 - Warm Ivory text: `#F4F1E8`
 
 This palette is applied consistently to the site shell, navigation, cards, buttons, OHR intro, Blue Enigma artwork and favicon.
+
+## OHR Content Studio
+
+Open `/admin.html` to edit all structured portfolio data, static page text/SEO/accessibility labels, and selected JavaScript-generated UI strings. To publish, connect a GitHub fine-grained personal access token restricted to this repository with **Contents: Read and write** and Metadata read-only. The token is held in browser memory only and is not saved in the site or browser storage. Publishing creates one atomic commit on `main`, which triggers GitHub Pages deployment. Keep the token private and revoke it when no longer needed.
