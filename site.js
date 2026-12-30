@@ -2,7 +2,7 @@
   const d = window.PORTFOLIO_DATA || {};
   // FREE SERVICE CONFIG — fill these two values after creating the free services.
   window.OHR_GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
-  window.OHR_AI_ENDPOINT = "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev";
+  window.OHR_AI_ENDPOINT = "https://ohraiassistant.rihan-rintaha43.workers.dev";
   const $ = id => document.getElementById(id);
 
   // Load the small responsive override without replacing the original stylesheet.
