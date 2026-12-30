@@ -653,44 +653,44 @@ body { overflow-wrap: break-word; }
     challengeCompletion = document.createElement("div");
     challengeCompletion.className = "ohr-challenge-completion";
     challengeCompletion.hidden = true;
-    challengeCompletion.innerHTML = `<strong>Challenge completed — well done!</strong>
-      <p>You completed every step in this seven-day growth activity.</p>
-      <div class="ohr-challenge-actions">
-        <button type="button" class="btn btn-primary" id="download-growth-badge">Download Badge</button>
-        <button type="button" class="btn btn-outline" id="share-growth-badge">Share Progress</button>
-      </div>`;
-    taskRoot.parentElement?.append(challengeCompletion);
-    $("download-growth-badge")?.addEventListener("click", () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1200; canvas.height = 760;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      const bg = ctx.createLinearGradient(0, 0, 1200, 760);
-      bg.addColorStop(0, "#071b13"); bg.addColorStop(1, "#123e2b");
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 760);
-      ctx.strokeStyle = "#79ddb0"; ctx.lineWidth = 4; ctx.strokeRect(34, 34, 1132, 692);
-      ctx.strokeStyle = "rgba(121,221,176,.32)"; ctx.lineWidth = 2; ctx.beginPath();
-      ctx.arc(600, 250, 155, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
-      ctx.font = "800 34px Arial"; ctx.fillText("OHR · PERSONAL GROWTH", 600, 105);
-      ctx.font = "800 74px Arial"; ctx.fillText("7-DAY CHALLENGE", 600, 245);
-      ctx.fillStyle = "#9be7bd"; ctx.font = "600 38px Arial"; ctx.fillText("COMPLETION BADGE", 600, 330);
-      ctx.fillStyle = "#f2fff7"; ctx.font = "700 46px Arial"; ctx.fillText("Omayer Hasan Rihan", 600, 465);
-      ctx.fillStyle = "#c6e9d5"; ctx.font = "28px Arial"; ctx.fillText("Leadership Through Action.", 600, 525);
-      ctx.font = "22px Arial"; ctx.fillText(new Date().toLocaleDateString(), 600, 625);
-      const a = document.createElement("a");
-      a.download = "OHR-7-Day-Growth-Challenge-Badge.png";
-      a.href = canvas.toDataURL("image/png"); a.click();
+    const heading=document.createElement("strong");heading.textContent="Seven days. Seven steps. One meaningful achievement.";
+    const intro=document.createElement("p");intro.textContent="Congratulations! You completed the 7-Day Personal Growth Challenge. Enter your name exactly as you want it printed.";
+    const label=document.createElement("label");label.htmlFor="ohr-certificate-recipient";label.className="ohr-certificate-name-label";label.textContent="Participant name";
+    const name=document.createElement("input");name.id="ohr-certificate-recipient";name.className="ohr-certificate-name";name.type="text";name.maxLength=60;name.autocomplete="name";name.placeholder="Enter your full name";
+    const issue=document.createElement("button");issue.type="button";issue.className="btn btn-primary";issue.id="issue-growth-certificate";issue.textContent="CREATE MY CERTIFICATE";
+    const download=document.createElement("button");download.type="button";download.className="btn btn-outline";download.id="download-growth-certificate";download.textContent="DOWNLOAD CERTIFICATE";download.hidden=true;
+    const actions=document.createElement("div");actions.className="ohr-challenge-actions";actions.append(issue,download);
+    const status=document.createElement("p");status.id="ohr-certificate-status";status.className="ohr-certificate-status";status.setAttribute("aria-live","polite");
+    challengeCompletion.append(heading,intro,label,name,actions,status);taskRoot.parentElement?.append(challengeCompletion);
+    let certificate=null;
+    function renderCertificate(cert){
+      const canvas=document.createElement("canvas");canvas.width=1800;canvas.height=1273;const ctx=canvas.getContext("2d");if(!ctx)return;
+      const w=canvas.width,h=canvas.height,g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#071b14");g.addColorStop(.55,"#123e2b");g.addColorStop(1,"#071710");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle="#dfc47f";ctx.lineWidth=12;ctx.strokeRect(38,38,w-76,h-76);ctx.strokeStyle="#dfc47f77";ctx.lineWidth=3;ctx.strokeRect(62,62,w-124,h-124);
+      ctx.textAlign="center";ctx.fillStyle="#e8d49b";ctx.font="700 34px Georgia";ctx.fillText("OHR  /  PERSONAL GROWTH & DEVELOPMENT",w/2,155);
+      ctx.fillStyle="#fffaf0";ctx.font="700 76px Georgia";ctx.fillText("CERTIFICATE OF COMPLETION",w/2,275);
+      ctx.fillStyle="#e8d49b";ctx.font="italic 34px Georgia";ctx.fillText("This certificate is proudly presented to",w/2,390);
+      ctx.fillStyle="#ffffff";ctx.font="700 82px Georgia";ctx.fillText(cert.recipient,w/2,515);ctx.strokeStyle="#dfc47f";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(360,555);ctx.lineTo(1440,555);ctx.stroke();
+      ctx.fillStyle="#dcebe0";ctx.font="30px Georgia";ctx.fillText("In recognition of completing all seven steps of the",w/2,650);
+      ctx.fillStyle="#e8d49b";ctx.font="700 49px Georgia";ctx.fillText("7-DAY PERSONAL GROWTH CHALLENGE",w/2,725);
+      ctx.fillStyle="#dcebe0";ctx.font="27px Georgia";ctx.fillText("Your commitment to learning, consistency and positive action is worth celebrating.",w/2,800);
+      ctx.font="25px Georgia";ctx.fillText("May every small step become part of a greater journey. Keep learning. Keep growing.",w/2,855);
+      ctx.textAlign="left";ctx.fillStyle="#e8d49b";ctx.font="italic 64px cursive";ctx.fillText("OHR",235,1040);ctx.strokeStyle="#dfc47f";ctx.beginPath();ctx.moveTo(220,1060);ctx.lineTo(620,1060);ctx.stroke();
+      ctx.fillStyle="#fffaf0";ctx.font="bold 24px Georgia";ctx.fillText("OMAYER HASAN RIHAN",220,1100);ctx.fillStyle="#c9dfcf";ctx.font="20px Georgia";ctx.fillText("ISSUER · OHR PORTFOLIO",220,1135);
+      ctx.textAlign="right";ctx.fillStyle="#dcebe0";ctx.font="22px Georgia";ctx.fillText("ISSUED: "+new Date(cert.issuedAt).toLocaleDateString(),1570,1030);ctx.fillStyle="#e8d49b";ctx.font="bold 23px Arial";ctx.fillText("CERTIFICATE ID: "+cert.id,1570,1080);ctx.fillStyle="#c9dfcf";ctx.font="16px Arial";ctx.fillText("VERIFY: "+cert.verificationUrl,1570,1120);
+      ctx.textAlign="center";ctx.fillStyle="#b8cbbd";ctx.font="18px Arial";ctx.fillText("Self-attested learning challenge completion · "+cert.id,w/2,1190);
+      const a=document.createElement("a");a.download="OHR-7-Day-Certificate-"+cert.id+".png";a.href=canvas.toDataURL("image/png");a.click();
+    }
+    issue.addEventListener("click",async()=>{
+      const boxes=[...document.querySelectorAll("#challenge-tasks input")];if(boxes.length!==7||boxes.some(x=>!x.checked)){status.textContent="Please complete all seven challenge steps first.";return;}
+      const recipient=name.value.trim();if(recipient.length<2){name.focus();status.textContent="Please enter your name (at least 2 characters).";return;}
+      issue.disabled=true;issue.textContent="CREATING…";status.textContent="Registering your certificate in the public verification registry…";
+      try{const response=await fetch("https://ohraiassistant.rihan-rintaha43.workers.dev/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"certificate-issue",recipient,completedDays:7})});const result=await response.json();if(!response.ok||!result.certificate)throw new Error(result.error||"Certificate registry is unavailable.");certificate=result.certificate;status.textContent="Certificate created and registered. Unique ID: "+certificate.id;download.hidden=false;renderCertificate(certificate);}
+      catch(error){status.textContent=error.message+" The registry may need its Cloudflare KV binding."; }
+      finally{issue.disabled=false;issue.textContent="CREATE MY CERTIFICATE";}
     });
-    $("share-growth-badge")?.addEventListener("click", async () => {
-      const text = "I completed the 7-Day Personal Growth Challenge on Omayer Hasan Rihan's portfolio. Leadership Through Action.";
-      try {
-        if (navigator.share) await navigator.share({ title: "7-Day Growth Challenge", text, url: location.href });
-        else { await navigator.clipboard.writeText(text + " " + location.href); $("card-status") && ($("card-status").textContent = "Progress message copied."); }
-      } catch (e) {
-        try { await navigator.clipboard.writeText(text + " " + location.href); } catch (_) {}
-      }
-    });
+    download.addEventListener("click",()=>{if(certificate)renderCertificate(certificate);});
+    $("share-growth-badge")?.addEventListener("click",async()=>{const msg="I completed the 7-Day Personal Growth Challenge on Omayer Hasan Rihan's portfolio.";try{if(navigator.share)await navigator.share({title:"7-Day Growth Challenge",text:msg,url:location.href});else await navigator.clipboard.writeText(msg+" "+location.href);}catch(_){}});
   }
   $("reset-challenge")?.addEventListener("click",()=>{
     (d.challenge||[]).forEach((_,i)=>{ try { localStorage.removeItem("rihan-final-task-"+i); } catch (_) {} });
