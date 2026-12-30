@@ -32,7 +32,7 @@ export default {
         "VISITOR QUESTION:",
         question
       ].join("\n");
-      const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+      const result = await env.AI.run("@cf/qwen/qwen3.8-27b", {
         messages: [
           { role: "system", content: "You are a helpful, accurate and safe website assistant." },
           { role: "user", content: prompt }
