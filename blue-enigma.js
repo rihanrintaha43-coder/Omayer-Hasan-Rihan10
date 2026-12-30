@@ -25,7 +25,7 @@
  }
  function drawBadge(){
   const c=$("eq-badge"),ctx=c.getContext("2d"),w=c.width,h=c.height;
-  const tiers=[{name:"ENIGMA LEGEND",sub:"MASTER OF THE BLUE",color:"#e7ca83"},{name:"OCEAN SAGE",sub:"EXPERT ENIGMA SOLVER",color:"#9fe2e9"},{name:"SIGNAL SEEKER",sub:"CURIOUS MIND AWARD",color:"#9bd4b6"},{name:"ENIGMA EXPLORER",sub:"THE JOURNEY BEGINS",color:"#c2d2dd"},{name:"BRAVE BEGINNER",sub:"KEEP DISCOVERING",color:"#c2d2dd"},{name:"FIRST VOYAGE",sub:"EVERY MYSTERY STARTS HERE",color:"#c2d2dd"}];
+  const tiers=[{name:"FIRST VOYAGE",sub:"EVERY MYSTERY STARTS HERE",color:"#c2d2dd"},{name:"BRAVE BEGINNER",sub:"KEEP DISCOVERING",color:"#c2d2dd"},{name:"ENIGMA EXPLORER",sub:"THE JOURNEY BEGINS",color:"#c2d2dd"},{name:"SIGNAL SEEKER",sub:"CURIOUS MIND AWARD",color:"#9bd4b6"},{name:"OCEAN SAGE",sub:"EXPERT ENIGMA SOLVER",color:"#9fe2e9"},{name:"ENIGMA LEGEND",sub:"MASTER OF THE BLUE",color:"#e7ca83"}];
   const t=tiers[score];ctx.clearRect(0,0,w,h);
   const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#061b2c");bg.addColorStop(.55,"#0b3b50");bg.addColorStop(1,"#071522");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
   ctx.strokeStyle="#d6b76a";ctx.lineWidth=7;ctx.strokeRect(20,20,w-40,h-40);ctx.strokeStyle="rgba(214,183,106,.45)";ctx.lineWidth=2;ctx.strokeRect(36,36,w-72,h-72);
