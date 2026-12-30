@@ -89,7 +89,7 @@
        add(blogRoot,"article-card",[make("span","article-category",x.category),make("h3","",title),make("p","",intro)],i);
        const feature=make("article","blog-feature card reveal");feature.id="article-"+i;
        feature.append(make("span","article-category",x.category),make("h2","",title));
-       body.split("\\n\\n").forEach(p=>feature.append(make("p","",p)));
+       body.split("\n\n").forEach(p=>feature.append(make("p","",p)));
        blogRoot.append(feature);
      });
      en.setAttribute("aria-pressed",String(language==="en"));bn.setAttribute("aria-pressed",String(language==="bn"));
