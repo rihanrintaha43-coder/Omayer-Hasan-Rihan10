@@ -796,11 +796,30 @@ body { overflow-wrap: break-word; }
       "@media(max-width:600px){#ohr-home-actions{right:12px;bottom:12px;width:min(245px,calc(100vw - 24px))}}";
     document.head.appendChild(style);wrap.append(ai,game);document.body.appendChild(wrap);
     ai.addEventListener("click",function(){
-      const toggle=document.querySelector("#ohr-assistant-toggle,.ohr-assistant-toggle");
-      if(toggle){toggle.click();return;}
-      const panel=document.querySelector("#ohr-assistant-panel");
-      if(panel){panel.hidden=false;const input=panel.querySelector("input");if(input)input.focus();return;}
-      alert("AI Assistant is loading. Please refresh the page once.");
+      const openAssistant=()=>{
+        const toggle=document.querySelector("#ohr-assistant-toggle,.ohr-assistant-toggle");
+        if(toggle){toggle.click();return true;}
+        const panel=document.querySelector("#ohr-assistant-panel");
+        if(panel){panel.hidden=false;const input=panel.querySelector("input");if(input)input.focus();return true;}
+        return false;
+      };
+      if(openAssistant())return;
+      const existing=document.querySelector('script[src*="advanced.js"]');
+      if(!existing){
+        const loader=document.createElement("script");
+        loader.src="advanced.js?v=ohr-ai-launcher-20261230-3";
+        loader.onload=()=>{if(!openAssistant())console.error("OHR Assistant loaded without its launcher.");};
+        loader.onerror=()=>alert("OHR AI Assistant could not load. Please refresh and try again.");
+        document.head.appendChild(loader);
+        return;
+      }
+      let attempts=0;
+      const waitForAssistant=()=>{
+        if(openAssistant())return;
+        if(++attempts<40)setTimeout(waitForAssistant,100);
+        else alert("OHR AI Assistant did not load. Please refresh the page and try again.");
+      };
+      setTimeout(waitForAssistant,100);
     });
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountOHRHomeActions,{once:true});else mountOHRHomeActions();
