@@ -51,8 +51,8 @@ export default {
       }
       if (body.action === "guestbook-submit") {
         if (!env.GUESTBOOK || typeof env.GUESTBOOK.put !== "function") return json({ ok: false, error: "Guestbook storage is not configured. Add a KV namespace binding named GUESTBOOK and deploy the Worker." }, 503);
-        const name = String(body.name || "").trim().replace(/\\s+/g, " ").slice(0, 45);
-        const message = String(body.message || "").trim().replace(/\\s+/g, " ").slice(0, 240);
+        const name = String(body.name || "").trim().replace(/\s+/g, " ").slice(0, 45);
+        const message = String(body.message || "").trim().replace(/\s+/g, " ").slice(0, 240);
         if (name.length < 2 || message.length < 3) return json({ ok: false, error: "Please enter a name and a message." }, 400);
         const entry = { name, message, createdAt: new Date().toISOString() };
         const id = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
