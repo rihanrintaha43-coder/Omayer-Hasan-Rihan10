@@ -195,6 +195,9 @@ window.PORTFOLIO_DATA = {
       "description": "An original interactive portfolio experience exploring clarity, consistency, collaboration and contribution through a distinctive blue visual identity."
     }
   ],
+  "certificateRecords": [
+    { "id": "", "title": "", "issuer": "", "date": "", "verificationUrl": "", "description": "" }
+  ],
   "achievements": [
     {
       "year": "DEC 2026",
