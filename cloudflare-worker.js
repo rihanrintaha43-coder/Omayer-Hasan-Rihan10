@@ -43,6 +43,31 @@ export default {
     if (request.method !== "POST") return json({ error: "Use POST." }, 405);
     try {
       const body = await request.json();
+      if (body.action === "certificate-issue") {
+        if (!env.CERTIFICATES || typeof env.CERTIFICATES.put !== "function") return json({ error: "Certificate registry is not configured. Add a KV namespace binding named CERTIFICATES and deploy the Worker." }, 503);
+        const recipient = String(body.recipient || "").trim().replace(/\\s+/g, " ").slice(0, 60);
+        if (recipient.length < 2 || Number(body.completedDays) !== 7) return json({ error: "A name and all seven completed challenge days are required." }, 400);
+        const id = "OHR-7D-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+        const issuedAt = new Date().toISOString();
+        const certificate = {
+          id, recipient, title: "7-Day Personal Growth Challenge — Certificate of Completion",
+          issuer: "Omayer Hasan Rihan · OHR Portfolio", issuedAt,
+          description: "Completed all seven self-attested activities in the 7-Day Personal Growth Challenge.",
+          verificationUrl: "https://rihanrintaha43-coder.github.io/Omayer-Hasan-Rihan10/insights.html?certificate=" + encodeURIComponent(id),
+          status: "valid", completedDays: 7, completionType: "self-attested"
+        };
+        await env.CERTIFICATES.put("certificate:" + id, JSON.stringify(certificate));
+        return json({ certificate }, 201);
+      }
+      if (body.action === "certificate-verify") {
+        if (!env.CERTIFICATES || typeof env.CERTIFICATES.get !== "function") return json({ error: "Certificate registry is not configured yet." }, 503);
+        const id = String(body.id || "").trim().toUpperCase();
+        if (!/^OHR-7D-[A-F0-9]{12}$/.test(id)) return json({ valid: false, error: "Enter a valid OHR certificate ID." }, 400);
+        const raw = await env.CERTIFICATES.get("certificate:" + id);
+        if (!raw) return json({ valid: false, error: "No matching certificate was found in the OHR registry." }, 404);
+        const certificate = JSON.parse(raw);
+        return json({ valid: certificate.status === "valid", certificate });
+      }
       const question = String(body.question || "").trim().slice(0, 1200);
       const context = String(body.context || "").slice(0, 5000);
       if (!question) return json({ error: "Please enter a question." }, 400);
