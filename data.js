@@ -10,19 +10,12 @@ window.PORTFOLIO_DATA = {
   "photo": "profile-rihan.webp",
   "email": "rihan.rintaha43@gmail.com",
   "socials": [
-    {
-      "label": "GitHub",
-      "url": "https://github.com/rihanrintaha43-coder"
-    },
-    {
-      "label": "Facebook",
-      "url": ""
-    },
-    {
-      "label": "LinkedIn",
-      "url": ""
-    }
+    {"label":"GitHub","url":"https://github.com/rihanrinta43-coder"},
+    {"label":"Facebook Profile","url":"https://www.facebook.com/share/18BGeeHouy/"},
+    {"label":"Facebook Page","url":"https://www.facebook.com/share/1ENe8vQTFg/"},
+    {"label":"Instagram","url":"https://www.instagram.com/rihan.solace_9143?jplx=MWgzNnJqcjVhOWJrcA=="}
   ],
+  "phoneNumbers": ["01883386058","01822496933"],
   "stats": [
     {
       "value": "4+ Months",
@@ -175,19 +168,19 @@ window.PORTFOLIO_DATA = {
       "status": "PERSONAL DIGITAL PROJECT",
       "category": "WEB DEVELOPMENT",
       "title": "Personal Portfolio Website",
-      "description": "Building and maintaining a multi-page digital portfolio to present profile information, education, organizational involvement, skills, experience and achievements."
+      "description": "Designed and maintained a multi-page personal portfolio bringing together profile information, education, organizational involvement, skills, experience, projects and contact details. The work includes planning a consistent visual identity, organizing reusable page content, creating navigation between sections and maintaining information through a connected administration workflow."
     },
     {
       "status": "ORGANIZATIONAL WORK",
       "category": "TEAM OPERATIONS",
       "title": "TVBD Department Coordination",
-      "description": "Supporting departmental monitoring, communication, member engagement and follow-up on assigned activities."
+      "description": "A coordination-focused initiative supporting departmental status monitoring, member communication and follow-up on assigned work. The process includes checking activity updates, tracking participation, communicating expectations, following up on pending tasks and helping teams maintain a shared understanding of progress."
     },
     {
       "status": "COMPLETED DEPARTMENT WORK",
       "category": "WRITING & CONTENT",
       "title": "CW Five-Part Writing Series",
-      "description": "A five-part writing series prepared by the CW Department and reported as completed."
+      "description": "A five-part content initiative prepared by the CW Department and reported as completed. The work was structured as connected parts, prepared for sequential sharing and followed up as a departmental activity. This portfolio records the series at the level of coordination and reported completion."
     },
     {
       "status": "ONGOING DEVELOPMENT",
@@ -216,28 +209,31 @@ window.PORTFOLIO_DATA = {
   ],
   "articles": [
     {
-      "category": "LEADERSHIP",
-      "title": "Leadership Begins with Responsibility",
-      "intro": "A leadership position is more than a title. It involves listening, communicating clearly and following through on commitments.",
-      "body": "I believe leadership is built through everyday actions. A leader should understand the team's needs, make responsibilities clear and stay accountable for follow-up. Recognition matters less than the trust created by consistent work. I am continuing to learn these lessons through my responsibilities and experiences."
+      "category": "FICTION · BANGLA",
+      "title": "শেষ ট্রেনের জানালা",
+      "intro": "একটি ছোট শহর, এক অচেনা চিঠি, আর বহু বছর ধরে জমে থাকা একটি সত্যের গল্প।",
+      "body": "রাতের শেষ ট্রেনটি যখন শালবন স্টেশনে ঢুকল, তখন প্ল্যাটফর্মে মাত্র তিনজন মানুষ ছিল। নীলা জানালার পাশে বসে পুরোনো খামটি বারবার খুলছিল। খামের ওপর তার বাবার হাতের লেখা—‘যেদিন ফিরতে ইচ্ছে করবে, সেদিন এই চিঠি পড়ো।’ বাবা মারা গেছেন সাত বছর আগে। অথচ চিঠিটি সে পেয়েছে আজ, পুরোনো আলমারি সরাতে গিয়ে।\n\nচিঠিতে কোনো সম্পত্তির কথা ছিল না, ছিল না কোনো গোপন ধন। ছিল শুধু এক স্বীকারোক্তি। নীলার বাবা একসময় এই স্টেশনেই কাজ করতেন। এক বর্ষার রাতে তিনি এক পথহারা শিশুকে বাড়ি পৌঁছে দিয়েছিলেন। শিশুটির নাম ছিল আরিফ। পরে আরিফের পরিবার শহর ছেড়ে চলে যায়, কিন্তু যাওয়ার আগে তারা নীলার বাবার কাছে একটি ছোট নীল ডায়েরি রেখে গিয়েছিল। ডায়েরিটি নীলার মায়ের লেখা—যে মা নীলা খুব ছোট থাকতেই হারিয়েছে।\n\nনীলা চিঠির শেষ লাইনটি পড়ল: ‘কিছু স্মৃতি আমাদের কাছে ফিরে আসে, কারণ সেগুলোকে এবার বুঝে নেওয়ার সময় হয়েছে।’ ট্রেন আবার চলতে শুরু করল। নীলা জানালার বাইরে তাকাল। অন্ধকার মাঠের ওপারে ভোরের প্রথম আলো ফুটছে। সে জানত না সামনে কী আছে, কিন্তু বহুদিন পর তার মনে হলো—ফিরে যাওয়া মানে সবসময় অতীতে আটকে থাকা নয়; কখনো কখনো নিজের গল্পের অসমাপ্ত অংশটুকু খুঁজে পাওয়া।",
+      "titleEn": "The Window of the Last Train",
+      "introEn": "A small town, an unfamiliar letter, and a truth kept hidden for years.",
+      "bodyEn": "When the last train pulled into Shalbon Station, only three people stood on the platform. Nila sat by the window, opening an old envelope again and again. On it was her father's handwriting: “Read this on the day you feel ready to return.” He had been gone for seven years, and she had found the letter that afternoon while moving an old cupboard.\n\nIt contained no promise of treasure or inheritance—only a confession. Years earlier, her father had worked at this station. On a stormy night he had helped a lost child named Arif find his family. Before leaving town, the family had entrusted him with a small blue diary written by Nila's mother, whom Nila had lost when she was very young.\n\nAt the bottom of the letter was one final sentence: “Some memories return because it is finally time to understand them.” The train began to move. Beyond the dark fields, the first light of morning appeared. Nila did not know what waited ahead, but for the first time in years she felt that returning did not mean being trapped in the past. Sometimes it meant finding the missing page of your own story."
     },
     {
-      "category": "TEAMWORK",
-      "title": "Progress Is a Team Effort",
-      "intro": "Strong teams grow through clear communication, shared responsibility and consistent participation.",
-      "body": "A team becomes stronger when everyone understands their role and has the opportunity to contribute. Listening, respectful discussion and regular updates help people work toward shared goals. I want to keep improving how I support teamwork and coordination."
+      "category": "FICTION · BANGLA",
+      "title": "আলোর নিচে ছায়া",
+      "intro": "একজন তরুণ স্বেচ্ছাসেবক বুঝতে শেখে, মানুষের সবচেয়ে বড় সাহায্য কখনো কখনো মন দিয়ে শোনা।",
+      "body": "শহরের পুরোনো পাঠাগারটি বন্ধ হয়ে যাওয়ার কথা ছিল। ছাদের এক কোণে পানি পড়ত, বইয়ের তাকগুলো ধুলোয় ঢাকা, আর সন্ধ্যার পর কেউ সেখানে আসত না। তবু রাফি প্রতি শুক্রবার দরজার সামনে দাঁড়িয়ে থাকত। সে কয়েকজন বন্ধুকে নিয়ে পাঠাগারটি পরিষ্কার করার উদ্যোগ নিয়েছিল। তার বিশ্বাস ছিল, কয়েকটি নতুন বই আর রঙিন পোস্টারই জায়গাটিকে আবার জীবন্ত করে তুলবে।\n\nপ্রথম দিন কেউ এল না। দ্বিতীয় সপ্তাহে এলেন একজন বৃদ্ধ, হাতে কাপড়ে মোড়ানো তিনটি বই। তিনি বললেন, বইগুলো তার মেয়ের পছন্দের ছিল। মেয়েটি বহু বছর আগে অন্য শহরে চলে গেছে; পাঠাগারটি খুললে হয়তো আবার কোনো শিশু বইগুলো পড়বে। রাফি বইগুলো গ্রহণ করল, কিন্তু বৃদ্ধের কথা শেষ হওয়ার আগেই সে পরের কাজের তালিকা বলতে শুরু করেছিল। পরে তার মনে হলো, মানুষটি বই দিতে আসেননি শুধু—তিনি একটি স্মৃতি ভাগ করতে এসেছিলেন।\n\nপরের শুক্রবার রাফি কাজের তালিকা সরিয়ে চায়ের কাপ নিয়ে বসে রইল। সে বৃদ্ধের গল্প শুনল, তারপর অন্যদেরও কথা বলার সুযোগ দিল। ধীরে ধীরে পাঠাগারে বইয়ের পাশাপাশি মানুষের গল্প জমতে লাগল। কেউ পড়তে শিখল, কেউ পুরোনো বন্ধুকে খুঁজে পেল, কেউ নিঃশব্দে এক ঘণ্টা বসে থাকল।\n\nএক মাস পর পাঠাগারের দরজায় নতুন সাইনবোর্ড উঠল। রাফি বুঝল, আলো জ্বালানো সহজ; সেই আলোয় মানুষকে জায়গা করে দেওয়া কঠিন। নেতৃত্ব মানে সব উত্তর জানা নয়—কখনো কখনো পাশে বসে মন দিয়ে শোনার ধৈর্য রাখা।",
+      "titleEn": "The Shadow Beneath the Light",
+      "introEn": "A young volunteer discovers that the greatest help can begin with listening.",
+      "bodyEn": "The old town library was about to close. Rain slipped through one corner of the roof, dust covered the shelves, and hardly anyone visited after sunset. Still, every Friday Rafi stood by its door. He had gathered a few friends to clean the place. He believed a handful of new books and bright posters would bring it back to life.\n\nNo one came on the first day. In the second week, an elderly man arrived carrying three books wrapped in cloth. They had belonged to his daughter, who had moved away many years earlier. Perhaps another child might read them if the library reopened. Rafi accepted the books, but interrupted the man's story with a list of tasks. Later he realised the visitor had not come only to donate books; he had come to share a memory.\n\nThe following Friday, Rafi put the checklist aside and made tea. He listened. Then he made room for others to speak, too. Slowly, stories began gathering beside the books. Someone learned to read, someone found an old friend, and someone simply sat quietly for an hour.\n\nA month later, a new sign appeared above the door. Rafi understood that switching on a light was easy; making room for people beneath it was harder. Leadership did not mean knowing every answer. Sometimes it meant having the patience to sit beside someone and truly listen."
     },
     {
-      "category": "COMMUNICATION",
-      "title": "Why Clear Communication Matters",
-      "intro": "Good teamwork depends on shared understanding, respectful communication and reliable updates.",
-      "body": "When expectations are clear, people can focus on their responsibilities and ask for help when needed. Listening is just as important as speaking. I am working to improve how I share information, follow up on tasks and contribute to constructive team discussions."
-    },
-    {
-      "category": "PERSONAL GROWTH",
-      "title": "Learning Through Consistent Action",
-      "intro": "Progress becomes practical when learning is followed by small, regular steps.",
-      "body": "A new skill develops through practice, feedback and reflection. Instead of expecting instant results, I prefer to identify one useful improvement, apply it and review the outcome. This approach helps turn ideas into habits and experience into better decisions."
+      "category": "FICTION · BANGLA",
+      "title": "সাত নম্বর নোটবুক",
+      "intro": "একটি নোটবুকের সাতটি অসমাপ্ত পাতায় লুকিয়ে থাকে বন্ধুত্ব, সাহস এবং নতুন করে শুরু করার শক্তি।",
+      "body": "মেহরিনের ডেস্কে ছয়টি নোটবুক ছিল। প্রতিটিতে পরিকল্পনা, তালিকা, আঁকিবুঁকি আর মাঝপথে থেমে যাওয়া স্বপ্ন। সপ্তম নোটবুকটি সে কিনেছিল নতুন বছরের প্রথম দিনে। প্রথম পাতায় লিখেছিল—‘এবার আর থামব না।’ তারপর সেটিও অন্যগুলোর মতো ড্রয়ারে পড়ে ছিল।\n\nএকদিন স্কুলের দলীয় কাজের দায়িত্ব পেল মেহরিন। কাজটি ছিল এলাকার শিশুদের জন্য একটি ছোট পাঠচক্র আয়োজন করা। সে খুব সুন্দর পরিকল্পনা বানাল, কিন্তু কারও সঙ্গে দায়িত্ব ভাগ করল না। কয়েক দিনের মধ্যে সবকিছু এলোমেলো হয়ে গেল। বই সংগ্রহ হয়নি, জায়গা ঠিক হয়নি, বন্ধুরা জানতই না তাদের কী করতে হবে। মেহরিন ভাবল, সে হয়তো পারবে না।\n\nসেদিন রাতে সপ্তম নোটবুক খুলে সে নিজের পুরোনো বাক্যটি দেখল। এবার সে বাক্যের পাশে লিখল—‘একা নয়, একসঙ্গে।’ পরদিন বন্ধুদের ডেকে সে প্রথমে তাদের কথা শুনল। একজন জায়গা খুঁজে দিল, আরেকজন বই সংগ্রহ করল, কেউ শিশুদের আমন্ত্রণ জানাল। কাজ ছোট ছোট ভাগে ভাগ হতেই কঠিন ব্যাপারটিও সম্ভব হয়ে উঠল।\n\nপাঠচক্রের প্রথম দিনে মাত্র পাঁচজন শিশু এসেছিল। কিন্তু তারা বই হাতে নিয়ে যে আনন্দে বসেছিল, সেটাই মেহরিনের কাছে বড় সাফল্য। সপ্তম নোটবুকের শেষ পাতায় সে লিখল, ‘শুরু করার সাহস দরকার, কিন্তু চালিয়ে যেতে হলে বিশ্বাস করতে হয়—অন্যরাও তোমার সঙ্গে হাঁটতে পারে।’ নোটবুকটি এবার ড্রয়ারে গেল না; পরের পরিকল্পনার জন্য ডেস্কেই রইল।",
+      "titleEn": "Notebook Number Seven",
+      "introEn": "Seven unfinished pages hold a lesson about friendship, courage and beginning again.",
+      "bodyEn": "Mehrin had six notebooks on her desk, filled with plans, lists, sketches and dreams abandoned halfway through. She bought the seventh on New Year's Day and wrote: “This time, I will not stop.” Then it joined the others in a drawer.\n\nOne day, Mehrin was asked to organise a small reading circle for children nearby. She made a beautiful plan but did not share responsibilities. Soon the books had not been collected, the venue was uncertain, and her friends did not know what to do. Mehrin began to think she could not finish it.\n\nThat night she opened the seventh notebook and found her sentence. Beside it she wrote: “Not alone—together.” The next day she invited her friends and listened. One found a place, another gathered books, and someone else invited the children. Once the work was divided into small tasks, the impossible project became manageable.\n\nOnly five children arrived on the first day. Yet their happiness as they opened the books felt like a real achievement. On the last page, Mehrin wrote: “Beginning takes courage, but continuing requires trust that others can walk beside you.” This time the notebook stayed on her desk, ready for the next plan."
     }
   ],
   "principles": [
