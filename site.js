@@ -675,7 +675,7 @@ body { overflow-wrap: break-word; }
       ctx.fillStyle="#e8d49b";ctx.font="700 49px Georgia";ctx.fillText("7-DAY PERSONAL GROWTH CHALLENGE",w/2,725);
       ctx.fillStyle="#dcebe0";ctx.font="27px Georgia";ctx.fillText("Your commitment to learning, consistency and positive action is worth celebrating.",w/2,800);
       ctx.font="25px Georgia";ctx.fillText("May every small step become part of a greater journey. Keep learning. Keep growing.",w/2,855);
-      ctx.textAlign="left";ctx.fillStyle="#e8d49b";ctx.font="italic 64px cursive";ctx.fillText("OHR",235,1040);ctx.strokeStyle="#dfc47f";ctx.beginPath();ctx.moveTo(220,1060);ctx.lineTo(620,1060);ctx.stroke();
+      ctx.textAlign="left";ctx.fillStyle="#e8d49b";ctx.font="italic 82px \"Brush Script MT\",\"Segoe Script\",cursive";ctx.fillText("Rihan",235,1045);ctx.strokeStyle="#dfc47f";ctx.beginPath();ctx.moveTo(220,1060);ctx.lineTo(620,1060);ctx.stroke();
       ctx.fillStyle="#fffaf0";ctx.font="bold 24px Georgia";ctx.fillText("OMAYER HASAN RIHAN",220,1100);ctx.fillStyle="#c9dfcf";ctx.font="20px Georgia";ctx.fillText("ISSUER · OHR PORTFOLIO",220,1135);
       ctx.textAlign="right";ctx.fillStyle="#dcebe0";ctx.font="22px Georgia";ctx.fillText("ISSUED: "+new Date(cert.issuedAt).toLocaleDateString(),1570,1030);ctx.fillStyle="#e8d49b";ctx.font="bold 23px Arial";ctx.fillText("CERTIFICATE ID: "+cert.id,1570,1080);ctx.fillStyle="#c9dfcf";ctx.font="16px Arial";ctx.fillText("VERIFY: "+cert.verificationUrl,1570,1120);
       ctx.textAlign="center";ctx.fillStyle="#b8cbbd";ctx.font="18px Arial";ctx.fillText("Self-attested learning challenge completion · "+cert.id,w/2,1190);
@@ -796,7 +796,7 @@ body { overflow-wrap: break-word; }
       "@media(max-width:600px){#ohr-home-actions{right:12px;bottom:12px;width:min(245px,calc(100vw - 24px))}}";
     document.head.appendChild(style);wrap.append(ai,game);document.body.appendChild(wrap);
     ai.addEventListener("click",function(){
-      const toggle=document.querySelector("#ohr-assistant-toggle");
+      const toggle=document.querySelector("#ohr-assistant-toggle,.ohr-assistant-toggle");
       if(toggle){toggle.click();return;}
       const panel=document.querySelector("#ohr-assistant-panel");
       if(panel){panel.hidden=false;const input=panel.querySelector("input");if(input)input.focus();return;}
@@ -808,4 +808,4 @@ body { overflow-wrap: break-word; }
 })();
 
 // OHR advanced public features loader.
-if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-certificates-20261230-1"; s.defer=true; document.head.appendChild(s); }
+if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-ai-fix-20261230-2"; s.async=false; document.head.appendChild(s); }
