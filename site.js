@@ -762,3 +762,5 @@ body { overflow-wrap: break-word; }
     portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
   }
 })();
+// OHR advanced public features loader.
+if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-advanced-20261230-1"; s.defer=true; document.head.appendChild(s); }
