@@ -1,7 +1,27 @@
 (()=>{"use strict";if(!document.getElementById("ohr-advanced-style")){const l=document.createElement("link");l.id="ohr-advanced-style";l.rel="stylesheet";l.href="advanced.css?v=ohr-premium-20261230-3";document.head.appendChild(l);}const d=window.PORTFOLIO_DATA||{},$=id=>document.getElementById(id),make=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n;};
 const key="ohr-local-analytics-v1";try{const day=new Date().toISOString().slice(0,10),s=JSON.parse(localStorage.getItem(key)||'{"days":{},"pages":{}}');s.days=s.days||{};s.pages=s.pages||{};s.days[day]=(s.days[day]||0)+1;const page=location.pathname.split("/").pop()||"index.html";s.pages[page]=(s.pages[page]||0)+1;s.lastVisit=new Date().toISOString();localStorage.setItem(key,JSON.stringify(s));const total=Object.values(s.days).reduce((a,b)=>a+Number(b||0),0),top=Object.entries(s.pages).sort((a,b)=>b[1]-a[1])[0];if($("local-visits"))$("local-visits").textContent=total.toLocaleString();if($("local-today"))$("local-today").textContent=Number(s.days[day]||0).toLocaleString();if($("local-pages"))$("local-pages").textContent=top?top[0]:"—";if($("local-last"))$("local-last").textContent=new Date(s.lastVisit).toLocaleString();if($("local-analytics-note"))$("local-analytics-note").textContent="Stored only in this browser. These are not total website visitors and are not shared across devices.";if($("local-reset"))$("local-reset").onclick=()=>{if(confirm("Clear local activity data in this browser?")){localStorage.removeItem(key);location.reload();}};}catch(e){if($("local-analytics-note"))$("local-analytics-note").textContent="Local storage is unavailable in this browser.";}
 const timeline=$("advanced-timeline");if(timeline){const items=Array.isArray(d.experience)?d.experience:[],bar=make("div","advanced-filters"),list=make("div","advanced-timeline-list"),cats=["All",...new Set(items.map(x=>x.category||"Experience"))];let chosen="All";function render(){list.replaceChildren();items.filter(x=>chosen==="All"||(x.category||"Experience")===chosen).forEach(x=>{const c=make("article","advanced-milestone");c.append(make("span","advanced-date",x.period||""),make("h3","",x.title||""),make("p","advanced-org",x.organization||""),make("p","",x.description||""));list.append(c);});}cats.forEach((v,i)=>{const b=make("button","advanced-filter",v);b.type="button";b.setAttribute("aria-pressed",String(!i));b.onclick=()=>{chosen=v;bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();};bar.append(b);});timeline.append(bar,list);render();}
-const vf=$("certificate-verify-form");if(vf)vf.addEventListener("submit",e=>{e.preventDefault();const id=$("certificate-id").value.trim().toLowerCase(),records=Array.isArray(d.certificateRecords)?d.certificateRecords:[],x=records.find(r=>String(r.id||"").trim().toLowerCase()===id&&r.title&&r.issuer&&r.verificationUrl),out=$("certificate-result");out.replaceChildren();out.className="certificate-result "+(x?"is-valid":"is-empty");if(x){out.append(make("span","verify-status","RECORD FOUND"),make("h3","",x.title),make("p","",x.issuer),make("p","",x.date?"Issued: "+x.date:""),make("p","",x.description||""));const a=make("a","advanced-link","Open issuer verification ↗");a.href=x.verificationUrl;a.target="_blank";a.rel="noopener noreferrer";out.append(a);}else out.append(make("span","verify-status","NO VERIFIED MATCH"),make("p","","No complete certificate record matches this ID in the portfolio registry."));});
+const vf=$("certificate-verify-form");
+if(vf){
+  const idField=$("certificate-id"),out=$("certificate-result");
+  const show=(valid,heading,details,record)=>{
+    out.replaceChildren();out.className="certificate-result "+(valid?"is-valid":"is-empty");
+    out.append(make("span","verify-status",valid?"VERIFIED CERTIFICATE":"NOT VERIFIED"),make("h3","",heading),make("p","",details));
+    if(record){out.append(make("p","","Certificate ID: "+record.id),make("p","","Recipient: "+record.recipient),make("p","","Issued: "+new Date(record.issuedAt).toLocaleDateString()),make("p","","Issuer: "+record.issuer),make("p","","Completion basis: Self-attested seven-day challenge activities."));}
+  };
+  const verify=async id=>{
+    show(false,"Checking the OHR public registry…","Please wait while the certificate ID is checked.");
+    try{
+      const response=await fetch("https://ohraiassistant.rihan-rintaha43.workers.dev/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"certificate-verify",id})});
+      const result=await response.json();
+      if(!response.ok||!result.valid||!result.certificate)throw new Error(result.error||"No matching certificate was found.");
+      show(true,"This certificate is registered and valid.",result.certificate.description,result.certificate);
+    }catch(error){show(false,"Certificate could not be verified.",error.message+" The public registry must be available to complete verification.");}
+  };
+  vf.addEventListener("submit",e=>{e.preventDefault();const id=idField.value.trim();if(id)verify(id);});
+  const requested=new URLSearchParams(location.search).get("certificate");
+  if(requested){idField.value=requested;verify(requested);}
+}
 
 /* OHR PREMIUM GLOBAL FEATURES: reading progress, quick navigation, back-to-top */
 if(!document.getElementById("ohr-premium-progress")){
