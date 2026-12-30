@@ -807,7 +807,7 @@ body { overflow-wrap: break-word; }
       const existing=document.querySelector('script[src*="advanced.js"]');
       if(!existing){
         const loader=document.createElement("script");
-        loader.src="advanced.js?v=ohr-ai-launcher-20261230-3";
+        loader.src="advanced.js?v=ohr-assistant-syntax-20261230-4";
         loader.onload=()=>{if(!openAssistant())console.error("OHR Assistant loaded without its launcher.");};
         loader.onerror=()=>alert("OHR AI Assistant could not load. Please refresh and try again.");
         document.head.appendChild(loader);
@@ -827,4 +827,4 @@ body { overflow-wrap: break-word; }
 })();
 
 // OHR advanced public features loader.
-if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-ai-fix-20261230-2"; s.async=false; document.head.appendChild(s); }
+if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-assistant-syntax-20261230-4"; s.async=false; document.head.appendChild(s); }
