@@ -761,6 +761,20 @@ body { overflow-wrap: break-word; }
     }, {passive:true});
     portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
   }
+  // OHR global analytics. Set window.OHR_GA_MEASUREMENT_ID to the GA4 ID beginning with G-.
+  const gaId = String(window.OHR_GA_MEASUREMENT_ID || "").trim();
+  if (/^G-[A-Z0-9]+$/.test(gaId) && !window.__ohrGaLoaded) {
+    window.__ohrGaLoaded = true;
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", gaId, { anonymize_ip: true });
+  }
+
 })();
 // OHR advanced public features loader.
 if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-advanced-20261230-1"; s.defer=true; document.head.appendChild(s); }
