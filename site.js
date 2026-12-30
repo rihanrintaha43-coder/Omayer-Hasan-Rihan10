@@ -782,3 +782,14 @@ body { overflow-wrap: break-word; }
 
 // OHR advanced public features loader.
 if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-portfolio-heading-20261230-6"; s.async=false; document.head.appendChild(s); }
+
+
+/* OHR public guestbook */
+(function(){
+ const form=document.getElementById("ohr-guestbook-form");if(!form)return;
+ const status=document.getElementById("ohr-guest-status"),list=document.getElementById("ohr-guestbook-entries"),url="https://ohraiassistant.rihan-rintaha43.workers.dev/";
+ function render(entries){list.replaceChildren();if(!entries.length){const p=document.createElement("p");p.className="ohr-guest-empty";p.textContent="Be the first to leave a kind note.";list.append(p);return;}entries.forEach(entry=>{const card=document.createElement("article");card.className="ohr-guest-entry";const name=document.createElement("strong"),msg=document.createElement("p"),date=document.createElement("small");name.textContent=entry.name;msg.textContent=entry.message;date.textContent=new Date(entry.createdAt).toLocaleDateString();card.append(name,msg,date);list.append(card);});}
+ async function load(){const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"guestbook-list"})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Guestbook unavailable");render(d.entries||[]);}
+ load().catch(()=>{list.textContent="Guestbook is temporarily unavailable. Please try again later.";});
+ form.addEventListener("submit",async e=>{e.preventDefault();const name=document.getElementById("ohr-guest-name").value.trim(),message=document.getElementById("ohr-guest-message").value.trim();if(document.getElementById("ohr-guest-website").value)return;if(!document.getElementById("ohr-guest-consent").checked)return;const btn=form.querySelector("button");btn.disabled=true;btn.textContent="Sending…";status.textContent="Submitting your message…";try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"guestbook-submit",name,message})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Submission failed");form.reset();status.textContent="Thank you! Your message has been added to the guestbook.";await load();}catch(err){status.textContent=err.message+" Please try again later.";}finally{btn.disabled=false;btn.textContent="Sign the Guestbook ↗";}});
+})();
