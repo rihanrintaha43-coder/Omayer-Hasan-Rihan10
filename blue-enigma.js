@@ -29,26 +29,27 @@
   const t=tiers[score];ctx.clearRect(0,0,w,h);
   const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#061b2c");bg.addColorStop(.55,"#0b3b50");bg.addColorStop(1,"#071522");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
   ctx.strokeStyle="#d6b76a";ctx.lineWidth=7;ctx.strokeRect(20,20,w-40,h-40);ctx.strokeStyle="rgba(214,183,106,.45)";ctx.lineWidth=2;ctx.strokeRect(36,36,w-72,h-72);
-  ctx.textAlign="center";ctx.fillStyle="#d6b76a";ctx.font="bold 25px Arial";ctx.fillText("OHR  •  SIGNATURE DIGITAL AWARD",w/2,88);
+  ctx.textAlign="center";ctx.fillStyle="#d6b76a";ctx.font="bold 25px Arial";ctx.fillText("OHR PRESENTS",w/2,75);
   ctx.fillStyle="#effaff";ctx.font="bold 58px Arial";ctx.fillText("EVER BLUE ENIGMA",w/2,165);
-  const logo=new Image();logo.onload=()=>{ctx.save();ctx.beginPath();ctx.arc(w/2,300,91,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,w/2-92,208,184,184);ctx.restore();finishText();};logo.onerror=finishText;logo.src="blue-enigma-mark.svg";
+  const logo=new Image();logo.onload=()=>{ctx.save();ctx.beginPath();ctx.arc(w/2,285,91,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,w/2-92,193,184,184);ctx.restore();finishText();};logo.onerror=finishText;logo.src="blue-enigma-mark.svg";
   function finishText(){
-   ctx.textAlign="center";ctx.fillStyle=t.color;ctx.font="bold 39px Arial";ctx.fillText(t.name,w/2,448);
-   ctx.fillStyle="#f5fbff";ctx.font="bold 46px Arial";ctx.fillText("OMAYER HASAN RIHAN",w/2,530);
-   ctx.fillStyle="#c5dce5";ctx.font="26px Arial";ctx.fillText("has completed the Blue Enigma challenge",w/2,580);
-   ctx.fillStyle="#e4c77f";ctx.font="bold 36px Arial";ctx.fillText(score+" / 5 CORRECT ANSWERS",w/2,655);
-   ctx.fillStyle="#c5dce5";ctx.font="22px Arial";ctx.fillText(t.sub+"  •  BLUE ENIGMA",w/2,715);
-   ctx.fillStyle="#9db9c5";ctx.font="18px Arial";ctx.fillText("ISSUED BY OHR SIGNATURE EXPERIENCE",w/2,770);
+   ctx.textAlign="center";ctx.fillStyle=t.color;ctx.font="bold 39px Arial";ctx.fillText(t.name,w/2,430);
+   ctx.fillStyle="#f5fbff";ctx.font="bold 46px Arial";ctx.fillText(($("eq-player-name").value.trim()||"PLAYER").toUpperCase().slice(0,36),w/2,515);
+   ctx.fillStyle="#c5dce5";ctx.font="26px Arial";ctx.fillText("has completed the Blue Enigma challenge",w/2,570);
+   ctx.fillStyle="#e4c77f";ctx.font="bold 36px Arial";ctx.fillText(score+" / 5 CORRECT ANSWERS",w/2,650);
+   ctx.fillStyle="#c5dce5";ctx.font="22px Arial";ctx.fillText(t.sub+"  •  BLUE ENIGMA",w/2,710);
+   ctx.fillStyle="#9db9c5";ctx.font="18px Arial";ctx.fillText("AWARDED BY OHR • BLUE ENIGMA",w/2,770);
   }
  }
  function finish(){
   $("eq-play").style.display="none";$("eq-result").style.display="block";$("eq-progress").style.width="100%";
   const ranks=["First Voyage","Brave Beginner","Enigma Explorer","Signal Seeker","Ocean Sage","Enigma Legend"];
   $("eq-rank").textContent=ranks[score];$("eq-summary").textContent="You answered "+score+" out of 5 questions correctly. Your personal badge is ready to download.";
-  drawBadge();
+  $("eq-badge").style.display="none";$("eq-download").style.display="none";$("eq-make-badge").style.display="inline-block";$("eq-player-name").value="";
  }
  $("eq-next").addEventListener("click",()=>{if(index<4){index++;showQuestion();}else finish();});
- $("eq-download").addEventListener("click",()=>{const link=document.createElement("a");link.download="Ever-Blue-Enigma-Badge-Omayer-Hasan-Rihan.png";link.href=$("eq-badge").toDataURL("image/png");link.click();});
- $("eq-restart").addEventListener("click",()=>{index=0;score=0;$("eq-result").style.display="none";$("eq-play").style.display="block";showQuestion();});
+ $("eq-make-badge").addEventListener("click",()=>{const name=$("eq-player-name").value.trim();if(!name){$("eq-player-name").focus();$("eq-summary").textContent="Please enter your name to create your badge.";return;}drawBadge();$("eq-badge").style.display="block";$("eq-download").style.display="inline-block";$("eq-make-badge").style.display="none";});
+ $("eq-download").addEventListener("click",()=>{const link=document.createElement("a");const safe=($("eq-player-name").value.trim()||"Player").replace(/[^a-z0-9-]+/gi,"-");link.download="Ever-Blue-Enigma-Badge-"+safe+".png";link.href=$("eq-badge").toDataURL("image/png");link.click();});
+ $("eq-restart").addEventListener("click",()=>{index=0;score=0;$("eq-result").style.display="none";$("eq-play").style.display="block";$("eq-badge").style.display="none";$("eq-download").style.display="none";$("eq-make-badge").style.display="inline-block";showQuestion();});
  showQuestion();
 })();
