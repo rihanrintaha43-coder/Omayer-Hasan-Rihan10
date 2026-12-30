@@ -1,0 +1,35 @@
+/*
+  OHR SAFE PREMIUM ADD-ON
+  Additive visual polish only. Preserves the existing layout and palette.
+*/
+:root {
+  --ohr-premium-focus: #d7efcf;
+  --ohr-premium-border: rgba(166, 212, 173, 0.24);
+  --ohr-premium-shadow: 0 18px 48px rgba(0, 0, 0, 0.20);
+}
+.site-header {
+  border-bottom-color: var(--ohr-premium-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+.card,.org-card,.project-card,.contribution-card,.principle-card,.info-panel {
+  border-color: var(--ohr-premium-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.card:hover,.org-card:hover,.project-card:hover,.contribution-card:hover,.principle-card:hover,.info-panel:hover {
+  border-color: rgba(166, 212, 173, 0.48);
+  box-shadow: var(--ohr-premium-shadow);
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline: 2px solid var(--ohr-premium-focus);
+  outline-offset: 3px;
+}
+img { image-rendering: auto; }
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
