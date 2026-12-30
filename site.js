@@ -780,4 +780,4 @@ body { overflow-wrap: break-word; }
 
 })();
 // OHR advanced public features loader.
-if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-assistant-fixed-20261230-2"; s.defer=true; document.head.appendChild(s); }
+if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-premium-20261230-3"; s.defer=true; document.head.appendChild(s); }
