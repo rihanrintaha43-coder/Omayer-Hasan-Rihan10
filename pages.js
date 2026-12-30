@@ -75,14 +75,30 @@
    w.append(make("span","achievement-year",x.year),body,make("span","achievement-star","✦"));
    $("achievement-details")?.append(w);
  });
- (d.articles||[]).forEach((x,i)=>add($("article-grid"),"article-card",[
-   make("span","article-category",x.category),make("h3","",x.title),make("p","",x.intro),
-   (()=>{const a=make("a","","Read reflection ↓");a.href="#article-"+i;return a;})()],i));
- (d.articles||[]).forEach((x,i)=>{
-   const c=make("article","blog-feature card reveal");c.id="article-"+i;
-   c.append(make("span","article-category",x.category),make("h2","",x.title),make("p","",x.body));
-   $("article-grid")?.append(c);
- });
+ const blogRoot=$("article-grid");
+ if(blogRoot){
+   const switcher=make("div","blog-language-switch"),en=make("button","project-filter","English"),bn=make("button","project-filter","বাংলা");
+   en.type=bn.type="button";switcher.append(en,bn);blogRoot.before(switcher);
+   let language="en";
+   const renderArticles=()=>{
+     blogRoot.replaceChildren();
+     (d.articles||[]).forEach((x,i)=>{
+       const title=language==="bn"?(x.titleBn||x.title):(x.titleEn||x.title);
+       const intro=language==="bn"?(x.introBn||x.intro):(x.introEn||x.intro);
+       const body=language==="bn"?(x.bodyBn||x.body):(x.bodyEn||x.body);
+       add(blogRoot,"article-card",[make("span","article-category",x.category),make("h3","",title),make("p","",intro)],i);
+       const feature=make("article","blog-feature card reveal");feature.id="article-"+i;
+       feature.append(make("span","article-category",x.category),make("h2","",title));
+       body.split("\\n\\n").forEach(p=>feature.append(make("p","",p)));
+       blogRoot.append(feature);
+     });
+     en.setAttribute("aria-pressed",String(language==="en"));bn.setAttribute("aria-pressed",String(language==="bn"));
+     document.documentElement.lang=language;
+   };
+   en.addEventListener("click",()=>{language="en";renderArticles();});
+   bn.addEventListener("click",()=>{language="bn";renderArticles();});
+   renderArticles();
+ }
  if($("digital-name"))$("digital-name").textContent=d.name||"Omayer Hasan Rihan";
  if($("digital-role"))$("digital-role").textContent=d.role||"President, TalentVerse Bangladesh";
  if($("digital-tagline"))$("digital-tagline").textContent=d.tagline||"Leadership Through Action.";
