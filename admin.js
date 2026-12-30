@@ -5,8 +5,8 @@
   const BRANCH = "main";
   const API = "https://api.github.com";
   const SESSION_TOKEN_KEY = "ohr-content-studio-session-token";
-  const PAGE_FILES = ["index.html","about.html","organizations.html","projects.html","achievements.html","blog.html","gallery.html","contact.html","cv.html","card.html","blue-enigma.html","challenge.html"];
-  const SOURCE_FILES = ["site.js","home.js","pages.js","blue-enigma.js"];
+  const PAGE_FILES = ["index.html","about.html","organizations.html","projects.html","achievements.html","blog.html","gallery.html","contact.html","cv.html","card.html","blue-enigma.html","challenge.html","insights.html"];
+  const SOURCE_FILES = ["site.js","home.js","pages.js","blue-enigma.js","advanced.js"];
   const ALL_FILES = ["data.js"].concat(PAGE_FILES,SOURCE_FILES);
   const $ = id => document.getElementById(id);
   let token = "";
