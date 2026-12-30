@@ -43,6 +43,22 @@ export default {
     if (request.method !== "POST") return json({ error: "Use POST." }, 405);
     try {
       const body = await request.json();
+      if (body.action === "guestbook-list") {
+        if (!env.GUESTBOOK || typeof env.GUESTBOOK.list !== "function") return json({ ok: false, error: "Guestbook storage is not configured. Add a KV namespace binding named GUESTBOOK and deploy the Worker." }, 503);
+        const listed = await env.GUESTBOOK.list({ prefix: "entry:", limit: 30 });
+        const entries = await Promise.all(listed.keys.slice().reverse().map(async key => { const raw = await env.GUESTBOOK.get(key.name); if (!raw) return null; try { return JSON.parse(raw); } catch (_) { return null; } }));
+        return json({ ok: true, entries: entries.filter(Boolean) });
+      }
+      if (body.action === "guestbook-submit") {
+        if (!env.GUESTBOOK || typeof env.GUESTBOOK.put !== "function") return json({ ok: false, error: "Guestbook storage is not configured. Add a KV namespace binding named GUESTBOOK and deploy the Worker." }, 503);
+        const name = String(body.name || "").trim().replace(/\\s+/g, " ").slice(0, 45);
+        const message = String(body.message || "").trim().replace(/\\s+/g, " ").slice(0, 240);
+        if (name.length < 2 || message.length < 3) return json({ ok: false, error: "Please enter a name and a message." }, 400);
+        const entry = { name, message, createdAt: new Date().toISOString() };
+        const id = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+        await env.GUESTBOOK.put("entry:" + Date.now() + ":" + id, JSON.stringify(entry));
+        return json({ ok: true });
+      }
       if (body.action === "certificate-issue") {
         if (!env.CERTIFICATES || typeof env.CERTIFICATES.put !== "function") return json({ error: "Certificate registry is not configured. Add a KV namespace binding named CERTIFICATES and deploy the Worker." }, 503);
         const recipient = String(body.recipient || "").trim().replace(/\s+/g, " ").slice(0, 60);
