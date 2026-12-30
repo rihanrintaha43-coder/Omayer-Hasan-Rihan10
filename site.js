@@ -779,5 +779,33 @@ body { overflow-wrap: break-word; }
   }
 
 })();
+
+/* OHR HOME FLOATING ACTIONS — independent of advanced.js */
+(function(){
+  function mountOHRHomeActions(){
+    if(!document.body || document.body.dataset.page!=="home" || document.getElementById("ohr-home-actions")) return;
+    const wrap=document.createElement("div");wrap.id="ohr-home-actions";
+    const ai=document.createElement("button");ai.type="button";ai.textContent="ASK OHR AI ASSISTANT";ai.id="ohr-home-ai";
+    const game=document.createElement("a");game.href="blue-enigma.html";game.textContent="PLAY BLUE ENIGMA ↗";game.id="ohr-home-game";
+    const style=document.createElement("style");style.id="ohr-home-actions-style";style.textContent=
+      "#ohr-home-actions{position:fixed;right:20px;bottom:20px;z-index:2000;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(270px,calc(100vw - 32px))}"+
+      "#ohr-home-ai,#ohr-home-game{box-sizing:border-box;display:flex;justify-content:center;align-items:center;min-height:46px;padding:12px 16px;border-radius:999px;font:800 12px/1.3 Arial,sans-serif;letter-spacing:.35px;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 12px 30px #0005}"+
+      "#ohr-home-ai{border:1px solid #d6b76a;background:linear-gradient(125deg,#e3ca89,#c7a75d);color:#071a14}"+
+      "#ohr-home-game{border:1px solid #a6d4ad;background:linear-gradient(125deg,#123c2a,#071a14);color:#d7efcf}"+
+      "#ohr-home-ai:hover,#ohr-home-game:hover{transform:translateY(-2px)}"+
+      "@media(max-width:600px){#ohr-home-actions{right:12px;bottom:12px;width:min(245px,calc(100vw - 24px))}}";
+    document.head.appendChild(style);wrap.append(ai,game);document.body.appendChild(wrap);
+    ai.addEventListener("click",function(){
+      const toggle=document.querySelector("#ohr-assistant-toggle");
+      if(toggle){toggle.click();return;}
+      const panel=document.querySelector("#ohr-assistant-panel");
+      if(panel){panel.hidden=false;const input=panel.querySelector("input");if(input)input.focus();return;}
+      alert("AI Assistant is loading. Please refresh the page once.");
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountOHRHomeActions,{once:true});else mountOHRHomeActions();
+  window.addEventListener("load",mountOHRHomeActions,{once:true});
+})();
+
 // OHR advanced public features loader.
 if (document.body && document.body.dataset.page !== "admin") { const s=document.createElement("script"); s.src="advanced.js?v=ohr-premium-20261230-3"; s.defer=true; document.head.appendChild(s); }
