@@ -45,7 +45,7 @@ export default {
       const body = await request.json();
       if (body.action === "certificate-issue") {
         if (!env.CERTIFICATES || typeof env.CERTIFICATES.put !== "function") return json({ error: "Certificate registry is not configured. Add a KV namespace binding named CERTIFICATES and deploy the Worker." }, 503);
-        const recipient = String(body.recipient || "").trim().replace(/\\s+/g, " ").slice(0, 60);
+        const recipient = String(body.recipient || "").trim().replace(/\s+/g, " ").slice(0, 60);
         if (recipient.length < 2 || Number(body.completedDays) !== 7) return json({ error: "A name and all seven completed challenge days are required." }, 400);
         const id = "OHR-7D-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
         const issuedAt = new Date().toISOString();
