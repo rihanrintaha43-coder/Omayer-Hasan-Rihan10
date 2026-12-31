@@ -395,7 +395,7 @@ body { overflow-wrap: break-word; }
 
 `;
 
-    updateStyle.textContent += String.raw\`
+    updateStyle.textContent += String.raw`
 /* MOBILE MENU FIX: backdrop-filter on sticky header traps fixed nav inside header */
 @media (max-width: 1100px) {
   .site-header {
@@ -442,7 +442,7 @@ body { overflow-wrap: break-word; }
     max-height: calc(100dvh - 88px) !important;
   }
 }
-\`;
+`;;
     document.head.appendChild(updateStyle);
   }
 
