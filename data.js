@@ -196,18 +196,101 @@ window.PORTFOLIO_DATA = {
     }
   ],
   "certificateRecords": [
-    { "id": "", "title": "", "issuer": "", "date": "", "verificationUrl": "", "description": "" }
+    {
+      "id": "certificate-claude-ai-capabilities.jpg",
+      "title": "Claude Academy — AI Capabilities and Limitations",
+      "issuer": "Claude Academy",
+      "date": "25 December 2026",
+      "verificationUrl": "",
+      "description": "Claude Academy-এর ‘AI capabilities and limitations’ কোর্স-সম্পন্ন ব্যাজ।"
+    },
+    {
+      "id": "certificate-claude-human-agent.jpg",
+      "title": "Claude Academy — Building Effective Human-Agent Teams (Beta)",
+      "issuer": "Claude Academy",
+      "date": "25 December 2026",
+      "verificationUrl": "",
+      "description": "Claude Academy-এর ‘Building effective human-agent teams (beta)’ কোর্স-সম্পন্ন ব্যাজ।"
+    },
+    {
+      "id": "certificate-claude-tag.jpg",
+      "title": "Claude Academy — Introduction to Claude Tag",
+      "issuer": "Claude Academy",
+      "date": "25 December 2026",
+      "verificationUrl": "",
+      "description": "Claude Academy-এর ‘Introduction to Claude Tag’ কোর্স-সম্পন্ন ব্যাজ।"
+    },
+    {
+      "id": "certificate-mishqatul-ilm.jpg",
+      "title": "Mishqatul Ilm — Season 1 Participation",
+      "issuer": "Visionary Youth Alliance",
+      "date": "2026",
+      "verificationUrl": "",
+      "description": "Visionary Youth Alliance আয়োজিত ইসলামী কুইজ প্রতিযোগিতা ‘Mishqatul Ilm — Season 1’-এ অংশগ্রহণের সনদ।"
+    },
+    {
+      "id": "certificate-mredu-2026.jpg",
+      "title": "MREdu Student Knowledge Challenge 2026",
+      "issuer": "MREdu",
+      "date": "13 November 2026",
+      "verificationUrl": "",
+      "description": "MREdu Student Knowledge Challenge 2026-এ অংশগ্রহণের সনদ।"
+    },
+    {
+      "id": "certificate-efset.jpg",
+      "title": "EF SET English Certificate — A1 Beginner",
+      "issuer": "EF SET",
+      "date": "3 July 2026",
+      "verificationUrl": "",
+      "description": "EF SET English Certificate; সামগ্রিক স্কোর ২৫/১০০, Reading ২৮ এবং Listening ২১।"
+    }
   ],
   "achievements": [
     {
       "year": "DEC 2026",
-      "title": "Elected President",
+      "title": "Elected President — TalentVerse Bangladesh",
       "description": "Elected President of TalentVerse Bangladesh."
     },
     {
       "year": "NOV 2026",
-      "title": "Member of the Month",
+      "title": "Member of the Month — TalentVerse Bangladesh",
       "description": "Recognized as November Member of the Month at TalentVerse Bangladesh."
+    },
+    {
+      "year": "DEC 2026",
+      "title": "Claude Academy — AI Capabilities and Limitations",
+      "description": "Claude Academy-এর ‘AI capabilities and limitations’ কোর্স-সম্পন্ন ব্যাজ।",
+      "image": "certificate-claude-ai-capabilities.jpg"
+    },
+    {
+      "year": "DEC 2026",
+      "title": "Claude Academy — Building Effective Human-Agent Teams (Beta)",
+      "description": "Claude Academy-এর ‘Building effective human-agent teams (beta)’ কোর্স-সম্পন্ন ব্যাজ।",
+      "image": "certificate-claude-human-agent.jpg"
+    },
+    {
+      "year": "DEC 2026",
+      "title": "Claude Academy — Introduction to Claude Tag",
+      "description": "Claude Academy-এর ‘Introduction to Claude Tag’ কোর্স-সম্পন্ন ব্যাজ।",
+      "image": "certificate-claude-tag.jpg"
+    },
+    {
+      "year": "2026",
+      "title": "Mishqatul Ilm — Season 1 Participation",
+      "description": "Visionary Youth Alliance আয়োজিত ইসলামী কুইজ প্রতিযোগিতা ‘Mishqatul Ilm — Season 1’-এ অংশগ্রহণের সনদ।",
+      "image": "certificate-mishqatul-ilm.jpg"
+    },
+    {
+      "year": "NOV 2026",
+      "title": "MREdu Student Knowledge Challenge 2026",
+      "description": "MREdu Student Knowledge Challenge 2026-এ অংশগ্রহণের সনদ।",
+      "image": "certificate-mredu-2026.jpg"
+    },
+    {
+      "year": "JUL 2026",
+      "title": "EF SET English Certificate — A1 Beginner",
+      "description": "EF SET English Certificate; সামগ্রিক স্কোর ২৫/১০০, Reading ২৮ এবং Listening ২১।",
+      "image": "certificate-efset.jpg"
     }
   ],
   "articles": [

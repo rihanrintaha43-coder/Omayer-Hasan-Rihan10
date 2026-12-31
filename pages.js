@@ -70,9 +70,14 @@
    make("span","project-category",String(i+1).padStart(2,"0")+" · WORKING PRINCIPLE"),
    make("h3","",x.title),make("p","",x.description)],i));
  (d.achievements||[]).forEach((x,i)=>{
-   const w=make("article","achievement-item reveal");w.style.setProperty("--delay",i*70+"ms");
-   const body=make("div");body.append(make("h3","",x.title),make("p","",x.description));
+   const w=make("article","achievement-item reveal");w.style.setProperty("--delay",i*65+"ms");
+   const body=make("div","achievement-copy");body.append(make("h3","",x.title),make("p","",x.description));
    w.append(make("span","achievement-year",x.year),body,make("span","achievement-star","✦"));
+   if(x.image){
+     const link=make("a","achievement-evidence","View certificate / badge ↗");link.href=x.image;link.target="_blank";link.rel="noopener noreferrer";
+     const preview=make("img","achievement-preview");preview.src=x.image;preview.alt=x.title+" certificate or course-completion badge";preview.loading="lazy";preview.decoding="async";
+     link.prepend(preview);w.append(link);
+   }
    $("achievement-details")?.append(w);
  });
  const blogRoot=$("article-grid");

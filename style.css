@@ -1148,3 +1148,10 @@ a:hover { color: #F0DCA7; }
 .about-facts b{display:block!important;margin-top:9px!important;line-height:1.55!important;overflow-wrap:anywhere!important;}
 .hero-photo img,.about-portrait,.gallery-feature>img{object-fit:cover!important;object-position:center 24%!important;}
 .hero-photo img{display:block!important;width:100%!important;height:100%!important;}
+
+/* CERTIFICATE EVIDENCE CARDS — 31 DEC 2026 */
+.achievement-item{grid-template-columns:110px minmax(0,1fr) 24px;align-items:start}
+.achievement-copy{min-width:0}
+.achievement-evidence{display:block;grid-column:2/-1;max-width:460px;margin-top:12px;color:var(--accent);font-weight:700;font-size:13px}
+.achievement-preview{display:block;width:min(100%,420px);max-height:250px;object-fit:contain;object-position:left center;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:rgba(127,127,127,.08)}
+@media(max-width:600px){.achievement-item{grid-template-columns:1fr 24px;gap:10px}.achievement-year{grid-column:1/-1}.achievement-copy,.achievement-evidence{grid-column:1/-1}.achievement-preview{max-height:220px}}
