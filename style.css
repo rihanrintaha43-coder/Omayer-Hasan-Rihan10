@@ -1,10 +1,10 @@
-@import url("ohr-overhaul.css?v=20261231-1");
 /* OHR PORTFOLIO — READABILITY + INTRO RING REPAIR
    Keep "style (1).css" in the repository root. */
 
 @import url("style%20(1).css");
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import url("safe-premium-addon.css?v=ohr-premium-20261230-1");
+@import url("ohr-overhaul.css?v=20261231-1");
 
 :root {
   --bg: #080c09;
