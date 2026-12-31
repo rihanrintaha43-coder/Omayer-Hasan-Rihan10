@@ -14,7 +14,7 @@ A static multi-page personal portfolio deployed through GitHub Pages.
 ## Public pages
 Home, About, Organizations, Projects, Achievements, Notes, Blue Enigma, Digital Profile Card, 7-Day Growth Challenge, Gallery, CV and Contact.
 
-admin.html is a local-only preview demo. It has no authentication or server-side publishing capability, is excluded from the primary navigation, and is marked noindex.
+admin.html is an unlisted, noindex editing workspace. It can publish repository content through a user-supplied, repository-scoped GitHub fine-grained token. Treat the token as a password; it is held in the current tab's session storage.
 
 ## Deployment
 The main branch is deployed through GitHub Pages Actions. Commit changes to main and confirm that build and deploy jobs succeed.
@@ -31,6 +31,10 @@ Historical ZIPs, duplicate data snapshots and upload instructions are preserved 
 - Warm Ivory text: `#F4F1E8`
 
 This palette is applied consistently to the site shell, navigation, cards, buttons, OHR intro, Blue Enigma artwork and favicon.
+
+## OHR Complete Overhaul
+
+The shared visual layer is in `ohr-overhaul.css`, loaded by `style.css`. The current portrait is `profile-rihan-20261231.webp` and is referenced by the shared portfolio data and page metadata.
 
 ## OHR Content Studio
 
