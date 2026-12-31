@@ -28,3 +28,6 @@
 .ohr-certificate-name:focus{outline:2px solid var(--accent);outline-offset:2px}
 .ohr-certificate-status{margin:12px 0 0!important;font-size:13px!important;color:var(--muted)!important}
 .ohr-challenge-actions button:disabled{opacity:.65;cursor:wait}
+
+@media(max-width:650px){.ohr-assistant{right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;z-index:950!important;gap:7px!important;max-width:calc(100vw - 20px)!important}.ohr-assistant-toggle,.ohr-game-shortcut{box-sizing:border-box!important;max-width:min(78vw,360px)!important;min-height:42px!important;padding:11px 14px!important;font-size:11px!important;line-height:1.3!important;letter-spacing:.15px!important;white-space:normal!important;text-align:center!important}.ohr-assistant-panel{width:min(370px,calc(100vw - 20px))!important;max-height:min(68dvh,560px)!important}}
+@media(max-width:420px){.ohr-assistant-toggle,.ohr-game-shortcut{max-width:74vw!important;font-size:10px!important;padding:10px 12px!important}}
