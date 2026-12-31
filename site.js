@@ -395,6 +395,54 @@ body { overflow-wrap: break-word; }
 
 `;
 
+    updateStyle.textContent += String.raw\`
+/* MOBILE MENU FIX: backdrop-filter on sticky header traps fixed nav inside header */
+@media (max-width: 1100px) {
+  .site-header {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+  }
+  .main-nav,
+  .main-nav.open {
+    position: fixed !important;
+    left: 12px !important;
+    right: auto !important;
+    top: calc(76px + env(safe-area-inset-top)) !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    width: min(88vw, 360px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 92px) !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    transform: translateX(calc(-100% - 28px)) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .main-nav.open {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .ohr-nav-scrim {
+    position: fixed !important;
+    inset: 68px 0 0 !important;
+    z-index: 10000 !important;
+  }
+  .site-header { z-index: 10001 !important; }
+  .main-nav { z-index: 10003 !important; }
+}
+@media (max-width: 560px) {
+  .main-nav,
+  .main-nav.open {
+    top: calc(76px + env(safe-area-inset-top)) !important;
+    max-height: calc(100dvh - 88px) !important;
+  }
+}
+\`;
     document.head.appendChild(updateStyle);
   }
 
