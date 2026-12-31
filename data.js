@@ -7,7 +7,7 @@ window.PORTFOLIO_DATA = {
   "intro": "A student and youth organizer focused on leadership, communication, teamwork and meaningful contribution. I believe progress comes from responsibility, consistency and learning through action.",
   "about": "I am Omayer Hasan Rihan, a student and youth organizer serving as President of TalentVerse Bangladesh (TVBD). My interests include youth leadership, teamwork, communication and organizational development. Through organizational involvement, I am developing my ability to coordinate teams, communicate clearly, follow up on responsibilities and contribute to shared goals. I value honest work, continuous learning and practical progress.",
   "location": "Bangladesh",
-  "photo": "profile-rihan.webp",
+  "photo": "profile-rihan-portrait.jpg",
   "email": "rihan.rintaha43@gmail.com",
   "socials": [
     {"label":"GitHub","url":"https://github.com/rihanrinta43-coder"},
