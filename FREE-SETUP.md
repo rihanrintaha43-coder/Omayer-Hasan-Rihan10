@@ -11,7 +11,6 @@ The current `cloudflare-worker.js` uses **Cloudflare Workers AI**. It does not u
 3. Create three Cloudflare KV namespaces and bind them to the Worker with these exact variable names:
    - `GUESTBOOK` — public guestbook entries.
    - `CERTIFICATES` — challenge certificate records.
-   - `RATE_LIMIT` — request rate-limit records (if using the rate-limit paths in this Worker).
 4. Deploy the Worker and copy its HTTPS URL.
 5. Open `advanced.js` in this repository and set `window.OHR_AI_ENDPOINT` to that Worker URL. Do not put any secret in this setting; it is a public endpoint.
 6. Test AI replies, guestbook submission/listing and certificate verification separately. If a KV binding is missing, the Worker returns a clear configuration error for that feature.
