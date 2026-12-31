@@ -8,14 +8,14 @@
 - Structured editor covers all nested fields and repeatable arrays in data.js, including add/remove/reorder controls.
 - Page Text editor covers text nodes and common accessibility/SEO text attributes across the 12 public HTML pages.
 - Advanced source editor covers site.js, home.js, pages.js and blue-enigma.js with JavaScript syntax validation before publishing.
-- Fine-grained PAT is supplied at runtime, held only in memory, and is not written to localStorage/sessionStorage or repository files.
+- Fine-grained PAT is supplied at runtime and held in the current tab's sessionStorage so a refresh can reconnect; Disconnect or closing the tab clears it. It is not written to localStorage or repository files.
 - Save uses Git Data API to create one atomic commit after checking the loaded main-branch SHA, then lets GitHub Pages Actions deploy.
 - Required permissions: selected repository only; Contents read/write; Metadata default read-only.
 
 
 ## Homepage recovery — 29 December 2026
 - The OHR placeholder initials are hidden by default so they cannot cover a successfully loaded portrait; the JS error handler still reveals them if the image truly fails.
-- Hero portrait URL is resolved against the deployed project base URL, with a retry to the canonical `profile-rihan.webp` asset.
+- Hero portrait URL is resolved against the deployed project base URL, with a retry to the current canonical `profile-rihan-20261231.webp` portrait. All homepage and shared-script fallbacks use this versioned portrait.
 - Added server-rendered fallback cards for profile statistics, organizations, experience, education, skills, contributions, projects, achievements and principles. `home.js` replaces these fallbacks from `data.js` when JavaScript runs, preventing duplicates.
 - Disabled JavaScript no longer leaves the OHR intro overlay covering the homepage.
 - `.reveal` content remains visible if JavaScript/IntersectionObserver fails.
@@ -23,6 +23,7 @@
 
 
 ## Brand refresh — Deep Emerald + Champagne Gold
+- The current profile portrait is `profile-rihan-20261231.webp`; legacy portrait files remain only as archived compatibility assets and are not used by current page or script references.
 - Replaced the blue-forward interface palette with Deep Forest `#071A14`, Emerald Surface `#102A21`, Champagne Gold `#D6B76A`, Soft Emerald `#35B879` and Warm Ivory `#F4F1E8`.
 - Applied the new theme to navigation, buttons, cards, headings, hero overlays, Intro loading rings, page loaders, Blue Enigma artwork and browser favicon.
 - All 13 pages receive a matching browser theme-color and versioned CSS/JS URLs to avoid stale cached blue styling.
