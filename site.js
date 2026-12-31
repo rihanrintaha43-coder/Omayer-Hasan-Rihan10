@@ -556,8 +556,8 @@ body { overflow-wrap: break-word; }
 
   const image = $("profile-photo"), fallback = $("photo-fallback");
   if (image) {
-    const defaultPhoto = new URL("./profile-rihan-20261231.webp", document.baseURI).href;
-    const requestedPhoto = String(d.photo || "./profile-rihan-20261231.webp").trim();
+    const defaultPhoto = new URL("./profile-rihan.webp", document.baseURI).href;
+    const requestedPhoto = String(d.photo || "./profile-rihan.webp").trim();
     let photoUrl = defaultPhoto;
     try { photoUrl = new URL(requestedPhoto, document.baseURI).href; } catch (_) {}
     image.loading = "eager";
