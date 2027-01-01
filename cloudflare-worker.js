@@ -233,7 +233,7 @@ async function searchWeb(query) {
     );
     if (response.ok) {
       const html = (await response.text()).slice(0, 220000);
-      const linkPattern = /<a[^>]*class="result__a"[^>]*href="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/gi;
+      const linkPattern = /<a[^>]*class="result__a"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
       let match;
       while ((match = linkPattern.exec(html)) && results.length < 5) {
         let href = match[1].replace(/&amp;/g, "&");
@@ -242,9 +242,9 @@ async function searchWeb(query) {
           const redirected = parsed.searchParams.get("uddg");
           if (redirected) href = redirected;
         } catch (_) {}
-        if (!/^https?:\\/\\//i.test(href)) continue;
+        if (!/^https?:\/\//i.test(href)) continue;
         const tail = html.slice(linkPattern.lastIndex, linkPattern.lastIndex + 1800);
-        const snippetMatch = tail.match(/class="result__snippet"[^>]*>([\\s\\S]*?)<\\/[^>]+>/i);
+        const snippetMatch = tail.match(/class="result__snippet"[^>]*>([\s\S]*?)<\/[^>]+>/i);
         results.push({
           title: decodeHtml(match[2]).slice(0, 180),
           url: href,
@@ -258,7 +258,7 @@ async function searchWeb(query) {
 
   if (results.length) return results;
 
-  // Free fallback: Google News RSS. Unlike an instant-answer API, this returns dated news articles.
+  // Free fallback: Google News RSS, which returns dated news articles.
   try {
     const rssUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent(q) +
       "&hl=en-US&gl=US&ceid=US:en";
@@ -267,17 +267,18 @@ async function searchWeb(query) {
     });
     if (rssResponse.ok) {
       const xml = (await rssResponse.text()).slice(0, 180000);
-      const items = xml.match(/<item>[\\s\\S]*?<\\/item>/gi) || [];
+      const items = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
       for (const item of items.slice(0, 5)) {
-        const readTag = (tag) => {
-          const match = item.match(new RegExp("<" + tag + ">([\\\\s\\\\S]*?)<\\/" + tag + ">", "i"));
-          return match ? match[1].replace(/^<!\\[CDATA\\[/, "").replace(/\\]\\]>$/, "").trim() : "";
+        const read = (tag) => {
+          const pattern = new RegExp("<" + tag + ">([\\\\s\\\\S]*?)<\\\\/" + tag + ">", "i");
+          const found = item.match(pattern);
+          return found ? found[1].replace(/^<!\[CDATA\[/, "").replace(/\]\]>$/, "").trim() : "";
         };
-        const title = decodeHtml(readTag("title"));
-        const url = readTag("link").replace(/^<!\\[CDATA\\[/, "").replace(/\\]\\]>$/, "");
-        const snippet = decodeHtml(readTag("description"));
-        const publishedAt = readTag("pubDate");
-        if (title && /^https?:\\/\\//i.test(url)) {
+        const title = decodeHtml(read("title"));
+        const url = read("link");
+        const snippet = decodeHtml(read("description"));
+        const publishedAt = read("pubDate");
+        if (title && /^https?:\/\//i.test(url)) {
           results.push({ title: title.slice(0, 180), url, snippet: snippet.slice(0, 420), publishedAt });
         }
       }
