@@ -1,0 +1,21 @@
+OMAYER HASAN RIHAN — PROFILE + ACHIEVEMENTS IMAGE UPDATE
+
+এই প্যাকেজের পাঁচটি JPG ফাইল GitHub repository-এর ROOT (মূল ফোল্ডার)-এ আপলোড করুন।
+
+ফাইলগুলো:
+1. profile-rihan-portrait.jpg — নতুন professional profile avatar
+2. certificate-claude-ai-capabilities.jpg — Claude Academy: AI Capabilities and Limitations
+3. certificate-efset.jpg — EF SET English Certificate (A1 Beginner)
+4. certificate-claude-tag.jpg — Introduction to Claude Tag
+5. certificate-claude-human-agent.jpg — Building Effective Human-Agent Teams (Beta)
+
+গুরুত্বপূর্ণ:
+- ফাইলের নাম পরিবর্তন করবেন না।
+- এগুলো repository root-এ রাখবেন; কোনো subfolder-এর মধ্যে নয়।
+- gallery.html এবং data.js ইতিমধ্যে GitHub main branch-এ আপডেট করা হয়েছে।
+- শুধু এই পাঁচটি JPG upload করে Commit changes করুন।
+
+Repository:
+https://github.com/rihanrintaha43-coder/Omayer-Hasan-Rihan10
+Branch: main
+Commit message suggestion: Add new profile portrait and certificate gallery images
