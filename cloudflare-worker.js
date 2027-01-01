@@ -269,15 +269,12 @@ async function searchWeb(query) {
       const xml = (await rssResponse.text()).slice(0, 180000);
       const items = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
       for (const item of items.slice(0, 5)) {
-        const read = (tag) => {
-          const pattern = new RegExp("<" + tag + ">([\\\\s\\\\S]*?)<\\\\/" + tag + ">", "i");
-          const found = item.match(pattern);
-          return found ? found[1].replace(/^<!\[CDATA\[/, "").replace(/\]\]>$/, "").trim() : "";
-        };
-        const title = decodeHtml(read("title"));
-        const url = read("link");
-        const snippet = decodeHtml(read("description"));
-        const publishedAt = read("pubDate");
+        const read = (found) =>
+          found ? found[1].replace(/^<!\[CDATA\[/, "").replace(/\]\]>$/, "").trim() : "";
+        const title = decodeHtml(read(item.match(/<title>([\s\S]*?)<\/title>/i)));
+        const url = read(item.match(/<link>([\s\S]*?)<\/link>/i));
+        const snippet = decodeHtml(read(item.match(/<description>([\s\S]*?)<\/description>/i)));
+        const publishedAt = read(item.match(/<pubDate>([\s\S]*?)<\/pubDate>/i));
         if (title && /^https?:\/\//i.test(url)) {
           results.push({ title: title.slice(0, 180), url, snippet: snippet.slice(0, 420), publishedAt });
         }
