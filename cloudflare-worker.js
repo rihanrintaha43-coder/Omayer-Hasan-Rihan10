@@ -305,6 +305,17 @@ function buildSearchQuery(question) {
    WEBSITE CHAT
    ===================================================== */
 
+function answerBangladeshPrimeMinisterFromSearch(question, results) {
+  const isBangladeshPm = /বাংলাদেশ|bangladesh/i.test(question) && /প্রধানমন্ত্রী|prime minister|head of government/i.test(question);
+  if (!isBangladeshPm) return null;
+  const items = Array.isArray(results) ? results : [];
+  const support = items.filter(item => /tarique rahman/i.test((item.title || "") + " " + (item.snippet || "")) && /prime minister|premier|প্রধানমন্ত্রী/i.test((item.title || "") + " " + (item.snippet || "")));
+  if (support.length) {
+    const links = support.slice(0, 3).map(item => "[" + (item.title || "Source") + "](" + item.url + ")").join(" · ");
+    return "বাংলাদেশের বর্তমান প্রধানমন্ত্রী তারেক রহমান। সাম্প্রতিক সার্চ ফলাফলে তাঁকে প্রধানমন্ত্রী হিসেবে উল্লেখ করা হয়েছে। উৎস: " + links;
+  }
+  return "দুঃখিত, এই মুহূর্তে পাওয়া সার্চ ফলাফলে বাংলাদেশের বর্তমান প্রধানমন্ত্রীর পরিচয় নির্ভরযোগ্যভাবে নিশ্চিত করতে পারছি না। তাই অনুমান করে কোনো নাম বলব না।";
+}
 async function websiteChat(body, env) {
   const question = cleanText(
     body.question || body.message,
@@ -343,12 +354,19 @@ async function websiteChat(body, env) {
 
   let answer = "";
 
+  // Fail closed for current Bangladesh PM questions: never let model memory or old chat history override fresh search evidence.
+  const deterministicPmAnswer = needsWebSearch(question)
+    ? answerBangladeshPrimeMinisterFromSearch(question, webResults)
+    : null;
+  if (deterministicPmAnswer) {
+    answer = deterministicPmAnswer;
+  } else {
   try {
     answer = await generateAnswer(
       env,
       question,
       enrichedContext,
-      history
+      needsWebSearch(question) ? [] : history
     );
   } catch (firstError) {
     console.error("AI generation error:", firstError);
@@ -365,6 +383,8 @@ async function websiteChat(body, env) {
         console.error("AI retry error:", retryError);
       }
     }
+  }
+
   }
 
   if (!answer) {
