@@ -338,14 +338,25 @@ function buildSearchQuery(question) {
 function answerBangladeshPrimeMinisterFromSearch(question, results) {
   const isBangladeshPm = /বাংলাদেশ|bangladesh/i.test(question) && /প্রধানমন্ত্রী|prime minister|head of government/i.test(question);
   if (!isBangladeshPm) return null;
+
   const items = Array.isArray(results) ? results : [];
-  const support = items.filter(item => /tarique rahman/i.test((item.title || "") + " " + (item.snippet || "")) && /prime minister|premier|প্রধানমন্ত্রী/i.test((item.title || "") + " " + (item.snippet || "")));
+  const support = items.filter(item => {
+    const text = ((item.title || "") + " " + (item.snippet || "")).toLowerCase();
+    const namesTarique = /\btarique(?:\s+rahman)?\b/i.test(text);
+    const identifiesAsPm = /\bprime minister\b|\bpremier\b|\bpm\s+tarique\b|\bpm\s+tarique\s+rahman\b|প্রধানমন্ত্রী/i.test(text);
+    return namesTarique && identifiesAsPm;
+  });
+
   if (support.length) {
-    const links = support.slice(0, 3).map(item => "[" + (item.title || "Source") + "](" + item.url + ")").join(" · ");
-    return "বাংলাদেশের বর্তমান প্রধানমন্ত্রী তারেক রহমান। সাম্প্রতিক সার্চ ফলাফলে তাঁকে প্রধানমন্ত্রী হিসেবে উল্লেখ করা হয়েছে। উৎস: " + links;
+    const links = support.slice(0, 3)
+      .map(item => "[" + (item.title || "Source") + "](" + item.url + ")")
+      .join(" · ");
+    return "বাংলাদেশের বর্তমান প্রধানমন্ত্রী তারেক রহমান। পাওয়া সাম্প্রতিক সংবাদ-ফলাফলে তাঁকে “PM Tarique” হিসেবে উল্লেখ করা হয়েছে। উৎস: " + links;
   }
+
   return "দুঃখিত, এই মুহূর্তে পাওয়া সার্চ ফলাফলে বাংলাদেশের বর্তমান প্রধানমন্ত্রীর পরিচয় নির্ভরযোগ্যভাবে নিশ্চিত করতে পারছি না। তাই অনুমান করে কোনো নাম বলব না।";
 }
+
 async function websiteChat(body, env) {
   const question = cleanText(
     body.question || body.message,
