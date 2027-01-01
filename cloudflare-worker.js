@@ -202,8 +202,8 @@ function decodeHtml(value) {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&nbsp;/g, " ")
-    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/\\s+/g, " ")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/\s+/g, " ")
     .trim();
 }
 
@@ -218,7 +218,7 @@ async function searchWeb(query) {
     );
     if (response.ok) {
       const html = (await response.text()).slice(0, 220000);
-      const linkPattern = /<a[^>]*class="result__a"[^>]*href="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/gi;
+      const linkPattern = /<a[^>]*class="result__a"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
       let match;
       while ((match = linkPattern.exec(html)) && results.length < 5) {
         let href = match[1].replace(/&amp;/g, "&");
@@ -227,9 +227,9 @@ async function searchWeb(query) {
           const redirected = parsed.searchParams.get("uddg");
           if (redirected) href = redirected;
         } catch (_) {}
-        if (!/^https?:\\/\\//i.test(href)) continue;
+        if (!/^https?:\/\//i.test(href)) continue;
         const tail = html.slice(linkPattern.lastIndex, linkPattern.lastIndex + 1800);
-        const snippetMatch = tail.match(/class="result__snippet"[^>]*>([\\s\\S]*?)<\\/[^>]+>/i);
+        const snippetMatch = tail.match(/class="result__snippet"[^>]*>([\s\S]*?)<\/[^>]+>/i);
         results.push({
           title: decodeHtml(match[2]).slice(0, 180),
           url: href,
@@ -277,7 +277,7 @@ async function webSearchAction(body) {
 }
 
 function needsWebSearch(question) {
-  return /\\b(latest|today|current|currently|now|news|price|weather|score|recent|search|2027|2026|update|who won|when is)\\b|আজ|এখন|সর্বশেষ|খবর|দাম|আবহাওয়া|লাইভ|বর্তমান|নতুন|কবে|কে জিতেছে/i.test(question);
+  return /\b(latest|today|current|currently|now|news|price|weather|score|recent|search|2027|2026|update|who won|when is)\b|আজ|এখন|সর্বশেষ|খবর|দাম|আবহাওয়া|লাইভ|বর্তমান|নতুন|কবে|কে জিতেছে/i.test(question);
 }
 
 /* =====================================================
@@ -314,8 +314,8 @@ async function websiteChat(body, env) {
   if (needsWebSearch(question)) {
     webResults = await searchWeb(question);
     if (webResults.length) {
-      enrichedContext = (context || "") + "\\n\\nFREE WEB SEARCH RESULTS (DuckDuckGo; check dates and links):\\n" +
-        webResults.map((item, index) => "[" + (index + 1) + "] " + item.title + "\\n" + item.url + "\\n" + item.snippet).join("\\n\\n");
+      enrichedContext = (context || "") + "\n\nFREE WEB SEARCH RESULTS (DuckDuckGo; check dates and links):\n" +
+        webResults.map((item, index) => "[" + (index + 1) + "] " + item.title + "\n" + item.url + "\n" + item.snippet).join("\n\n");
     }
   }
 
