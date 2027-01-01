@@ -137,8 +137,9 @@ Avoid unnecessary repetition.
 
   const result = await env.AI.run(MODEL, {
     messages,
-    max_tokens: 900,
-    temperature: 0.4
+    max_completion_tokens: 700,
+    temperature: 0.4,
+    chat_template_kwargs: { enable_thinking: false }
   });
 
   const answer = extractText(result);
