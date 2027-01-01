@@ -295,7 +295,11 @@ function needsWebSearch(question) {
 
 function buildSearchQuery(question) {
   const date = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  return cleanText(question, 200) + " (current information as of " + date + ")";
+  const q = cleanText(question, 200);
+  // Normalize common Bengali current-affairs questions into focused English search queries.
+  if (/বাংলাদেশ/.test(q) && /প্রধানমন্ত্রী/.test(q)) return "Bangladesh current prime minister as of " + date;
+  if (/বাংলাদেশ/.test(q) && /রাষ্ট্রপতি/.test(q)) return "Bangladesh current president as of " + date;
+  return q + " (current information as of " + date + ")";
 }
 /* =====================================================
    WEBSITE CHAT
