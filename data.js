@@ -278,13 +278,13 @@ window.PORTFOLIO_DATA = {
       "year": "2026",
       "title": "Mishqatul Ilm — Season 1 Participation",
       "description": "Visionary Youth Alliance আয়োজিত ইসলামী কুইজ প্রতিযোগিতা ‘Mishqatul Ilm — Season 1’-এ অংশগ্রহণের সনদ।",
-      "image": "certificate-mishqatul-ilm.jpg"
+      "image": ""
     },
     {
       "year": "NOV 2026",
       "title": "MREdu Student Knowledge Challenge 2026",
       "description": "MREdu Student Knowledge Challenge 2026-এ অংশগ্রহণের সনদ।",
-      "image": "certificate-mredu-2026.jpg"
+      "image": ""
     },
     {
       "year": "JUL 2026",
