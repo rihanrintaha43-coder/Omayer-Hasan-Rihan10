@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import * as baileys from "@whiskeysockets/baileys";
 import pino from "pino";
-import qrcode from "qrcode-terminal";
+import QRCode from "qrcode";
 
 const makeWASocket = baileys.default?.default || baileys.default || baileys.makeWASocket;
 const { DisconnectReason, useMultiFileAuthState } = baileys;
@@ -16,6 +16,7 @@ const logger = pino({ level: process.env.LOG_LEVEL || "warn" });
 
 let isStarting = false;
 const recentMessages = new Set();
+let currentQr = null;
 
 async function askOHRihanAI(message) {
   const response = await fetch(AI_URL, {
@@ -53,11 +54,12 @@ async function startWhatsApp() {
 
     sock.ev.on("connection.update", ({ connection, lastDisconnect, qr }) => {
       if (qr) {
-        console.log("\nScan this QR from WhatsApp > Linked devices > Link a device:\n");
-        qrcode.generate(qr, { small: true });
+        currentQr = qr;
+        console.log("New WhatsApp QR is available at the service URL ending in /qr");
       }
 
       if (connection === "open") {
+        currentQr = null;
         console.log("OH Rihan AI WhatsApp connected.");
         isStarting = false;
       }
@@ -124,6 +126,23 @@ async function startWhatsApp() {
 
 const port = Number(process.env.PORT || 3000);
 createServer((req, res) => {
+  if (req.url === "/qr") {
+    if (!currentQr) {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end("<h3>QR is not ready yet. Refresh this page in a few seconds.</h3>");
+      return;
+    }
+    QRCode.toDataURL(currentQr, { width: 320, margin: 2, errorCorrectionLevel: "M" })
+      .then(dataUrl => {
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+        res.end(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>OH Rihan AI QR</title></head><body style="font-family:Arial;text-align:center;background:#fff;padding:16px"><h3>WhatsApp Linked Devices → Link a device</h3><img alt="WhatsApp pairing QR" src="${dataUrl}" style="width:320px;max-width:90vw;height:auto"><p>Scan privately. Do not share this QR.</p></body></html>`);
+      })
+      .catch(() => {
+        res.writeHead(500);
+        res.end("Could not render QR");
+      });
+    return;
+  }
   if (req.url === "/health") {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ ok: true, service: "OH Rihan AI WhatsApp bridge" }));
