@@ -2,6 +2,7 @@
   "name": "oh-rihan-whatsapp",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Unofficial WhatsApp Web bridge for OH Rihan AI",
   "main": "index.js",
   "scripts": {
