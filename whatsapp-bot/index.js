@@ -1,7 +1,14 @@
 import { createServer } from "node:http";
-import makeWASocket, { DisconnectReason, useMultiFileAuthState } from "@whiskeysockets/baileys";
+import * as baileys from "@whiskeysockets/baileys";
 import pino from "pino";
 import qrcode from "qrcode-terminal";
+
+const makeWASocket = baileys.default?.default || baileys.default || baileys.makeWASocket;
+const { DisconnectReason, useMultiFileAuthState } = baileys;
+
+if (typeof makeWASocket !== "function") {
+  throw new Error("Baileys socket export is unavailable. Check the installed @whiskeysockets/baileys version.");
+}
 
 const AI_URL = process.env.OH_RIHAN_AI_URL || "https://ohraiassistant.rihan-rintaha43.workers.dev/";
 const AUTH_DIR = process.env.WA_AUTH_DIR || "/data/auth_info_baileys";
