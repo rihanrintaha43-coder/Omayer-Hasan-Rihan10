@@ -4,7 +4,7 @@ import pino from "pino";
 import qrcode from "qrcode-terminal";
 
 const AI_URL = process.env.OH_RIHAN_AI_URL || "https://ohraiassistant.rihan-rintaha43.workers.dev/";
-const AUTH_DIR = process.env.WA_AUTH_DIR || "./auth_info_baileys";
+const AUTH_DIR = process.env.WA_AUTH_DIR || "/data/auth_info_baileys";
 const logger = pino({ level: process.env.LOG_LEVEL || "warn" });
 
 let isStarting = false;
