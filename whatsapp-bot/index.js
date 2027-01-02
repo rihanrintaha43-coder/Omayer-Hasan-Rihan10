@@ -65,8 +65,11 @@ async function startWhatsApp() {
       if (connection === "close") {
         isStarting = false;
         const statusCode = lastDisconnect?.error?.output?.statusCode;
+        const disconnectError = lastDisconnect?.error;
         const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
-        console.log("WhatsApp connection closed. Reconnect:", shouldReconnect);
+        console.error("WhatsApp connection closed. Status:", statusCode ?? "unknown");
+        console.error("Disconnect details:", disconnectError?.message || disconnectError || "No error details supplied");
+        console.log("Reconnect:", shouldReconnect);
         if (shouldReconnect) {
           setTimeout(() => startWhatsApp().catch(err => console.error("Reconnect error:", err)), 3000);
         } else {
