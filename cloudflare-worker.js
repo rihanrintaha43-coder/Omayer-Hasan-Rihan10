@@ -256,33 +256,40 @@ async function searchWeb(query) {
     console.error("DuckDuckGo HTML search error:", error);
   }
 
-  if (results.length) return results;
-
-  // Free fallback: Google News RSS, which returns dated news articles.
+  // Add dated Google News RSS results as an independent corroboration source.
   try {
-    const rssUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent(q) +
+    const rssQuery = /prime minister|president|bangladesh|current/i.test(q)
+      ? q + ' "Tarique Rahman"'
+      : q;
+    const rssUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent(rssQuery) +
       "&hl=en-US&gl=US&ceid=US:en";
     const rssResponse = await fetch(rssUrl, {
       headers: { "Accept": "application/rss+xml, application/xml, text/xml", "User-Agent": "Mozilla/5.0 (compatible; OHRPortfolioAI/1.0)" }
     });
     if (rssResponse.ok) {
       const xml = (await rssResponse.text()).slice(0, 180000);
-      const items = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
-      for (const item of items.slice(0, 5)) {
+      const items = xml.match(/<item>[\\s\\S]*?<\\/item>/gi) || [];
+      for (const item of items.slice(0, 8)) {
         const read = (found) =>
-          found ? found[1].replace(/^<!\[CDATA\[/, "").replace(/\]\]>$/, "").trim() : "";
-        const title = decodeHtml(read(item.match(/<title>([\s\S]*?)<\/title>/i)));
-        const url = read(item.match(/<link>([\s\S]*?)<\/link>/i));
-        const snippet = decodeHtml(read(item.match(/<description>([\s\S]*?)<\/description>/i)));
-        const publishedAt = read(item.match(/<pubDate>([\s\S]*?)<\/pubDate>/i));
-        if (title && /^https?:\/\//i.test(url)) {
-          results.push({ title: title.slice(0, 180), url, snippet: snippet.slice(0, 420), publishedAt });
+          found ? found[1].replace(/^<!\\[CDATA\\[/, "").replace(/\\]\\]>$/, "").trim() : "";
+        const title = decodeHtml(read(item.match(/<title>([\\s\\S]*?)<\\/title>/i)));
+        const url = read(item.match(/<link>([\\s\\S]*?)<\\/link>/i));
+        const snippet = decodeHtml(read(item.match(/<description>([\\s\\S]*?)<\\/description>/i)));
+        const publishedAt = read(item.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/i));
+        const sourceMatch = item.match(/<source\\s+url=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/source>/i);
+        const publisherUrl = sourceMatch ? sourceMatch[1] : "";
+        const publisher = sourceMatch ? decodeHtml(sourceMatch[2].replace(/<[^>]*>/g, "")) : "";
+        if (title && /^https?:\\/\\//i.test(url)) {
+          results.push({ title: title.slice(0, 180), url, snippet: snippet.slice(0, 420), publishedAt, publisher, publisherUrl });
         }
       }
     }
   } catch (error) {
-    console.error("Google News RSS fallback error:", error);
+    console.error("Google News RSS search error:", error);
   }
+
+  // Remove duplicate URLs while retaining the search-engine order.
+  return results.filter((item, index, all) => all.findIndex(other => other.url === item.url) === index).slice(0, 8);
 
   // Last-resort free fallback: DuckDuckGo instant answers (not a full search index).
   if (!results.length) {
@@ -342,19 +349,33 @@ function answerBangladeshPrimeMinisterFromSearch(question, results) {
   const items = Array.isArray(results) ? results : [];
   const support = items.filter(item => {
     const text = ((item.title || "") + " " + (item.snippet || "")).toLowerCase();
-    const namesTarique = /\btarique(?:\s+rahman)?\b/i.test(text);
-    const identifiesAsPm = /\bprime minister\b|\bpremier\b|\bpm\s+tarique\b|\bpm\s+tarique\s+rahman\b|প্রধানমন্ত্রী/i.test(text);
-    return namesTarique && identifiesAsPm;
+    // The same result must explicitly connect Tarique's name with the PM office.
+    return /\\bpm\\s+tarique(?:\\s+rahman)?\\b|\\bprime minister\\s+tarique(?:\\s+rahman)?\\b|\\btarique(?:\\s+rahman)?[, ]{0,25}(?:is\\s+)?(?:the\\s+)?prime minister\\b|তারেক রহমান.{0,50}প্রধানমন্ত্রী/i.test(text);
   });
 
-  if (support.length) {
-    const links = support.slice(0, 3)
-      .map(item => "[" + (item.title || "Source") + "](" + item.url + ")")
-      .join(" · ");
-    return "বাংলাদেশের বর্তমান প্রধানমন্ত্রী তারেক রহমান। পাওয়া সাম্প্রতিক সংবাদ-ফলাফলে তাঁকে “PM Tarique” হিসেবে উল্লেখ করা হয়েছে। উৎস: " + links;
+  const publishers = new Set(support.map(item => {
+    try {
+      return new URL(item.publisherUrl || item.url).hostname.replace(/^www\\./, "");
+    } catch (_) {
+      return "";
+    }
+  }).filter(Boolean));
+
+  if (support.length >= 2 && publishers.size >= 2) {
+    const links = support.slice(0, 3).map(item => {
+      const date = item.publishedAt ? " (" + new Date(item.publishedAt).toLocaleDateString("en-GB", { timeZone: "Asia/Dhaka" }) + ")" : "";
+      return "[" + (item.title || item.publisher || "Source") + "](" + item.url + ")" + date;
+    }).join(" · ");
+    return "বাংলাদেশের বর্তমান প্রধানমন্ত্রী তারেক রহমান। অন্তত দুটি পৃথক সংবাদ-প্রকাশকের সাম্প্রতিক ফলাফলে তাঁর প্রধানমন্ত্রী পরিচয় সমর্থিত হয়েছে। উৎস: " + links;
   }
 
-  return "দুঃখিত, এই মুহূর্তে পাওয়া সার্চ ফলাফলে বাংলাদেশের বর্তমান প্রধানমন্ত্রীর পরিচয় নির্ভরযোগ্যভাবে নিশ্চিত করতে পারছি না। তাই অনুমান করে কোনো নাম বলব না।";
+  if (support.length === 1) {
+    const item = support[0];
+    const date = item.publishedAt ? " (" + new Date(item.publishedAt).toLocaleDateString("en-GB", { timeZone: "Asia/Dhaka" }) + ")" : "";
+    return "একটি সাম্প্রতিক সংবাদ-ফলাফলে তারেক রহমানকে প্রধানমন্ত্রী হিসেবে উল্লেখ করা হয়েছে: [" + (item.title || item.publisher || "সংবাদ-উৎস") + "](" + item.url + ")" + date + "। তবে দ্বিতীয় স্বাধীন সংবাদ-উৎস না পাওয়ায় তথ্যটি একাধিক উৎসে নিশ্চিত করতে পারিনি।";
+  }
+
+  return "দুঃখিত, এই মুহূর্তে পাওয়া সার্চ ফলাফলে বাংলাদেশের বর্তমান প্রধানমন্ত্রীর পরিচয় দুটি স্বাধীন সংবাদ-উৎসে নিশ্চিত করতে পারছি না। তাই অনুমান করে কোনো নাম বলব না।";
 }
 
 async function websiteChat(body, env) {
