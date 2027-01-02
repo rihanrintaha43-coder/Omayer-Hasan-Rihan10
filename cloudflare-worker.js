@@ -268,18 +268,18 @@ async function searchWeb(query) {
     });
     if (rssResponse.ok) {
       const xml = (await rssResponse.text()).slice(0, 180000);
-      const items = xml.match(/<item>[\\s\\S]*?<\\/item>/gi) || [];
+      const items = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
       for (const item of items.slice(0, 8)) {
         const read = (found) =>
-          found ? found[1].replace(/^<!\\[CDATA\\[/, "").replace(/\\]\\]>$/, "").trim() : "";
-        const title = decodeHtml(read(item.match(/<title>([\\s\\S]*?)<\\/title>/i)));
-        const url = read(item.match(/<link>([\\s\\S]*?)<\\/link>/i));
-        const snippet = decodeHtml(read(item.match(/<description>([\\s\\S]*?)<\\/description>/i)));
-        const publishedAt = read(item.match(/<pubDate>([\\s\\S]*?)<\\/pubDate>/i));
-        const sourceMatch = item.match(/<source\\s+url=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/source>/i);
+          found ? found[1].replace(/^<!\[CDATA\[/, "").replace(/\]\]>$/, "").trim() : "";
+        const title = decodeHtml(read(item.match(/<title>([\s\S]*?)<\/title>/i)));
+        const url = read(item.match(/<link>([\s\S]*?)<\/link>/i));
+        const snippet = decodeHtml(read(item.match(/<description>([\s\S]*?)<\/description>/i)));
+        const publishedAt = read(item.match(/<pubDate>([\s\S]*?)<\/pubDate>/i));
+        const sourceMatch = item.match(/<source\s+url=["']([^"']+)["'][^>]*>([\s\S]*?)<\/source>/i);
         const publisherUrl = sourceMatch ? sourceMatch[1] : "";
         const publisher = sourceMatch ? decodeHtml(sourceMatch[2].replace(/<[^>]*>/g, "")) : "";
-        if (title && /^https?:\\/\\//i.test(url)) {
+        if (title && /^https?:\/\//i.test(url)) {
           results.push({ title: title.slice(0, 180), url, snippet: snippet.slice(0, 420), publishedAt, publisher, publisherUrl });
         }
       }
@@ -350,12 +350,12 @@ function answerBangladeshPrimeMinisterFromSearch(question, results) {
   const support = items.filter(item => {
     const text = ((item.title || "") + " " + (item.snippet || "")).toLowerCase();
     // The same result must explicitly connect Tarique's name with the PM office.
-    return /\\bpm\\s+tarique(?:\\s+rahman)?\\b|\\bprime minister\\s+tarique(?:\\s+rahman)?\\b|\\btarique(?:\\s+rahman)?[, ]{0,25}(?:is\\s+)?(?:the\\s+)?prime minister\\b|তারেক রহমান.{0,50}প্রধানমন্ত্রী/i.test(text);
+    return /\bpm\s+tarique(?:\s+rahman)?\b|\bprime minister\s+tarique(?:\s+rahman)?\b|\btarique(?:\s+rahman)?[, ]{0,25}(?:is\s+)?(?:the\s+)?prime minister\b|তারেক রহমান.{0,50}প্রধানমন্ত্রী/i.test(text);
   });
 
   const publishers = new Set(support.map(item => {
     try {
-      return new URL(item.publisherUrl || item.url).hostname.replace(/^www\\./, "");
+      return new URL(item.publisherUrl || item.url).hostname.replace(/^www\./, "");
     } catch (_) {
       return "";
     }
