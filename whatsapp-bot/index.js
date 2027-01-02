@@ -1,3 +1,4 @@
+import { createServer } from "node:http";
 import makeWASocket, { DisconnectReason, useMultiFileAuthState } from "@whiskeysockets/baileys";
 import pino from "pino";
 import qrcode from "qrcode-terminal";
@@ -110,6 +111,19 @@ async function startWhatsApp() {
     setTimeout(() => startWhatsApp().catch(err => console.error(err)), 5000);
   }
 }
+
+const port = Number(process.env.PORT || 3000);
+createServer((req, res) => {
+  if (req.url === "/health") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ ok: true, service: "OH Rihan AI WhatsApp bridge" }));
+    return;
+  }
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("OH Rihan AI WhatsApp bridge is running.");
+}).listen(port, "0.0.0.0", () => {
+  console.log(`HTTP health server listening on port ${port}`);
+});
 
 console.log("Starting OH Rihan AI WhatsApp bridge...");
 startWhatsApp().catch(console.error);
